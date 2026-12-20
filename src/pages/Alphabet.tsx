@@ -84,9 +84,9 @@ export function Alphabet({ open, ...props }: Props & { open?: Parts }) {
         </a>
       </div>
       <p>
-        Each root, down the side, joins with a sign for the vowel said after it. The{' '}
-        <span className="sign-colour">sign is in this colour</span>, except with u and ū, where the
-        two usually fuse into a new shape to learn whole. Tap any letter for help saying it.
+        Each root (left column) joins with a vowel. The vowel's characters{' '}
+        <span className="sign-colour">are in this colour</span>, except u and ū, where the
+        two usually form a totally new shape.
       </p>
       <div className="toolbar">
         <LatinToggle {...props} />
