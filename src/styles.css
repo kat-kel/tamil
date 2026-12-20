@@ -244,6 +244,62 @@ button {
   background: var(--bg);
 }
 
+/* The groups of roots, to show one at a time. */
+.groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.groups button {
+  min-height: 2.75rem;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--surface);
+  font-weight: 600;
+}
+
+.groups small {
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+
+.groups button[aria-pressed='true'] {
+  border-color: var(--primary);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.groups-intro,
+.group-note {
+  margin: 0.75rem 0 0.5rem;
+  font-size: 0.92rem;
+}
+
+/* Room for two lines, so the table stays put from one group to the next. */
+.group-note {
+  min-height: 2.8rem;
+  margin-top: 0;
+}
+
+.group-note a {
+  white-space: nowrap;
+}
+
+@media (max-width: 23.9rem) {
+  .group-note {
+    min-height: 4.2rem;
+  }
+}
+
+@media (min-width: 48rem) {
+  .group-note {
+    min-height: 0;
+  }
+}
+
 /* Scrolls both ways on its own, so the vowels and roots can stay in view. */
 .matrix {
   max-height: 85vh;
@@ -268,11 +324,6 @@ button {
   border: 0 solid var(--line);
   border-width: 0 1px 1px 0;
   font-weight: inherit;
-}
-
-/* Between the groups of roots. */
-.matrix .new-group > * {
-  border-top: 3px solid var(--muted);
 }
 
 /* Letters scroll behind the roots, the roots behind the vowels, and both behind the corner. */

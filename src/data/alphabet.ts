@@ -76,8 +76,48 @@ export const alphabet: Letter[] = [...vowels, ...consonants, ...grantha]
 /** The letters that change shape to show which vowel follows them. */
 export const roots: Letter[] = [...consonants, ...grantha]
 
-/** The roots that start a new group in the usual order: in-between, specially Tamil, borrowed. */
-export const groupStarts = ['ய', 'ழ', 'ஜ']
+export type RootGroup = {
+  name: string
+  /** What the name means, and what it tells you when reading a word. */
+  note: string
+  /** A page in English that explains the group. */
+  more: string
+  roots: Letter[]
+}
+
+// Basic Tamil, a textbook from Michigan State University.
+const threeGroups = 'https://openbooks.lib.msu.edu/basictamil/chapter/chapter-1-1/'
+
+const among = (letters: string) => roots.filter(({ letter }) => letters.includes(letter))
+
+/** The three groups that Tamil grammar sorts the roots into, and the letters added later. */
+export const rootGroups: RootGroup[] = [
+  {
+    name: 'Hard',
+    note: 'The air is blocked, and the sound can change inside a word, as when k becomes g.',
+    more: threeGroups,
+    roots: among('கசடதபற'),
+  },
+  {
+    name: 'Soft',
+    note: 'Said through the nose. These often change the next letter: த is d after ந்.',
+    more: threeGroups,
+    roots: among('ஙஞணநமன'),
+  },
+  {
+    name: 'Medium',
+    note: 'The air flows, and the sound is usually the same all through a word.',
+    more: threeGroups,
+    roots: among('யரலவழள'),
+  },
+  {
+    name: 'Sanskrit',
+    note: 'Added to write Sanskrit words, for sounds Tamil had no letter for, such as j and sh.',
+    // The University of Chicago's Tamil course.
+    more: 'https://tamilcourse.uchicago.edu/node/7',
+    roots: grantha,
+  },
+]
 
 export const PULLI = '்'
 

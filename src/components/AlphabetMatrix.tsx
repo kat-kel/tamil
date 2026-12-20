@@ -1,14 +1,13 @@
-import { useEffect, useRef, type ReactNode } from 'react'
-import { family, groupStarts, letterLink, roots, signs, vowels, type Letter } from '../data/alphabet'
+import { useEffect, useLayoutEffect, useRef, type ReactNode } from 'react'
+import { family, letterLink, signs, vowels, type Letter } from '../data/alphabet'
 import { TamilLetter } from './TamilLetter'
 
 // ஃ never combines with a root, so it has no column.
 const columns = vowels.slice(0, signs.length)
 
-// The first form has the dot, which is the root with no vowel. It names the row.
-const rows = roots.map((root) => family(root))
-
 type Props = {
+  /** The rows to show. */
+  roots: Letter[]
   showLatin: boolean
   /** The letter that is open in the popup. */
   open?: string
@@ -18,7 +17,12 @@ type Props = {
  * Roots down the side, vowels across the top, and every combination where they meet.
  * Each one opens in a popup, and stays lit and in view while it is open.
  */
-export function AlphabetMatrix({ showLatin, open }: Props) {
+export function AlphabetMatrix({ roots, showLatin, open }: Props) {
+  const box = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    box.current!.scrollTop = 0
+  }, [roots])
+
   const lit = useRef<HTMLAnchorElement>(null)
   useEffect(() => {
     lit.current?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
@@ -44,7 +48,7 @@ export function AlphabetMatrix({ showLatin, open }: Props) {
   }
 
   return (
-    <div className="matrix" role="region" aria-label="Roots and vowels" tabIndex={0}>
+    <div ref={box} className="matrix" role="region" aria-label="Roots and vowels" tabIndex={0}>
       <table>
         <thead>
           <tr>
@@ -57,11 +61,9 @@ export function AlphabetMatrix({ showLatin, open }: Props) {
           </tr>
         </thead>
         <tbody>
-          {rows.map(([root, ...forms]) => (
-            <tr
-              key={root.letter}
-              className={groupStarts.includes(root.base) ? 'new-group' : undefined}
-            >
+          {/* The first form has the dot, which is the root with no vowel. It names the row. */}
+          {roots.map(family).map(([root, ...forms]) => (
+            <tr key={root.letter}>
               <th scope="row">{cell(root, <TamilLetter form={root} />)}</th>
               {forms.map((form) => (
                 <td key={form.letter}>{cell(form, <TamilLetter form={form} />)}</td>

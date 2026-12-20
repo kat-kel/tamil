@@ -1,8 +1,17 @@
-import { useCallback, useEffect, useRef, type MouseEvent } from 'react'
+import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react'
 import { AlphabetMatrix } from '../components/AlphabetMatrix'
 import { Deck, type DeckCard } from '../components/Deck'
 import { LetterPopup } from '../components/LetterPopup'
-import { alphabet, isLetterLink, letterLink, type Letter, type Parts } from '../data/alphabet'
+import {
+  alphabet,
+  isLetterLink,
+  letterLink,
+  rootGroups,
+  roots,
+  type Letter,
+  type Parts,
+  type RootGroup,
+} from '../data/alphabet'
 import { helpWith, type Help } from '../data/help'
 
 const notes = ({ hint, start, inside }: Help): string[] =>
@@ -75,7 +84,9 @@ function useLetters(open?: Parts) {
       const cell = document.querySelector<HTMLElement>(
         `.matrix a[href="${letterLink(last.current)}"]`,
       )
-      cell?.focus({ preventScroll: true })
+      // Another group may have been picked since.
+      const back = cell ?? document.querySelector<HTMLElement>('.matrix')
+      back?.focus({ preventScroll: true })
       cell?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
       last.current = undefined
       added.current = false
@@ -105,6 +116,7 @@ function useLetters(open?: Parts) {
 /** The landing page: how every root combines with every vowel. */
 export function Alphabet({ open, ...props }: Props & { open?: Parts }) {
   const { close, onClick } = useLetters(open)
+  const [group, setGroup] = useState<RootGroup>()
   return (
     <>
       <h1>Alphabet</h1>
@@ -121,15 +133,44 @@ export function Alphabet({ open, ...props }: Props & { open?: Parts }) {
         <span className="sign-colour">sign is in this colour</span>, except with u and ū, where the
         two usually fuse into a new shape to learn whole. Tap any letter for help saying it.
       </p>
-      <p>
-        The roots run from the back of the mouth to the lips. Thicker lines then mark off the
-        in-between sounds, the specially Tamil letters and the borrowed ones.
-      </p>
       <div className="toolbar">
         <LatinToggle {...props} />
       </div>
+      <p className="groups-intro">
+        Hard sounds block the air (k, t), soft go through the nose (n, m), medium let it flow (y, l).
+      </p>
+      <div className="groups" role="group" aria-label="Choose which roots to show">
+        <button type="button" aria-pressed={!group} onClick={() => setGroup(undefined)}>
+          All <small>{roots.length}</small>
+        </button>
+        {rootGroups.map((each) => (
+          <button
+            key={each.name}
+            type="button"
+            aria-pressed={each === group}
+            onClick={() => setGroup(each === group ? undefined : each)}
+          >
+            {each.name} <small>{each.roots.length}</small>
+          </button>
+        ))}
+      </div>
+      <div aria-live="polite">
+        {group && (
+          <p className="group-note">
+            {group.note}{' '}
+            <a
+              href={group.more}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`Learn more about ${group.name.toLowerCase()} letters, on another site`}
+            >
+              Learn more ↗
+            </a>
+          </p>
+        )}
+      </div>
       <div className="matrix-and-popup" onClick={onClick}>
-        <AlphabetMatrix showLatin={props.showLatin} open={open?.letter} />
+        <AlphabetMatrix roots={group?.roots ?? roots} showLatin={props.showLatin} open={open?.letter} />
         {open && <LetterPopup letter={open} onClose={close} />}
       </div>
     </>
