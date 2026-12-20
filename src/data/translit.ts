@@ -34,7 +34,7 @@ const nasals = 'ஙஞணநமன'
 // Tamil writes one letter for both sounds of each pair, such as k and g.
 const softened: Record<string, string> = { க: 'g', ச: 'j', ட: 'ḍ', த: 'd', ப: 'b' }
 
-/** Letter-by-letter romanisation, matching the alphabet cards. */
+/** Letter-by-letter romanisation, matching the alphabet table. */
 export function spelled({ letter, sign }: Syllable): string {
   const root = rootSounds.get(letter)
   if (root !== undefined) return root + signSounds.get(sign)

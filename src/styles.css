@@ -101,10 +101,6 @@ h2 {
   padding: 0;
 }
 
-.deck.small {
-  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
-}
-
 .table {
   display: grid;
   gap: 0.5rem;
@@ -233,15 +229,6 @@ button {
   border: 0;
   background: none;
   perspective: 60rem;
-}
-
-.toolbar.sticky {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-  margin: 0;
-  padding: 0.5rem 0;
-  background: var(--bg);
 }
 
 /* The groups of roots, to show one at a time. */
@@ -381,6 +368,16 @@ button {
 }
 
 .matrix-letter {
+  font-size: 1.2rem;
+}
+
+/* Tall enough to tap. */
+.apart {
+  display: inline-block;
+  padding: 0.5rem 0.25rem;
+}
+
+.apart [lang='ta'] {
   font-size: 1.2rem;
 }
 
@@ -540,18 +537,6 @@ button {
   display: flex;
   flex-direction: column;
   align-items: center;
-}
-
-.letter {
-  font-size: 2.5rem;
-}
-
-.pair {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 0 0.6rem;
 }
 
 .next {

@@ -19,15 +19,12 @@ export function shuffled<T>(items: T[]): T[] {
 
 type Props = {
   cards: DeckCard[]
-  small?: boolean
   /** Arranges the cards in a table until they are shuffled. */
   table?: Table
-  /** For cards whose order is part of the lesson: leaves out the Shuffle button. */
-  fixedOrder?: boolean
 }
 
 /** A grid of flip cards. Nothing is scored or saved. */
-export function Deck({ cards, small, table, fixedOrder }: Props) {
+export function Deck({ cards, table }: Props) {
   const [order, setOrder] = useState<string[] | null>(null)
   // Changing the round remounts every card, which turns them all face up again.
   const [round, setRound] = useState(0)
@@ -46,17 +43,15 @@ export function Deck({ cards, small, table, fixedOrder }: Props) {
     <>
       {cards.length > 3 && (
         <div className="toolbar">
-          {!fixedOrder && (
-            <button
-              type="button"
-              onClick={() => {
-                setOrder(shuffled(cards.map((card) => card.key)))
-                setRound(round + 1)
-              }}
-            >
-              Shuffle
-            </button>
-          )}
+          <button
+            type="button"
+            onClick={() => {
+              setOrder(shuffled(cards.map((card) => card.key)))
+              setRound(round + 1)
+            }}
+          >
+            Shuffle
+          </button>
           <button
             type="button"
             onClick={() => {
@@ -100,7 +95,7 @@ export function Deck({ cards, small, table, fixedOrder }: Props) {
           ))}
         </div>
       ) : (
-        <div className={small ? 'deck small' : 'deck'}>{visible.map(flipCard)}</div>
+        <div className="deck">{visible.map(flipCard)}</div>
       )}
     </>
   )

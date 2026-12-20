@@ -1,58 +1,15 @@
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react'
 import { AlphabetMatrix, centreOn } from '../components/AlphabetMatrix'
-import { Deck, type DeckCard } from '../components/Deck'
 import { LetterPopup } from '../components/LetterPopup'
 import {
-  alphabet,
+  AYTHAM,
   isLetterLink,
   letterLink,
   rootGroups,
   roots,
-  type Letter,
   type Parts,
   type RootGroup,
 } from '../data/alphabet'
-import { helpWith, type Help } from '../data/help'
-
-const notes = ({ hint, start, inside }: Help): string[] =>
-  [
-    hint,
-    start && `usually ${start.join(' or ')} at the start of a word`,
-    inside && `also ${inside.join(' or ')} inside a word`,
-  ].filter((note) => note !== undefined)
-
-/** The Tamil letter is on both faces. Turning a card over always shows its sound. */
-function toDeck(letters: Letter[], showLatin: boolean): DeckCard[] {
-  return letters.map((item) => {
-    const letter = (
-      <span className="letter" lang="ta">
-        {item.letter}
-      </span>
-    )
-    const both = (
-      <span className="pair">
-        {letter}
-        <span className="main" lang="ta-Latn">
-          {item.sound}
-        </span>
-      </span>
-    )
-    return {
-      key: item.letter,
-      front: showLatin ? both : letter,
-      back: (
-        <>
-          {both}
-          {notes(helpWith(item.letter)).map((note) => (
-            <span key={note} className="note">
-              {note}
-            </span>
-          ))}
-        </>
-      ),
-    }
-  })
-}
 
 type Props = {
   showLatin: boolean
@@ -82,7 +39,7 @@ function useLetters(open?: Parts) {
     else if (last.current) {
       // The popup had the keyboard focus, so give it back to the letter that opened it.
       const cell = document.querySelector<HTMLElement>(
-        `.matrix a[href="${letterLink(last.current)}"]`,
+        `main a[href="${letterLink(last.current)}"]`,
       )
       // Another group may have been picked since.
       const back = cell ?? document.querySelector<HTMLElement>('.matrix')
@@ -124,9 +81,6 @@ export function Alphabet({ open, ...props }: Props & { open?: Parts }) {
       <div className="links">
         <a className="button" href="#/alphabet/read">
           Read a word →
-        </a>
-        <a className="button" href="#/alphabet/pronunciation">
-          Pronunciation →
         </a>
       </div>
       <p>
@@ -170,33 +124,26 @@ export function Alphabet({ open, ...props }: Props & { open?: Parts }) {
           </p>
         )}
       </div>
-      <div className="matrix-and-popup" onClick={onClick}>
-        <AlphabetMatrix roots={group?.roots ?? roots} showLatin={props.showLatin} open={open?.letter} />
-        {open && <LetterPopup letter={open} onClose={close} />}
+      <div onClick={onClick}>
+        <div className="matrix-and-popup">
+          <AlphabetMatrix
+            roots={group?.roots ?? roots}
+            showLatin={props.showLatin}
+            open={open?.letter}
+          />
+          {open && <LetterPopup letter={open} onClose={close} />}
+        </div>
+        <p>
+          One letter stands apart, and never joins with a root:{' '}
+          <a className="apart" href={letterLink(AYTHAM)}>
+            <span lang="ta">{AYTHAM}</span> (āytham)
+          </a>
+        </p>
       </div>
-    </>
-  )
-}
-
-/** Every letter as a flip card, with help saying it. */
-export function Pronunciation(props: Props) {
-  return (
-    <>
-      <a href="#/alphabet">← Alphabet</a>
-      <h1>Pronunciation</h1>
-      <p>
-        Tap a letter for help saying it. Dots and lines under or over the Latin letters tell apart
-        sounds that English spells the same way.
+      <p className="muted">
+        Dots and lines under or over the Latin letters tell apart sounds that English spells the same
+        way.
       </p>
-      <div className="toolbar sticky">
-        <LatinToggle {...props} />
-      </div>
-      <Deck
-        key={`${props.showLatin}`}
-        cards={toDeck(alphabet, props.showLatin)}
-        small
-        fixedOrder
-      />
     </>
   )
 }

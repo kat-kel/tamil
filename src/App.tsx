@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { CardPage } from './components/FlipCard'
 import { findLetter } from './data/alphabet'
 import { lessons, patterns } from './data/phrases'
-import { Alphabet, Pronunciation } from './pages/Alphabet'
+import { Alphabet } from './pages/Alphabet'
 import { MixedReview, PhraseSection, PhrasesHome } from './pages/Phrases'
 import { ReadWord } from './pages/ReadWord'
 
@@ -40,7 +40,7 @@ function useRoute() {
 export function App() {
   const path = useRoute()
   const [side, id, upTo] = path
-  // Kept here so the choice carries over from one alphabet page to the next.
+  // Kept here so the choice is still made after leaving the alphabet and coming back.
   const [showLatin, setShowLatin] = useState(true)
   const alphabet = side === 'alphabet'
   const section = [...lessons, ...patterns].find((s) => s.id === id)
@@ -51,8 +51,6 @@ export function App() {
     page =
       id === 'read' ? (
         <ReadWord />
-      ) : id === 'pronunciation' ? (
-        <Pronunciation showLatin={showLatin} onShowLatin={setShowLatin} />
       ) : (
         <Alphabet open={letterIn(path)} showLatin={showLatin} onShowLatin={setShowLatin} />
       )

@@ -70,9 +70,6 @@ export const signs: [sign: string, vowel: string][] = [
   ['ௌ', 'au'],
 ]
 
-/** Every letter in the usual Tamil order, with the borrowed letters last. */
-export const alphabet: Letter[] = [...vowels, ...consonants, ...grantha]
-
 /** The letters that change shape to show which vowel follows them. */
 export const roots: Letter[] = [...consonants, ...grantha]
 
