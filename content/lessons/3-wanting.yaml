@@ -1,0 +1,193 @@
+# How to edit this page: see README.md in the content folder.
+
+title: Wanting and offering
+summary: Want coffee? No thanks.
+
+parts:
+  - title: Want it or not
+    rule: >-
+      The verb goes last, and it never changes. To answer, just repeat it: vēnum or vēnḍa.
+      When it’s obvious who you mean, leave the person out.
+    see also: yes-no-question
+
+    new words:
+      - english: want
+        tamil: vēnum
+        note: For things, including food and drink.
+      - english: don’t want
+        tamil: vēnḍa
+        note: Also “vēnḍām”.
+      - english: food / a meal
+        tamil: sāppāḍu
+      - english: anything / nothing
+        tamil: onnum
+        note: "Goes with a “not” word: onnum vēnḍa."
+      - english: OK
+        tamil: seri
+
+    build:
+      - change: Start with the thing
+        english: coffee
+        tamil: kāpi
+        meaning: coffee
+      - change: Add the verb, last
+        english: I want coffee. (short)
+        tamil: kāpi vēnum.
+        meaning: coffee want
+      - change: Add -ā to ask
+        english: Want coffee? (short)
+        tamil: kāpi vēnum-ā?
+        meaning: coffee want-?
+
+    sentences:
+      - english: Want food? (short)
+        tamil: sāppāḍu vēnum-ā?
+        meaning: food want-?
+      - english: I don’t want coffee. (short)
+        tamil: kāpi vēnḍa.
+        meaning: coffee don’t_want
+      - english: I want this one. (short)
+        tamil: idu vēnum.
+        meaning: this want
+      - english: I don’t want anything. (short)
+        tamil: onnum vēnḍa.
+        meaning: anything don’t_want
+
+  - title: Who wants it
+    rule: >-
+      The person goes first, with -kku, “to”. So “I want” is really “to me, it’s needed”:
+      enakku vēnum.
+    see also: whose-for-whom
+
+    table of new words:
+      row labels: left
+      columns:
+        - title: -kku
+          hint: to / for
+
+      rows:
+        - label: en-
+          hint: as in ennōḍa
+          cards:
+            - english: to me / for me
+              tamil: enakku
+
+        - label: un-
+          hint: as in unnōḍa
+          cards:
+            - english: to you / for you
+              tamil: unakku
+
+        - label: nam-
+          hint: as in nammōḍa
+          cards:
+            - english: to us / for us (you and me)
+              tamil: namakku
+
+        - label: avangal-
+          hint: as in avangalōḍa
+          cards:
+            - english: to them / for them
+              tamil: avangalukku
+
+    build:
+      - change: Start with the short question
+        english: Want coffee? (short)
+        tamil: kāpi vēnum-ā?
+        meaning: coffee want-?
+      - change: Put the person first
+        english: Do you want coffee?
+        tamil: una-kku kāpi vēnum-ā?
+        meaning: to-you coffee want-?
+      - change: Change the person; the rest stays the same
+        english: Do they want coffee?
+        tamil: avangalu-kku kāpi vēnum-ā?
+        meaning: to-them coffee want-?
+      - change: Put “what” in place of the coffee, and drop -ā
+        english: What do they want?
+        tamil: avangalu-kku enna vēnum?
+        meaning: to-them what want?
+
+    sentences:
+      - english: Yes, I want coffee.
+        tamil: āma, ena-kku kāpi vēnum.
+        meaning: yes, to-me coffee want
+      - english: No, I don’t want coffee.
+        tamil: ille, ena-kku kāpi vēnḍa.
+        meaning: no, to-me coffee don’t_want
+      - english: Do you want a snack?
+        tamil: una-kku snacks vēnum-ā?
+        meaning: to-you snacks want-?
+      - english: What do you want?
+        tamil: una-kku enna vēnum?
+        meaning: to-you what want?
+      - english: Which one do you want?
+        tamil: una-kku edu vēnum?
+        meaning: to-you which want?
+      - english: We want this one. (you and me)
+        tamil: nama-kku idu vēnum.
+        meaning: to-us this want
+
+  - title: Who it’s for
+    rule: >-
+      The same -kku also means “for”. There is no word for “is”, so the person simply goes
+      last.
+
+    build:
+      - change: Start with the thing
+        english: this food
+        tamil: inda sāppāḍu
+        meaning: this food
+      - change: Add who it’s for
+        english: This food is for me.
+        tamil: inda sāppāḍu ena-kku.
+        meaning: this food for-me
+      - change: Add -ā to ask; the light u drops
+        english: Is this food for me?
+        tamil: inda sāppāḍu ena-kk-ā?
+        meaning: this food for-me-?
+
+    sentences:
+      - english: Is this for you?
+        tamil: idu una-kk-ā?
+        meaning: this for-you-?
+      - english: No, that’s for them.
+        tamil: ille, adu avangalu-kku.
+        meaning: no, that for-them
+      - english: This is for us. (you and me)
+        tamil: idu nama-kku.
+        meaning: this for-us
+      - english: Who is this for?
+        tamil: idu yāru-kku?
+        meaning: this for-whom?
+
+replies:
+  - tamil: kāpi vēnumā?
+    english: Want coffee?
+    answers:
+      - tamil: vēnum.
+        english: Yes, I want some.
+      - tamil: vēnḍa.
+        english: No thanks.
+
+  - tamil: unakku enna vēnum?
+    english: What do you want?
+    answers:
+      - tamil: kāpi vēnum.
+        english: I want coffee.
+      - tamil: onnum vēnḍa.
+        english: I don’t want anything.
+
+  - tamil: unakku edu vēnum?
+    english: Which one do you want?
+    answers:
+      - tamil: idu vēnum.
+        english: I want this one.
+
+  - tamil: idu enakkā?
+    english: Is this for me?
+    answers:
+      - tamil: āma, unakku.
+        english: Yes, for you.
+      - tamil: ille, avangalukku.
+        english: No, for them.

@@ -1,0 +1,111 @@
+# How to edit this page: see README.md in the content folder.
+
+title: Whose and for whom
+summary: -ōḍa, -kku
+
+how it works:
+  - >-
+    -ōḍa shows who something belongs to. -kku shows who something is for, or who wants or
+    likes something.
+  - >-
+    Read across: both endings attach to the same shape of the word, shown at the left.
+  - >-
+    Short shapes (en-, un-, nam-) double their last letter before -ōḍa and add a before
+    -kku: ennōḍa, enakku.
+  - "All the others add u before -kku: engalukku, avanukku."
+  - >-
+    Some words hide an l that comes back before an ending: avanga → avangal-.
+  - >-
+    -kku also goes on a place you are going to: kaḍaikku, “to the shop”; vīṭṭukku, “home”.
+
+tables:
+  - row labels: left
+    columns:
+      - title: -ōḍa
+        hint: belongs to
+      - title: -kku
+        hint: to / for
+
+    rows:
+      - heading: Short shapes
+        label: nān
+        hint: en-
+        cards:
+          - english: my
+            tamil: ennōḍa
+          - english: for me
+            tamil: enakku
+
+      - label: nī
+        hint: un-
+        cards:
+          - english: your (one person)
+            tamil: unnōḍa
+          - english: for you (one person)
+            tamil: unakku
+
+      - label: nāma
+        hint: nam-
+        cards:
+          - english: our (yours and mine)
+            tamil: nammōḍa
+          - english: for us (you and me)
+            tamil: namakku
+
+      - heading: The hidden l comes back
+        label: nānga
+        hint: engal-
+        cards:
+          - english: our (not yours)
+            tamil: engalōḍa
+          - english: for us (not you)
+            tamil: engalukku
+
+      - label: nīnga
+        hint: ungal-
+        cards:
+          - english: your (several people)
+            tamil: ungalōḍa
+          - english: for you (several people)
+            tamil: ungalukku
+
+      - label: avanga
+        hint: avangal-
+        cards:
+          - english: their
+            tamil: avangalōḍa
+          - english: for them
+            tamil: avangalukku
+
+      - heading: Little or no change
+        label: aval
+        hint: aval-
+        cards:
+          - english: her
+            tamil: avalōḍa
+          - english: for her
+            tamil: avalukku
+
+      - label: avan
+        hint: avan-
+        cards:
+          - english: his
+            tamil: avanōḍa
+          - english: for him
+            tamil: avanukku
+
+      - label: yāru
+        hint: yār-
+        cards:
+          - english: whose?
+            tamil: yārōḍa
+          - english: for whom?
+            tamil: yārukku
+
+      - label: ammā
+        hint: ammāv-
+        cards:
+          - english: Mom’s
+            tamil: ammāvōḍa
+          - english: for Mom
+            tamil: ammāvukku

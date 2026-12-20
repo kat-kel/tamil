@@ -1,0 +1,390 @@
+:root {
+  color-scheme: light dark;
+  /* light-dark(light mode, dark mode), chosen by the system setting. */
+  --bg: light-dark(#f5faf6, #0b0f0c);
+  --surface: light-dark(#ffffff, #161d18);
+  --text: light-dark(#101512, #f4f8f5);
+  --muted: light-dark(#536159, #a3b3a8);
+  --line: light-dark(#cfdfd3, #2f3d33);
+  --primary: light-dark(#136b3a, #5fd38d);
+  --back: light-dark(#dff2e5, #173823);
+  /* Yellow is too pale for text on white: use it for fills, with --on-accent text. */
+  --accent: light-dark(#ffd52e, #ffd94a);
+  --on-accent: #101512;
+  font-family: system-ui, sans-serif, 'Tamil Sangam MN', 'Noto Sans Tamil';
+  line-height: 1.5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+header,
+main {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  border-bottom: 3px solid var(--accent);
+}
+
+a {
+  color: var(--primary);
+}
+
+.brand {
+  font-weight: 700;
+  font-size: 1.2rem;
+  text-decoration: none;
+}
+
+nav {
+  display: flex;
+  gap: 0.5rem;
+}
+
+nav a {
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  text-decoration: none;
+}
+
+nav a[aria-current='page'] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+h2 {
+  font-size: 1.1rem;
+  margin: 2rem 0 0.25rem;
+}
+
+.muted,
+.note {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.muted {
+  margin-top: 0;
+}
+
+.tiles,
+.deck {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(14rem, 100%), 1fr));
+}
+
+.tiles {
+  list-style: none;
+  padding: 0;
+}
+
+.deck.small {
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+}
+
+.table {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.table h2 {
+  grid-column: 1 / -1;
+  margin: 0.75rem 0 0;
+  font-size: 1rem;
+}
+
+.table h3 {
+  grid-column: 1 / -1;
+  margin: 0.25rem 0 0;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.column-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.column-title .main {
+  color: var(--primary);
+}
+
+.row-title {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.row-title .main {
+  font-size: 1rem;
+}
+
+.table .face {
+  min-height: 5.5rem;
+  padding: 0.5rem 0.25rem;
+}
+
+.table .face .main {
+  font-size: 1rem;
+}
+
+.tiles a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.tiles a:hover {
+  border-color: var(--primary);
+}
+
+.main {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.toolbar,
+.picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.toolbar button,
+.picker button {
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--surface);
+}
+
+.picker button[aria-pressed='true'],
+.picker a[aria-current='page'] {
+  border-color: var(--primary);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.picker a {
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--surface);
+}
+
+.card {
+  padding: 0;
+  border: 0;
+  background: none;
+  perspective: 60rem;
+}
+
+/* Both faces share one grid cell, so the card is as tall as the taller face. */
+.card-inner {
+  display: grid;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.4s;
+}
+
+.card.flipped .card-inner {
+  transform: rotateY(180deg);
+}
+
+.face {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 7rem;
+  padding: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--surface);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.face.back {
+  background: var(--back);
+  transform: rotateY(180deg);
+}
+
+.part {
+  margin-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+.part > h2 {
+  margin-top: 1.25rem;
+  font-size: 1.3rem;
+}
+
+.part > h3 {
+  margin: 1.5rem 0 0.5rem;
+  font-size: 1rem;
+}
+
+/* A second deck of new words, under a table. */
+.part .table + .deck,
+.part .table + .toolbar {
+  margin-top: 0.75rem;
+}
+
+.build {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 32rem;
+  margin: 0;
+  padding-left: 1.5rem;
+}
+
+.build .card {
+  width: 100%;
+  margin-top: 0.25rem;
+}
+
+.build .face {
+  min-height: 5rem;
+}
+
+.gloss {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem 0.9rem;
+}
+
+.gloss-word {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ending {
+  color: var(--primary);
+}
+
+.reply {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.letter {
+  font-size: 2.5rem;
+}
+
+.next {
+  margin-top: 2rem;
+  text-align: right;
+}
+
+.workbench {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 0.5rem 0;
+  background: var(--bg);
+}
+
+.word,
+.tray {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.word {
+  align-items: center;
+  min-height: 4.75rem;
+  margin-bottom: 0.5rem;
+  padding: 0.6rem;
+  border: 2px dashed var(--line);
+  border-radius: 0.75rem;
+}
+
+.tile {
+  min-width: 3rem;
+  padding: 0.25rem 0.4rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--surface);
+  font-size: 1.6rem;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.tile[aria-pressed='true'] {
+  border-color: var(--primary);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.ghost {
+  position: fixed;
+  z-index: 2;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  pointer-events: none;
+  box-shadow: 0 0.4rem 1rem rgb(0 0 0 / 25%);
+}
+
+.answer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 1rem;
+  min-height: 1.75rem;
+}
+
+.toolbar button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* Keeps the longest verbs inside a third of a narrow phone. */
+@media (max-width: 23rem) {
+  .table .face .main {
+    font-size: 0.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-inner {
+    transition: none;
+  }
+}

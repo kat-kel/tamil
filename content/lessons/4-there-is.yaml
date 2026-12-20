@@ -1,0 +1,249 @@
+# How to edit this page: see README.md in the content folder.
+
+title: Is there any? Where?
+summary: There is, where is it, how are you?
+
+parts:
+  - title: There is, there isn’t
+    rule: >-
+      irukku means something is there. Its opposite is ille, the same word as “no”. To
+      answer irukkā?, say irukku or ille.
+    see also: yes-no-question
+
+    new words:
+      - english: there is / it is (somewhere)
+        tamil: irukku
+        note: "Not needed to say what something is: idu kāpi."
+      - english: there isn’t / it isn’t (somewhere)
+        tamil: ille
+      - english: water
+        tamil: tanni
+
+    build:
+      - change: Start with the thing
+        english: coffee
+        tamil: kāpi
+        meaning: coffee
+      - change: Add the verb, last
+        english: There is coffee.
+        tamil: kāpi irukku.
+        meaning: coffee there_is
+      - change: Add -ā to ask; the light u drops
+        english: Is there coffee?
+        tamil: kāpi irukk-ā?
+        meaning: coffee there_is-?
+      - change: Put ille in place of irukku
+        english: There’s no coffee.
+        tamil: kāpi ille.
+        meaning: coffee there_isn’t
+
+    sentences:
+      - english: Is there water?
+        tamil: tanni irukk-ā?
+        meaning: water there_is-?
+      - english: There’s no water.
+        tamil: tanni ille.
+        meaning: water there_isn’t
+      - english: Is there food?
+        tamil: sāppāḍu irukk-ā?
+        meaning: food there_is-?
+
+  - title: Here, there, where
+    rule: >-
+      The place goes just before irukku, and “where” goes in the same spot as its answer.
+      Once again, i- is near, a- is far and e- asks.
+    see also: near-far-which
+
+    table of new words:
+      columns:
+        - title: i-
+          hint: near
+        - title: a-
+          hint: far
+        - title: e-
+          hint: question
+
+      rows:
+        - cards:
+            - english: here
+              tamil: inga
+            - english: there
+              tamil: anga
+            - english: where?
+              tamil: enga
+
+    build:
+      - change: Put the place before irukku
+        english: The water is here.
+        tamil: tanni inga irukku.
+        meaning: water here is
+      - change: Put “where” in place of “here”
+        english: Where is the water?
+        tamil: tanni enga irukku?
+        meaning: water where is?
+      - change: Leave out what is already clear
+        english: Where is it?
+        tamil: enga irukku?
+        meaning: where is?
+      - change: Answer in the same spot
+        english: It’s over there.
+        tamil: anga irukku.
+        meaning: there is
+
+    sentences:
+      - english: It’s not here.
+        tamil: inga ille.
+        meaning: here isn’t
+      - english: Is it here?
+        tamil: inga irukk-ā?
+        meaning: here is-?
+      - english: Is the food there?
+        tamil: sāppāḍu anga irukk-ā?
+        meaning: food there is-?
+
+  - title: Where people are
+    rule: >-
+      For people, the verb takes an ending to match. “They” takes -ānga: irukkānga. It is
+      also the polite way to talk about one person, such as Mom.
+    see also: being
+
+    new words:
+      - english: they
+        tamil: avanga
+        note: Also used to talk politely about one person.
+
+    build:
+      - change: Use the “they” ending
+        english: They are there.
+        tamil: avanga anga irukk-ānga.
+        meaning: they there are-they
+      - change: Add -ā to ask; the hidden l comes back
+        english: Are they there?
+        tamil: avanga anga irukk-āngal-ā?
+        meaning: they there are-they-?
+      - change: Put “where” in place of “there”, and drop -ā
+        english: Where are they?
+        tamil: avanga enga irukk-ānga?
+        meaning: they where are-they?
+
+    sentences:
+      - english: Mom is here.
+        tamil: ammā inga irukk-ānga.
+        meaning: Mom here is-they
+      - english: Is Mom here?
+        tamil: ammā inga irukk-āngal-ā?
+        meaning: Mom here is-they-?
+      - english: Where’s Mom?
+        tamil: ammā enga?
+        meaning: Mom where?
+        note: The verb is often left out.
+
+  - title: How are you?
+    rule: >-
+      irukku also says how someone or something is. The ending tells you who: irukku for
+      things, irukkēn for I, irukka for you. The same endings go on every other verb.
+    see also: being
+
+    table of new words:
+      row labels: left
+      columns:
+        - title: irukk-
+          hint: being
+
+      rows:
+        - label: -ēn
+          cards:
+            - english: I am
+              tamil: irukkēn
+
+        - label: -a
+          cards:
+            - english: you are
+              tamil: irukka
+
+        - label: -īnga
+          cards:
+            - english: you are (several people, or someone older)
+              tamil: irukkīnga
+
+    new words:
+      - english: how?
+        tamil: eppaḍi
+      - english: well / good
+        tamil: nallā
+
+    build:
+      - change: Start with a thing
+        english: It’s good.
+        tamil: nallā irukku.
+        meaning: well is
+        note: Works for food, movies and most other things.
+      - change: Change the ending to -ēn, for “I”
+        english: I’m fine.
+        tamil: nallā irukk-ēn.
+        meaning: well am-I
+      - change: Put “how” in place of “well”, with the “you” ending
+        english: How are you?
+        tamil: eppaḍi irukk-a?
+        meaning: how are-you?
+      - change: Use -īnga for several people, or someone older
+        english: How are you? (several people, or someone older)
+        tamil: eppaḍi irukk-īnga?
+        meaning: how are-you?
+
+    sentences:
+      - english: Are you well?
+        tamil: nallā irukk-iy-ā?
+        meaning: well are-you-?
+        note: The “you” ending hides a y, which comes back before -ā.
+      - english: How is Mom?
+        tamil: ammā eppaḍi irukk-ānga?
+        meaning: Mom how is-they?
+      - english: How is the coffee?
+        tamil: kāpi eppaḍi irukku?
+        meaning: coffee how is?
+      - english: Where are you?
+        tamil: enga irukk-a?
+        meaning: where are-you?
+      - english: I’m here.
+        tamil: inga irukk-ēn.
+        meaning: here am-I
+
+replies:
+  - tamil: eppaḍi irukka?
+    english: How are you?
+    answers:
+      - tamil: nallā irukkēn.
+        english: I’m fine.
+      - tamil: nallā irukkēn. nī eppaḍi irukka?
+        english: I’m fine. How are you?
+
+  - tamil: enga irukka?
+    english: Where are you?
+    answers:
+      - tamil: inga irukkēn.
+        english: I’m here.
+
+  - tamil: kāpi irukkā?
+    english: Is there coffee?
+    answers:
+      - tamil: irukku.
+        english: Yes, there is.
+      - tamil: ille.
+        english: No, there isn’t.
+
+  - tamil: tanni enga irukku?
+    english: Where is the water?
+    answers:
+      - tamil: inga irukku.
+        english: It’s here.
+      - tamil: anga irukku.
+        english: It’s over there.
+
+  - tamil: ammā irukkāngalā?
+    english: Is Mom there?
+    answers:
+      - tamil: irukkānga.
+        english: Yes, she is.
+      - tamil: ille.
+        english: No, she isn’t.

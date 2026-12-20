@@ -1,0 +1,69 @@
+# How to edit this page: see README.md in the content folder.
+
+title: Near, far, which
+summary: i-, a-, e-
+
+how it works:
+  - >-
+    Read across: only the first sound changes. i- is near, a- is far, e- asks a question.
+  - >-
+    Read down: the rest of the word tells you whether it is about a thing, a place, a time
+    or a way of doing something.
+
+tables:
+  - columns:
+      - title: i-
+        hint: near
+      - title: a-
+        hint: far
+      - title: e-
+        hint: question
+
+    rows:
+      - label: A thing, on its own
+        cards:
+          - english: this (on its own)
+            tamil: idu
+          - english: that (on its own)
+            tamil: adu
+          - english: which one?
+            tamil: edu
+
+      - label: A thing, before a noun
+        cards:
+          - english: this ___ (before a noun)
+            tamil: inda
+            note: inda vīḍu = this house
+          - english: that ___ (before a noun)
+            tamil: anda
+            note: anda vīḍu = that house
+          - english: which ___? (before a noun)
+            tamil: enda
+            note: enda vīḍu? = which house?
+
+      - label: A place
+        cards:
+          - english: here
+            tamil: inga
+          - english: there
+            tamil: anga
+          - english: where?
+            tamil: enga
+
+      - label: A time
+        cards:
+          - english: now
+            tamil: ippo
+          - english: then
+            tamil: appo
+          - english: when?
+            tamil: eppo
+
+      - label: A way
+        cards:
+          - english: like this
+            tamil: ippaḍi
+          - english: like that
+            tamil: appaḍi
+          - english: how?
+            tamil: eppaḍi

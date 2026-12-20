@@ -1,0 +1,99 @@
+# How to edit this page: see README.md in the content folder.
+
+title: People and verb endings
+summary: Everyone, with “go”
+
+how it works:
+  - >-
+    Read down: the verb is always pōr-, and the ending tells you who. It is shown under
+    each person.
+  - >-
+    Because the ending says who, you can often leave the person out: enga pōra?
+  - >-
+    nāma and nānga share one ending, -ōm. Only the person word tells you whether “you” are
+    included.
+  - >-
+    Read across: add -ā for a question. After m or n it just joins on: pōrēn → pōrēnā?
+  - >-
+    The endings for nīnga, aval and avanga hide an l: pōrānga → pōrāngalā? In aval you can
+    hear that same l. nīnga and avanga hide theirs too: avanga → avangalōḍa.
+  - The ending for nī hides a y, so pōra becomes pōriyā?
+  - >-
+    nīnga is “you” for several people. It is also what you call one older person.
+
+tables:
+  - row labels: left
+    columns:
+      - title: pōr-
+        hint: going
+      - title: -ā?
+        hint: question
+
+    rows:
+      - heading: Just add -ā
+        label: nān
+        hint: -ēn
+        cards:
+          - english: I’m going
+            tamil: nān pōrēn
+          - english: am I going?
+            tamil: nān pōrēnā?
+
+      - label: nāma
+        hint: -ōm
+        cards:
+          - english: we’re going (you and me)
+            tamil: nāma pōrōm
+          - english: are we going? (you and me)
+            tamil: nāma pōrōmā?
+
+      - label: nānga
+        hint: -ōm
+        cards:
+          - english: we’re going (not you)
+            tamil: nānga pōrōm
+          - english: are we going? (not you)
+            tamil: nānga pōrōmā?
+
+      - label: avan
+        hint: -ān
+        cards:
+          - english: he’s going
+            tamil: avan pōrān
+          - english: is he going?
+            tamil: avan pōrānā?
+
+      - heading: The hidden l comes back
+        label: nīnga
+        hint: -īnga
+        cards:
+          - english: you’re going (several people)
+            tamil: nīnga pōrīnga
+          - english: are you going? (several people)
+            tamil: nīnga pōrīngalā?
+
+      - label: aval
+        hint: -ā
+        cards:
+          - english: she’s going
+            tamil: aval pōrā
+          - english: is she going?
+            tamil: aval pōrālā?
+
+      - label: avanga
+        hint: -ānga
+        cards:
+          - english: they’re going
+            tamil: avanga pōrānga
+            note: Also polite for one person.
+          - english: are they going?
+            tamil: avanga pōrāngalā?
+
+      - heading: A hidden y comes back
+        label: nī
+        hint: -a
+        cards:
+          - english: you’re going (one person)
+            tamil: nī pōra
+          - english: are you going? (one person)
+            tamil: nī pōriyā?

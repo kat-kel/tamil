@@ -1,0 +1,206 @@
+# How to edit this page: see README.md in the content folder.
+
+title: Whose is it?
+summary: My, your, mine, yours
+
+parts:
+  - title: My coffee, your coffee
+    rule: >-
+      Add -ōḍa to a person, and put it before the thing they own. Some words change shape
+      first: nān, “I”, becomes en-. In avanga, “they”, a hidden l comes back.
+    see also: whose-for-whom
+
+    table of new words:
+      row labels: left
+      columns:
+        - title: -ōḍa
+          hint: belongs to
+
+      rows:
+        - label: nān
+          hint: en-
+          cards:
+            - english: my
+              tamil: ennōḍa
+
+        - label: nī
+          hint: un-
+          cards:
+            - english: your
+              tamil: unnōḍa
+
+        - label: nāma
+          hint: nam-
+          cards:
+            - english: our (yours and mine)
+              tamil: nammōḍa
+
+        - label: avanga
+          hint: avangal-
+          cards:
+            - english: their
+              tamil: avangalōḍa
+
+        - label: yāru
+          hint: yār-
+          cards:
+            - english: whose?
+              tamil: yārōḍa
+
+    new words:
+      - english: coffee
+        tamil: kāpi
+      - english: house / home
+        tamil: vīḍu
+
+    build:
+      - change: Start with the thing
+        english: coffee
+        tamil: kāpi
+        meaning: coffee
+      - change: Put the owner before it
+        english: my coffee
+        tamil: enn-ōḍa kāpi
+        meaning: my coffee
+      - change: Point to it
+        english: This is my coffee.
+        tamil: idu enn-ōḍa kāpi.
+        meaning: this my coffee
+      - change: Put “whose” in place of “my”
+        english: Whose coffee is this?
+        tamil: idu yār-ōḍa kāpi?
+        meaning: this whose coffee?
+
+    sentences:
+      - english: Is that your coffee?
+        tamil: adu unn-ōḍa kāpi-yā?
+        meaning: that your coffee-?
+        note: After i, a y steps in before -ā.
+      - english: This is our house. (yours and mine)
+        tamil: idu namm-ōḍa vīḍu.
+        meaning: this our house
+      - english: That’s Mom’s house.
+        tamil: adu ammā-vōḍa vīḍu.
+        meaning: that Mom-’s house
+      - english: Is that their house?
+        tamil: adu avangal-ōḍa vīḍ-ā?
+        meaning: that their house-?
+
+  - title: Mine and yours
+    rule: >-
+      When you don’t name the thing, add -adu, “that thing”: ennōḍa → ennōḍadu. Its light
+      u drops before -ā: unnōḍadu → unnōḍadā?
+    see also: yes-no-question
+
+    build:
+      - change: Start by naming the thing
+        english: This is my coffee.
+        tamil: idu ennōḍa kāpi.
+        meaning: this my coffee
+      - change: Put -adu in place of the thing
+        english: This is mine.
+        tamil: idu ennōḍ-adu.
+        meaning: this my-thing
+      - change: Change the owner
+        english: This is yours.
+        tamil: idu unnōḍ-adu.
+        meaning: this your-thing
+      - change: Add -ā to ask; the light u drops
+        english: Is this yours?
+        tamil: idu unnōḍ-ad-ā?
+        meaning: this your-thing-?
+
+    sentences:
+      - english: That’s mine.
+        tamil: adu ennōḍ-adu.
+        meaning: that my-thing
+      - english: This is not mine.
+        tamil: idu ennōḍ-adu ille.
+        meaning: this my-thing not
+      - english: Whose is that?
+        tamil: adu yārōḍ-adu?
+        meaning: that whose-thing?
+      - english: Is this Mom’s?
+        tamil: idu ammāvōḍ-ad-ā?
+        meaning: this Mom’s-thing-?
+
+  - title: This house, which house
+    rule: >-
+      Before a noun, idu, adu and edu become inda, anda and enda. The i- / a- / e- sounds
+      still mean near, far and question.
+    see also: near-far-which
+
+    table of new words:
+      columns:
+        - title: i-
+          hint: near
+        - title: a-
+          hint: far
+        - title: e-
+          hint: question
+
+      rows:
+        - cards:
+            - english: this ___ (before a noun)
+              tamil: inda
+              note: inda vīḍu = this house
+            - english: that ___ (before a noun)
+              tamil: anda
+              note: anda vīḍu = that house
+            - english: which ___? (before a noun)
+              tamil: enda
+              note: enda vīḍu? = which house?
+
+    build:
+      - change: Start with the thing
+        english: house / home
+        tamil: vīḍu
+        meaning: house
+      - change: Point to it
+        english: this house
+        tamil: inda vīḍu
+        meaning: this house
+      - change: Say whose it is
+        english: This house is mine.
+        tamil: inda vīḍu ennōḍ-adu.
+        meaning: this house my-thing
+      - change: Point further away
+        english: That house is mine.
+        tamil: anda vīḍu ennōḍ-adu.
+        meaning: that house my-thing
+
+    sentences:
+      - english: Which house?
+        tamil: enda vīḍu?
+        meaning: which house?
+      - english: That house is theirs.
+        tamil: anda vīḍu avangalōḍ-adu.
+        meaning: that house their-thing
+      - english: Which house is yours?
+        tamil: enda vīḍu unnōḍ-adu?
+        meaning: which house your-thing?
+
+replies:
+  - tamil: idu yārōḍadu?
+    english: Whose is this?
+    answers:
+      - tamil: ennōḍadu.
+        english: Mine.
+      - tamil: avangalōḍadu.
+        english: Theirs.
+
+  - tamil: idu unnōḍadā?
+    english: Is this yours?
+    answers:
+      - tamil: āma, ennōḍadu.
+        english: Yes, it’s mine.
+      - tamil: ille, ammāvōḍadu.
+        english: No, it’s Mom’s.
+
+  - tamil: idu unnōḍa kāpiyā?
+    english: Is this your coffee?
+    answers:
+      - tamil: āma.
+        english: Yes.
+      - tamil: ille, adu ennōḍadu.
+        english: No, that one’s mine.

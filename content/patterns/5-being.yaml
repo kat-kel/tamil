@@ -1,0 +1,188 @@
+# How to edit this page: see README.md in the content folder.
+
+title: Two kinds of “is”
+summary: irukku for where or how, ākkum for what
+
+how it works:
+  - >-
+    English uses “is” for two different jobs. Tamil keeps them apart, so ask yourself: am
+    I saying where or how something is, or what it is?
+  - >-
+    Where or how it is, or that it exists: irukku. It is a full verb, so it takes the same
+    endings as “go”: pōrēn, irukkēn; pōra, irukka. Things take -u: irukku.
+  - >-
+    So “how are you?” is eppaḍi irukka?, and “I’m fine” is nallā irukkēn. To several
+    people, or to someone older, ask eppaḍi irukkīnga?
+  - >-
+    What or who it is: ākkum. It goes last, as verbs do, but it never changes for the
+    person: idu kāpi ākkum, “this is coffee”.
+  - >-
+    You can also leave ākkum out: idu kāpi. ākkum is typical of Tamil speakers from
+    Kerala; in Tamil Nadu the short way is usual, and the lessons use it.
+  - >-
+    āma, “yes”, goes back to the same old root as ākkum. It first meant “it is so”.
+  - >-
+    Both kinds share one opposite, ille: inga ille, “it’s not here”; idu kāpi ille, “this
+    is not coffee”.
+
+tables:
+  - title: Where or how, or what?
+    rule: >-
+      Read across: the same thing, with each kind of “is”. irukku says where or how it is.
+      ākkum says what it is.
+    columns:
+      - title: irukku
+        hint: where or how
+      - title: ākkum
+        hint: what
+
+    rows:
+      - cards:
+          - english: There is coffee.
+            tamil: kāpi irukku.
+          - english: This is coffee.
+            tamil: idu kāpi ākkum.
+
+      - cards:
+          - english: The house is there.
+            tamil: vīḍu anga irukku.
+          - english: That is a house.
+            tamil: adu vīḍu ākkum.
+
+      - cards:
+          - english: Mom is here.
+            tamil: ammā inga irukkānga.
+          - english: This is Mom.
+            tamil: idu ammā ākkum.
+
+      - cards:
+          - english: The coffee is good.
+            tamil: kāpi nallā irukku.
+          - english: The coffee is mine.
+            tamil: kāpi ennōḍadu ākkum.
+
+  - title: "irukku: where or how"
+    rule: >-
+      Read down: the verb is always irukk-, and the ending tells you who. Read across:
+      before -ā, the same hidden sounds come back as in “People and verb endings”.
+    row labels: left
+    columns:
+      - title: irukk-
+        hint: being
+      - title: -ā?
+        hint: question
+
+    rows:
+      - heading: Just add -ā
+        label: nān
+        hint: -ēn
+        cards:
+          - english: I am
+            tamil: nān irukkēn
+          - english: am I?
+            tamil: nān irukkēnā?
+
+      - label: nāma
+        hint: -ōm
+        cards:
+          - english: we are (you and me)
+            tamil: nāma irukkōm
+          - english: are we? (you and me)
+            tamil: nāma irukkōmā?
+
+      - label: nānga
+        hint: -ōm
+        cards:
+          - english: we are (not you)
+            tamil: nānga irukkōm
+          - english: are we? (not you)
+            tamil: nānga irukkōmā?
+
+      - label: avan
+        hint: -ān
+        cards:
+          - english: he is
+            tamil: avan irukkān
+          - english: is he?
+            tamil: avan irukkānā?
+
+      - heading: The hidden l comes back
+        label: nīnga
+        hint: -īnga
+        cards:
+          - english: you are (several people)
+            tamil: nīnga irukkīnga
+            note: Also for one older person.
+          - english: are you? (several people)
+            tamil: nīnga irukkīngalā?
+
+      - label: aval
+        hint: -ā
+        cards:
+          - english: she is
+            tamil: aval irukkā
+          - english: is she?
+            tamil: aval irukkālā?
+
+      - label: avanga
+        hint: -ānga
+        cards:
+          - english: they are
+            tamil: avanga irukkānga
+            note: Also polite for one person.
+          - english: are they?
+            tamil: avanga irukkāngalā?
+
+      - heading: A hidden y comes back
+        label: nī
+        hint: -a
+        cards:
+          - english: you are (one person)
+            tamil: nī irukka
+          - english: are you? (one person)
+            tamil: nī irukkiyā?
+
+      - heading: "Things: the light u drops"
+        label: adu
+        hint: -u
+        cards:
+          - english: it is
+            tamil: adu irukku
+          - english: is it?
+            tamil: adu irukkā?
+
+  - title: "ākkum: what it is"
+    rule: >-
+      Put ākkum last, after what the thing is. It stays the same for everyone. Read
+      across: leave it out for the short way, with the same meaning. For a question or a
+      “not”, use the short way: idu kāpiyā?, idu kāpi ille.
+    columns:
+      - title: ākkum
+        hint: the full way
+      - title: no verb
+        hint: the short way
+
+    rows:
+      - cards:
+          - english: This is coffee.
+            tamil: idu kāpi ākkum.
+          - english: This is coffee. (short)
+            tamil: idu kāpi.
+
+      - cards:
+          - english: That is Mom.
+            tamil: adu ammā ākkum.
+          - english: That is Mom. (short)
+            tamil: adu ammā.
+
+      - cards:
+          - english: This is my house.
+            tamil: idu ennōḍa vīḍu ākkum.
+          - english: This is my house. (short)
+            tamil: idu ennōḍa vīḍu.
+
+      - cards:
+          - english: That is mine.
+            tamil: adu ennōḍadu ākkum.
+          - english: That is mine. (short)
+            tamil: adu ennōḍadu.

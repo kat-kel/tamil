@@ -1,0 +1,279 @@
+# How to edit this page: see README.md in the content folder.
+
+title: Going
+summary: Who, where and when
+
+parts:
+  - title: Who is going
+    rule: >-
+      The end of the verb tells you who. pō, “go”, first becomes pōr-, and then takes the
+      same endings as irukkēn and irukka. Both words for “we” share one ending: nāma
+      includes the person you are talking to, and nānga leaves them out.
+    see also: people
+
+    table of new words:
+      row labels: left
+      columns:
+        - title: person
+        - title: pōr-
+          hint: going
+
+      rows:
+        - label: -ēn
+          cards:
+            - english: I
+              tamil: nān
+            - english: I’m going.
+              tamil: nān pōr-ēn.
+              meaning: I go-I
+
+        - label: -a
+          cards:
+            - english: you
+              tamil: nī
+            - english: You’re going.
+              tamil: nī pōr-a.
+              meaning: you go-you
+
+        - label: -ōm
+          cards:
+            - english: we (you and me)
+              tamil: nāma
+            - english: We’re going. (you and me)
+              tamil: nāma pōr-ōm.
+              meaning: we go-we
+
+        - label: -ōm
+          cards:
+            - english: we (not you)
+              tamil: nānga
+            - english: We’re going. (not you)
+              tamil: nānga pōr-ōm.
+              meaning: we go-we
+
+        - label: -ānga
+          cards:
+            - english: they
+              tamil: avanga
+              note: Also used to talk politely about one person.
+            - english: They’re going.
+              tamil: avanga pōr-ānga.
+              meaning: they go-they
+
+    new words:
+      - english: go
+        tamil: pō
+      - english: set off / leave
+        tamil: kelambu
+        note: "Takes the same endings: kelambarēn."
+
+    build:
+      - change: Start with the plain verb
+        english: go
+        tamil: pō
+        meaning: go
+      - change: Make it pōr-, and add -ēn for “I”
+        english: I’m going.
+        tamil: nān pōr-ēn.
+        meaning: I go-I
+      - change: Change the person, and the ending follows
+        english: They’re going.
+        tamil: avanga pōr-ānga.
+        meaning: they go-they
+      - change: Put “who” in place of “they”
+        english: Who is going?
+        tamil: yāru pōr-ānga?
+        meaning: who go-they?
+
+    sentences:
+      - english: Mom is going.
+        tamil: ammā pōr-ānga.
+        meaning: Mom go-they
+        note: The polite ending, the same as “they”.
+      - english: I’m leaving.
+        tamil: nān kelambar-ēn.
+        meaning: I leave-I
+      - english: They’re leaving.
+        tamil: avanga kelambar-ānga.
+        meaning: they leave-they
+
+  - title: Where to
+    rule: >-
+      The place goes before the verb, with -kku, “to”. here, there and where need no
+      ending. The verb already shows who, so you can leave the person out.
+    see also: whose-for-whom
+
+    new words:
+      - english: shop
+        tamil: kaḍai
+      - english: to the house / home
+        tamil: vīṭṭukku
+        note: vīḍu changes shape before the ending.
+
+    build:
+      - change: Start with who is going
+        english: I’m going.
+        tamil: nān pōr-ēn.
+        meaning: I go-I
+      - change: Put the place before the verb, with -kku
+        english: I’m going to the shop.
+        tamil: nān kaḍai-kku pōr-ēn.
+        meaning: I to-shop go-I
+      - change: Change the place
+        english: I’m going home.
+        tamil: nān vīṭṭu-kku pōr-ēn.
+        meaning: I to-home go-I
+      - change: Ask “where”, with the “you” ending
+        english: Where are you going?
+        tamil: enga pōr-a?
+        meaning: where go-you?
+        note: "Or, with the person: nī enga pōra?"
+
+    sentences:
+      - english: We’re going there. (not you)
+        tamil: nānga anga pōr-ōm.
+        meaning: we there go-we
+      - english: They’re going to the shop.
+        tamil: avanga kaḍai-kku pōr-ānga.
+        meaning: they to-shop go-they
+      - english: Where are they going?
+        tamil: avanga enga pōr-ānga?
+        meaning: they where go-they?
+
+  - title: Are you going?
+    rule: >-
+      Add -ā to ask. The endings for nī and avanga each hide a sound that comes back: a y
+      in pōriyā?, an l in pōrāngalā?
+    see also: people
+
+    build:
+      - change: Start with a statement
+        english: You’re going.
+        tamil: nī pōr-a.
+        meaning: you go-you
+      - change: Add -ā to ask; the hidden y comes back
+        english: Are you going?
+        tamil: nī pōr-iy-ā?
+        meaning: you go-you-?
+      - change: Put the place before the verb
+        english: Are you going home?
+        tamil: nī vīṭṭu-kku pōr-iy-ā?
+        meaning: you to-home go-you-?
+
+    sentences:
+      - english: Are they going?
+        tamil: avanga pōr-āngal-ā?
+        meaning: they go-they-?
+      - english: Are they going to the shop?
+        tamil: avanga kaḍai-kku pōr-āngal-ā?
+        meaning: they to-shop go-they-?
+      - english: Is Mom going home?
+        tamil: ammā vīṭṭu-kku pōr-āngal-ā?
+        meaning: Mom to-home go-they-?
+
+  - title: When
+    rule: >-
+      The time goes before the verb too, and i- / a- / e- work for time as well. The same
+      verb form covers plans, so “we’re leaving” can mean now or later.
+    see also: near-far-which
+
+    table of new words:
+      columns:
+        - title: i-
+          hint: near
+        - title: a-
+          hint: far
+        - title: e-
+          hint: question
+
+      rows:
+        - cards:
+            - english: now
+              tamil: ippo
+            - english: then
+              tamil: appo
+            - english: when?
+              tamil: eppo
+
+    build:
+      - change: Start with who is leaving
+        english: I’m leaving.
+        tamil: nān kelambar-ēn.
+        meaning: I leave-I
+      - change: Put the time before the verb
+        english: I’m leaving now.
+        tamil: nān ippo kelambar-ēn.
+        meaning: I now leave-I
+      - change: Ask “when”, with the “you” ending
+        english: When are you leaving?
+        tamil: eppo kelambar-a?
+        meaning: when leave-you?
+
+    sentences:
+      - english: When are we leaving? (you and me)
+        tamil: nāma eppo kelambar-ōm?
+        meaning: we when leave-we?
+      - english: I’m going now.
+        tamil: nān ippo pōr-ēn.
+        meaning: I now go-I
+      - english: When are they going?
+        tamil: avanga eppo pōr-ānga?
+        meaning: they when go-they?
+
+  - title: Not going
+    rule: >-
+      For “not”, the verb ends in -ala, whoever it is about. It can also mean “didn’t”.
+
+    build:
+      - change: Start with a statement
+        english: I’m going.
+        tamil: nān pōr-ēn.
+        meaning: I go-I
+      - change: Put the “not” ending in place of -ēn
+        english: I’m not going.
+        tamil: nān pōg-ala.
+        meaning: I go-not
+        note: Also “I didn’t go”.
+      - change: Change the person; the verb stays the same
+        english: They’re not going.
+        tamil: avanga pōg-ala.
+        meaning: they go-not
+
+    sentences:
+      - english: We’re not going. (not you)
+        tamil: nānga pōg-ala.
+        meaning: we go-not
+      - english: Mom is not going.
+        tamil: ammā pōg-ala.
+        meaning: Mom go-not
+
+replies:
+  - tamil: enga pōra?
+    english: Where are you going?
+    answers:
+      - tamil: kaḍaikku pōrēn.
+        english: I’m going to the shop.
+      - tamil: vīṭṭukku.
+        english: Home.
+
+  - tamil: kaḍaikku pōriyā?
+    english: Are you going to the shop?
+    answers:
+      - tamil: āma, pōrēn.
+        english: Yes, I’m going.
+      - tamil: ille, vīṭṭukku pōrēn.
+        english: No, I’m going home.
+
+  - tamil: eppo kelambara?
+    english: When are you leaving?
+    answers:
+      - tamil: ippo kelambarēn.
+        english: I’m leaving now.
+
+  - tamil: yāru pōrānga?
+    english: Who is going?
+    answers:
+      - tamil: nān pōrēn.
+        english: I’m going.
+      - tamil: avanga pōrānga.
+        english: They’re going.

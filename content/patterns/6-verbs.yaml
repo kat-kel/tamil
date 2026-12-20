@@ -1,0 +1,75 @@
+# How to edit this page: see README.md in the content folder.
+
+title: Verbs side by side
+summary: Go, eat, do, drink, watch
+
+how it works:
+  - >-
+    Read down: the endings never change. “I” is always -ēn, and a question to “you” is
+    always -iyā?
+  - >-
+    Read across: the verb takes one shape for the present, shown above each row, and the
+    endings attach to it.
+  - >-
+    Some verbs add -r-: pō → pōr-. A light u drops first: sāpḍu → sāpḍr-. In panḍr-, a ḍ
+    slips in between n and r.
+  - >-
+    Others add -kkar-: kuḍi → kuḍikkar-. pāru loses its -ru first: pākkar-.
+  - "The basic word is also a casual command: sāpḍu, “eat!”"
+
+tables:
+  - columns:
+      - title: basic
+        hint: the plain verb
+      - title: -ēn
+        hint: I’m…
+      - title: -iyā?
+        hint: are you…?
+
+    rows:
+      - heading: Add -r-
+        label: pōr-
+        cards:
+          - english: go
+            tamil: pō
+          - english: I’m going
+            tamil: nān pōrēn
+          - english: are you going?
+            tamil: nī pōriyā?
+
+      - label: sāpḍr-
+        cards:
+          - english: eat
+            tamil: sāpḍu
+          - english: I’m eating
+            tamil: nān sāpḍrēn
+          - english: are you eating?
+            tamil: nī sāpḍriyā?
+
+      - label: panḍr-
+        cards:
+          - english: do
+            tamil: pannu
+          - english: I’m doing
+            tamil: nān panḍrēn
+          - english: are you doing…?
+            tamil: nī panḍriyā?
+
+      - heading: Add -kkar-
+        label: kuḍikkar-
+        cards:
+          - english: drink
+            tamil: kuḍi
+          - english: I’m drinking
+            tamil: nān kuḍikkarēn
+          - english: are you drinking?
+            tamil: nī kuḍikkariyā?
+
+      - label: pākkar-
+        cards:
+          - english: watch / see
+            tamil: pāru
+          - english: I’m watching
+            tamil: nān pākkarēn
+          - english: are you watching?
+            tamil: nī pākkariyā?

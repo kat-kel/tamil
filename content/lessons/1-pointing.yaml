@@ -1,0 +1,163 @@
+# How to edit this page: see README.md in the content folder.
+
+title: Pointing and asking
+summary: What’s this? Is that…?
+
+parts:
+  - title: This is, that is
+    rule: >-
+      The first sound tells you where: i- is near, a- is far, e- asks a question. There is
+      no word for “is” or “a” here, so “this is a shoe” is just “this shoe”.
+    see also: near-far-which
+
+    table of new words:
+      columns:
+        - title: i-
+          hint: near
+        - title: a-
+          hint: far
+        - title: e-
+          hint: question
+
+      rows:
+        - cards:
+            - english: this (on its own)
+              tamil: idu
+            - english: that (on its own)
+              tamil: adu
+            - english: which one?
+              tamil: edu
+              note: With a curled-back d, eḍu means “take!”
+
+    new words:
+      - english: shoe / shoes
+        tamil: seruppu
+        note: Sandals, or footwear in general.
+      - english: Mom
+        tamil: ammā
+
+    build:
+      - change: Start by pointing
+        english: this (on its own)
+        tamil: idu
+        meaning: this
+      - change: Say what it is
+        english: This is a shoe.
+        tamil: idu seruppu.
+        meaning: this shoe
+      - change: Point further away
+        english: That is a shoe.
+        tamil: adu seruppu.
+        meaning: that shoe
+
+    sentences:
+      - english: This is Mom.
+        tamil: idu ammā.
+        meaning: this Mom
+        note: For example, in a photo.
+      - english: That’s Mom.
+        tamil: adu ammā.
+        meaning: that Mom
+
+  - title: What and who
+    rule: >-
+      The question word goes exactly where the answer will go. Nothing moves to the front
+      as it does in English.
+    see also: questions
+
+    new words:
+      - english: what?
+        tamil: enna
+      - english: who?
+        tamil: yāru
+
+    build:
+      - change: Start with a statement
+        english: This is a shoe.
+        tamil: idu seruppu.
+        meaning: this shoe
+      - change: Put “what” in place of the shoe
+        english: What is this?
+        tamil: idu enna?
+        meaning: this what?
+      - change: Ask about a person instead
+        english: Who is this?
+        tamil: idu yāru?
+        meaning: this who?
+
+    sentences:
+      - english: What is that?
+        tamil: adu enna?
+        meaning: that what?
+      - english: Who is that?
+        tamil: adu yāru?
+        meaning: that who?
+
+  - title: Is it? Yes or no
+    rule: >-
+      Add -ā to the end to ask a yes/no question. A light u at the end drops first:
+      seruppu → seruppā? After ā, a v steps in: ammāvā? To say something is not so, put
+      ille at the end.
+    see also: yes-no-question
+
+    new words:
+      - english: yes
+        tamil: āma
+      - english: no / not
+        tamil: ille
+        note: You will also hear “illa”.
+
+    build:
+      - change: Start with a statement
+        english: This is a shoe.
+        tamil: idu seruppu.
+        meaning: this shoe
+      - change: Add -ā to ask; the light u drops
+        english: Is this a shoe?
+        tamil: idu serupp-ā?
+        meaning: this shoe-?
+      - change: Or put ille last, for “not”
+        english: This is not a shoe.
+        tamil: idu seruppu ille.
+        meaning: this shoe not
+
+    sentences:
+      - english: That one?
+        tamil: adu-vā?
+        meaning: that-?
+        note: The short words idu and adu keep their u, and a v steps in.
+      - english: Is that Mom?
+        tamil: adu ammā-vā?
+        meaning: that Mom-?
+      - english: That’s not Mom.
+        tamil: adu ammā ille.
+        meaning: that Mom not
+
+replies:
+  - tamil: idu enna?
+    english: What is this?
+    answers:
+      - tamil: seruppu.
+        english: A shoe.
+
+  - tamil: idu seruppā?
+    english: Is this a shoe?
+    answers:
+      - tamil: āma.
+        english: Yes.
+      - tamil: ille.
+        english: No.
+
+  - tamil: adu yāru?
+    english: Who is that?
+    answers:
+      - tamil: ammā.
+        english: Mom.
+
+  - tamil: aduvā?
+    english: That one?
+    answers:
+      - tamil: āma, adu.
+        english: Yes, that one.
+      - tamil: ille, idu.
+        english: No, this one.

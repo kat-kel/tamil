@@ -1,0 +1,98 @@
+# How to edit this page: see README.md in the content folder.
+
+title: Question words
+summary: What, where, when, how, who
+
+how it works:
+  - >-
+    Read across: the question word sits exactly where the answer will go. Nothing moves to
+    the front as it does in English: idu enna? → idu kāpi.
+  - >-
+    Most question words start with e-, the same question sound as in “Near, far, which”.
+    So enga? is answered by inga or anga, and eppo? by ippo.
+  - >-
+    Questions about people start with yār-. It takes the same endings as any other person:
+    yārōḍa like ennōḍa, yārukku like enakku.
+  - >-
+    Do not add -ā when there is a question word. -ā is only for yes/no questions.
+
+tables:
+  - columns:
+      - title: word
+      - title: question
+      - title: answer
+
+    rows:
+      - heading: "Things, places, times, ways: e-"
+        cards:
+          - english: what?
+            tamil: enna
+          - english: What is this?
+            tamil: idu enna?
+          - english: This is coffee.
+            tamil: idu kāpi.
+
+      - cards:
+          - english: which one?
+            tamil: edu
+          - english: Which one do you want?
+            tamil: unakku edu vēnum?
+          - english: I want this one.
+            tamil: enakku idu vēnum.
+
+      - cards:
+          - english: which ___? (before a noun)
+            tamil: enda
+          - english: Which house is yours?
+            tamil: enda vīḍu unnōḍadu?
+          - english: That house is mine.
+            tamil: anda vīḍu ennōḍadu.
+
+      - cards:
+          - english: where?
+            tamil: enga
+          - english: Where is the water?
+            tamil: tanni enga irukku?
+          - english: The water is here.
+            tamil: tanni inga irukku.
+
+      - cards:
+          - english: when?
+            tamil: eppo
+          - english: When are you going?
+            tamil: nī eppo pōra?
+          - english: I’m going now.
+            tamil: nān ippo pōrēn.
+
+      - cards:
+          - english: how?
+            tamil: eppaḍi
+          - english: How are you?
+            tamil: eppaḍi irukka?
+          - english: I’m fine.
+            tamil: nallā irukkēn.
+
+      - heading: "People: yār-"
+        cards:
+          - english: who?
+            tamil: yāru
+          - english: Who is that?
+            tamil: adu yāru?
+          - english: That’s Mom.
+            tamil: adu ammā.
+
+      - cards:
+          - english: whose?
+            tamil: yārōḍa
+          - english: Whose coffee is this?
+            tamil: idu yārōḍa kāpi?
+          - english: This is my coffee.
+            tamil: idu ennōḍa kāpi.
+
+      - cards:
+          - english: for whom?
+            tamil: yārukku
+          - english: Who is this for?
+            tamil: idu yārukku?
+          - english: This is for me.
+            tamil: idu enakku.

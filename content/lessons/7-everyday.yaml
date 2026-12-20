@@ -1,0 +1,180 @@
+# How to edit this page: see README.md in the content folder.
+
+title: Everyday phrases
+summary: Phrases you’ll hear, and how they work
+
+parts:
+  - title: It happens to me
+    rule: >-
+      Liking, knowing and understanding work like wanting: they happen “to me”, enakku.
+      With knowing and understanding, enakku is usually left out.
+    see also: whose-for-whom
+
+    build:
+      - change: Say it is clear to you
+        english: I understand.
+        tamil: puriyudu.
+        meaning: is_understood
+      - change: Add -ā to ask; the light u drops
+        english: Do you understand?
+        tamil: puriyud-ā?
+        meaning: is_understood-?
+      - change: Use -ala for “not”, as in pōgala
+        english: I don’t understand.
+        tamil: puriy-ala.
+        meaning: understood-not
+
+    sentences:
+      - english: I like coffee.
+        tamil: ena-kku kāpi piḍikkum.
+        meaning: to-me coffee is_liked
+      - english: Do you like coffee?
+        tamil: una-kku kāpi piḍikkum-ā?
+        meaning: to-you coffee is_liked-?
+      - english: I know.
+        tamil: teriyum.
+        meaning: is_known
+      - english: I don’t know.
+        tamil: teriyādu.
+        meaning: isn’t_known
+        note: This verb has its own “not” form.
+
+  - title: Have you eaten?
+    rule: >-
+      For the past, the middle of the verb changes, sāpḍr- → sāpṭ-, but the endings stay
+      the same. Asking if someone has eaten is often a friendly greeting.
+
+    new words:
+      - english: a little
+        tamil: konjam
+      - english: Enough.
+        tamil: pōdum.
+        note: Say this when someone keeps serving you.
+
+    build:
+      - change: Start with now
+        english: I’m eating.
+        tamil: nān sāpḍr-ēn.
+        meaning: I eat-I
+      - change: Change the middle for the past
+        english: I’ve eaten.
+        tamil: sāpṭ-ēn.
+        meaning: ate-I
+      - change: Ask with the “you” question ending
+        english: Have you eaten?
+        tamil: sāpṭ-iy-ā?
+        meaning: ate-you-?
+
+    sentences:
+      - english: Not yet.
+        tamil: innum ille.
+        meaning: still not
+      - english: It’s good.
+        tamil: nallā irukku.
+        meaning: well is
+        note: Works for food, movies and most other things.
+      - english: Is it good?
+        tamil: nallā irukk-ā?
+        meaning: well is-?
+      - english: I want a little. (short)
+        tamil: konjam vēnum.
+        meaning: a_little want
+
+  - title: Come! Wait! Eat!
+    rule: >-
+      The plain verb is also a casual command. To several people, or to someone older, add
+      -nga.
+
+    build:
+      - change: Use the plain verb
+        english: Eat!
+        tamil: sāpḍu!
+        meaning: eat
+      - change: Add -nga for several people, or someone older
+        english: Eat! (several people, or someone older)
+        tamil: sāpḍu-nga!
+        meaning: eat-you_all
+      - change: Put any detail before the verb
+        english: Eat a little! (several people, or someone older)
+        tamil: konjam sāpḍu-nga!
+        meaning: a_little eat-you_all
+
+    sentences:
+      - english: Come!
+        tamil: vā!
+        meaning: come
+        note: "To several people, or to someone older: vānga."
+      - english: Come here!
+        tamil: inga vā!
+        meaning: here come
+      - english: Look!
+        tamil: pāru!
+        meaning: look
+      - english: Wait a bit!
+        tamil: konjam iru!
+        meaning: a_little stay
+
+  - title: Let’s go
+    rule: -lām means “let’s”. Add -ā and it becomes “shall we?”
+    see also: yes-no-question
+
+    build:
+      - change: Start with the plain verb
+        english: go
+        tamil: pō
+        meaning: go
+      - change: Add -lām for “let’s”
+        english: Let’s go.
+        tamil: pō-lām.
+        meaning: go-let’s
+      - change: Add -ā to ask
+        english: Shall we go?
+        tamil: pō-lām-ā?
+        meaning: go-let’s-?
+
+    sentences:
+      - english: Let’s eat.
+        tamil: sāpḍa-lām.
+        meaning: eat-let’s
+      - english: Shall we eat?
+        tamil: sāpḍa-lām-ā?
+        meaning: eat-let’s-?
+
+replies:
+  - tamil: sāpṭiyā?
+    english: Have you eaten?
+    answers:
+      - tamil: sāpṭēn.
+        english: I’ve eaten.
+      - tamil: innum ille.
+        english: Not yet.
+
+  - tamil: konjam sāppāḍu vēnumā?
+    english: Want a little food?
+    answers:
+      - tamil: konjam vēnum.
+        english: I want a little.
+      - tamil: pōdum.
+        english: I’ve had enough.
+
+  - tamil: nallā irukkā?
+    english: Is it good?
+    answers:
+      - tamil: nallā irukku.
+        english: It’s good.
+
+  - tamil: puriyudā?
+    english: Do you understand?
+    answers:
+      - tamil: puriyudu.
+        english: I understand.
+      - tamil: puriyala.
+        english: I don’t understand.
+
+  - tamil: pōlāmā?
+    english: Shall we go?
+    answers:
+      - tamil: seri, pōlām.
+        english: OK, let’s go.
+      - tamil: konjam iru.
+        english: Wait a bit.

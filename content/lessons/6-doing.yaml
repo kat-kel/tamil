@@ -1,0 +1,163 @@
+# How to edit this page: see README.md in the content folder.
+
+title: Eating, watching, doing
+summary: New verbs, same endings
+
+parts:
+  - title: Eating
+    rule: >-
+      sāpḍu becomes sāpḍr-, and then takes the same endings as “go”. What you are eating
+      goes before the verb.
+    see also: verbs
+
+    new words:
+      - english: eat
+        tamil: sāpḍu
+      - english: breakfast (a light meal)
+        tamil: tiffin
+
+    build:
+      - change: Use the “I” ending you know
+        english: I’m eating.
+        tamil: nān sāpḍr-ēn.
+        meaning: I eat-I
+      - change: Put the food before the verb
+        english: I’m eating lunch.
+        tamil: nān lunch sāpḍr-ēn.
+        meaning: I lunch eat-I
+      - change: Ask “what”, with the “you” ending
+        english: What are you eating?
+        tamil: enna sāpḍr-a?
+        meaning: what eat-you?
+
+    sentences:
+      - english: Are you eating?
+        tamil: nī sāpḍr-iy-ā?
+        meaning: you eat-you-?
+      - english: We’re eating dinner. (you and me)
+        tamil: nāma dinner sāpḍr-ōm.
+        meaning: we dinner eat-we
+      - english: Are they eating breakfast?
+        tamil: avanga tiffin sāpḍr-āngal-ā?
+        meaning: they breakfast eat-they-?
+
+  - title: Drinking and watching
+    rule: >-
+      These verbs add -kkar- instead of -r-: kuḍi → kuḍikkar-, pāru → pākkar-. The endings
+      are still the same.
+    see also: verbs
+
+    new words:
+      - english: drink
+        tamil: kuḍi
+      - english: watch / see
+        tamil: pāru
+      - english: movie
+        tamil: paḍam
+      - english: a / one
+        tamil: oru
+        note: Often left out.
+
+    build:
+      - change: Use the “I” ending you know
+        english: I’m watching.
+        tamil: nān pākkar-ēn.
+        meaning: I watch-I
+      - change: Put what you’re watching before the verb
+        english: I’m watching a movie.
+        tamil: nān oru paḍam pākkar-ēn.
+        meaning: I a movie watch-I
+      - change: Ask “what”, with the “you” ending
+        english: What are you watching?
+        tamil: enna pākkar-a?
+        meaning: what watch-you?
+
+    sentences:
+      - english: We’re having coffee. (not you)
+        tamil: nānga kāpi kuḍikkar-ōm.
+        meaning: we coffee drink-we
+      - english: Are you drinking coffee?
+        tamil: nī kāpi kuḍikkar-iy-ā?
+        meaning: you coffee drink-you-?
+      - english: Which movie is that?
+        tamil: adu enda paḍam?
+        meaning: that which movie?
+      - english: Are they watching TV?
+        tamil: avanga TV pākkar-āngal-ā?
+        meaning: they TV watch-they-?
+      - english: We’re watching this show. (not you)
+        tamil: nānga inda show pākkar-ōm.
+        meaning: we this show watch-we
+      - english: Where are we watching the movie? (you and me)
+        tamil: nāma enga paḍam pākkar-ōm?
+        meaning: we where movie watch-we?
+
+  - title: Doing, with English verbs
+    rule: >-
+      pannu, “do”, becomes panḍr-. Put it after an English verb you know and most people
+      will understand: the English word stays the same, and panḍr- takes the ending.
+    see also: verbs
+
+    new words:
+      - english: do
+        tamil: pannu
+
+    build:
+      - change: Ask “what”, with the “you” ending
+        english: What are you doing?
+        tamil: enna panḍr-a?
+        meaning: what do-you?
+      - change: Answer with an English verb before panḍrēn
+        english: I’m making a call.
+        tamil: nān call panḍr-ēn.
+        meaning: I call do-I
+      - change: Change the English verb
+        english: I’m working.
+        tamil: nān work panḍr-ēn.
+        meaning: I work do-I
+      - change: Ask with the “you” question ending
+        english: Are you working?
+        tamil: nī work panḍr-iy-ā?
+        meaning: you work do-you-?
+
+    sentences:
+      - english: Are they waiting?
+        tamil: avanga wait panḍr-āngal-ā?
+        meaning: they wait do-they-?
+      - english: We’re cooking. (not you)
+        tamil: nānga cook panḍr-ōm.
+        meaning: we cook do-we
+      - english: They’re cooking.
+        tamil: avanga cook panḍr-ānga.
+        meaning: they cook do-they
+
+replies:
+  - tamil: enna panḍra?
+    english: What are you doing?
+    answers:
+      - tamil: paḍam pākkarēn.
+        english: I’m watching a movie.
+      - tamil: onnum ille.
+        english: Nothing.
+
+  - tamil: enna sāpḍra?
+    english: What are you eating?
+    answers:
+      - tamil: tiffin sāpḍrēn.
+        english: I’m eating breakfast.
+
+  - tamil: TV pākkariyā?
+    english: Are you watching TV?
+    answers:
+      - tamil: āma, pākkarēn.
+        english: Yes, I’m watching.
+      - tamil: ille, work panḍrēn.
+        english: No, I’m working.
+
+  - tamil: avanga enna panḍrānga?
+    english: What are they doing?
+    answers:
+      - tamil: cook panḍrānga.
+        english: They’re cooking.
+      - tamil: wait panḍrānga.
+        english: They’re waiting.

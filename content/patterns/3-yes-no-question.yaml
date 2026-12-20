@@ -1,0 +1,96 @@
+# How to edit this page: see README.md in the content folder.
+
+title: Asking yes or no
+summary: -ā?
+
+how it works:
+  - >-
+    Add -ā to turn a word or a whole sentence into a yes/no question. The order of the
+    words stays the same.
+  - >-
+    It goes on the end of the last word: unakku kāpi vēnum → unakku kāpi vēnumā?
+  - >-
+    Tamil does not like two vowels in a row, so a y or a v steps in between them:
+    kāpi-y-ā, ammā-v-ā.
+  - >-
+    A light u at the end usually drops instead: enakku → enakkā. The short words idu and
+    adu keep theirs and take v.
+  - "Words that hide an l get it back: avanga → avangalā?"
+
+tables:
+  - columns:
+      - title: word
+      - title: -ā?
+        hint: question
+
+    rows:
+      - heading: "After m: just add -ā"
+        cards:
+          - english: want
+            tamil: vēnum
+          - english: want? (do you want it?)
+            tamil: vēnumā?
+
+      - cards:
+          - english: let’s go
+            tamil: pōlām
+          - english: shall we go?
+            tamil: pōlāmā?
+
+      - heading: "After i or a: y steps in"
+        cards:
+          - english: coffee
+            tamil: kāpi
+          - english: coffee?
+            tamil: kāpiyā?
+
+      - cards:
+          - english: there
+            tamil: anga
+          - english: there?
+            tamil: angayā?
+
+      - heading: "After ā, and idu / adu: v steps in"
+        cards:
+          - english: Mom
+            tamil: ammā
+          - english: Mom?
+            tamil: ammāvā?
+
+      - cards:
+          - english: this one
+            tamil: idu
+          - english: this one?
+            tamil: iduvā?
+
+      - cards:
+          - english: that one
+            tamil: adu
+          - english: that one?
+            tamil: aduvā?
+
+      - heading: The light u drops
+        cards:
+          - english: for me
+            tamil: enakku
+          - english: for me?
+            tamil: enakkā?
+
+      - cards:
+          - english: there is some
+            tamil: irukku
+          - english: is there any?
+            tamil: irukkā?
+
+      - cards:
+          - english: yours
+            tamil: unnōḍadu
+          - english: yours?
+            tamil: unnōḍadā?
+
+      - heading: The hidden l comes back
+        cards:
+          - english: they
+            tamil: avanga
+          - english: is it them?
+            tamil: avangalā?
