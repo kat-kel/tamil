@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { CardPage } from './components/FlipCard'
 import { findLetter } from './data/alphabet'
 import { lessons, patterns } from './data/phrases'
 import { Alphabet, Pronunciation } from './pages/Alphabet'
@@ -73,7 +74,7 @@ export function App() {
           </a>
         </nav>
       </header>
-      <main>{page}</main>
+      <main>{alphabet ? page : <CardPage>{page}</CardPage>}</main>
     </>
   )
 }

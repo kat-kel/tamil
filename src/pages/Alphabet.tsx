@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react'
-import { AlphabetMatrix } from '../components/AlphabetMatrix'
+import { AlphabetMatrix, centreOn } from '../components/AlphabetMatrix'
 import { Deck, type DeckCard } from '../components/Deck'
 import { LetterPopup } from '../components/LetterPopup'
 import {
@@ -87,7 +87,8 @@ function useLetters(open?: Parts) {
       // Another group may have been picked since.
       const back = cell ?? document.querySelector<HTMLElement>('.matrix')
       back?.focus({ preventScroll: true })
-      cell?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+      // Going back a step may have put the page where it was before the letter was opened.
+      if (cell) centreOn(cell)
       last.current = undefined
       added.current = false
     }

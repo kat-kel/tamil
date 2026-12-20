@@ -5,6 +5,18 @@ import { TamilLetter } from './TamilLetter'
 // ஃ never combines with a root, so it has no column.
 const columns = vowels.slice(0, signs.length)
 
+/**
+ * Moves the matrix and the page so that a letter is in the middle of the screen, or as near as it
+ * gets. The frozen vowels only move sideways, and the frozen roots only up and down.
+ */
+export function centreOn(cell: Element, behavior: ScrollBehavior = 'instant') {
+  cell.scrollIntoView({
+    block: cell.closest('thead') ? 'nearest' : 'center',
+    inline: cell.closest('tbody th') ? 'nearest' : 'center',
+    behavior,
+  })
+}
+
 type Props = {
   /** The rows to show. */
   roots: Letter[]
@@ -15,7 +27,7 @@ type Props = {
 
 /**
  * Roots down the side, vowels across the top, and every combination where they meet.
- * Each one opens in a popup, and stays lit and in view while it is open.
+ * Each one opens in a popup, and stays lit and in the middle while it is open.
  */
 export function AlphabetMatrix({ roots, showLatin, open }: Props) {
   const box = useRef<HTMLDivElement>(null)
@@ -25,7 +37,8 @@ export function AlphabetMatrix({ roots, showLatin, open }: Props) {
 
   const lit = useRef<HTMLAnchorElement>(null)
   useEffect(() => {
-    lit.current?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (lit.current) centreOn(lit.current, still ? 'instant' : 'smooth')
   }, [open])
 
   function cell({ letter, sound }: Letter, drawn: ReactNode = letter) {
