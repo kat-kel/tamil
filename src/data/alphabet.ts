@@ -1,5 +1,4 @@
 // Tamil letters. `sound` is the romanisation. Help with saying them is in content/alphabet.yaml.
-// Dots and lines tell similar letters apart. The phrase cards use only two of them, ḍ and ṭ.
 
 export type Letter = {
   letter: string

@@ -140,10 +140,6 @@ export function Alphabet({ open, ...props }: Props & { open?: Parts }) {
           </a>
         </p>
       </div>
-      <p className="muted">
-        Dots and lines under or over the Latin letters tell apart sounds that English spells the same
-        way.
-      </p>
     </>
   )
 }
