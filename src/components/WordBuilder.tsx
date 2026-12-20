@@ -1,14 +1,14 @@
 import { useRef, useState, type MouseEvent, type PointerEvent } from 'react'
-import { consonants, grantha, signs, vowels } from '../data/alphabet'
-import { isConsonant, PULLI, said, spelled, type Syllable } from '../data/translit'
+import { family, roots, standalone } from '../data/alphabet'
+import { said, spelled, type Syllable } from '../data/translit'
+import { RootPicker } from './RootPicker'
 
 type Tile = Syllable & { id: number }
 
-type Item = { kind: 'letter'; letter: string } | { kind: 'sign'; sign: string }
-type Source = Item | { kind: 'tile'; id: number }
+type Source = { kind: 'new'; syllable: Syllable } | { kind: 'tile'; id: number }
 type Ghost = { text: string; x: number; y: number }
 
-const allSigns = [PULLI, ...signs.map(([sign]) => sign).filter(Boolean)]
+const groupOf = (letter: string) => roots.find((root) => root.letter === letter) ?? standalone
 
 /** Drag-and-drop built on pointer events, so it works with both mouse and touch. */
 function useDrag(onDrop: (source: Source, x: number, y: number) => void) {
@@ -55,28 +55,30 @@ export function WordBuilder() {
   const [word, setWord] = useState<Tile[]>([])
   const [selected, setSelected] = useState<number | null>(null)
   const [revealed, setRevealed] = useState(false)
+  const [group, setGroup] = useState(standalone)
   const nextId = useRef(0)
 
-  // Vowel signs go on the selected square, or else the last one.
-  const target = word.find((t) => t.id === selected) ?? word.at(-1)
+  const chosen = word.find((t) => t.id === selected)
 
-  function change(next: Tile[], keepSelected: number | null = null) {
+  function change(next: Tile[]) {
     setWord(next)
-    setSelected(keepSelected)
+    setSelected(null)
     setRevealed(false)
   }
 
-  function insert(letter: string, at?: number) {
-    const after = word.findIndex((t) => t.id === selected)
-    const index = at ?? (after < 0 ? word.length : after + 1)
-    change(word.toSpliced(index, 0, { id: nextId.current++, letter, sign: '' }))
+  function insert(syllable: Syllable, at: number) {
+    change(word.toSpliced(at, 0, { id: nextId.current++, ...syllable }))
   }
 
-  function addSign(sign: string, id = target?.id) {
-    change(
-      word.map((t) => (t.id === id && isConsonant(t.letter) ? { ...t, sign } : t)),
-      selected,
-    )
+  /** Swaps the selected square for this one, or else adds it to the end. */
+  function add(syllable: Syllable) {
+    if (chosen) change(word.map((t) => (t === chosen ? { ...t, ...syllable } : t)))
+    else insert(syllable, word.length)
+  }
+
+  function select(tile: Tile) {
+    setSelected(tile.id === selected ? null : tile.id)
+    setGroup(groupOf(tile.letter))
   }
 
   const remove = (id: number) => change(word.filter((t) => t.id !== id))
@@ -91,10 +93,8 @@ export function WordBuilder() {
       at = Number(square.dataset.index) + (x > box.left + box.width / 2 ? 1 : 0)
     }
 
-    if (source.kind === 'sign') {
-      if (onWord) addSign(source.sign, square ? word[Number(square.dataset.index)].id : undefined)
-    } else if (source.kind === 'letter') {
-      if (onWord) insert(source.letter, at ?? word.length)
+    if (source.kind === 'new') {
+      if (onWord) insert(source.syllable, at ?? word.length)
     } else {
       const tile = word.find((t) => t.id === source.id)!
       if (!onWord) return remove(tile.id)
@@ -121,25 +121,16 @@ export function WordBuilder() {
     )
   }
 
-  const letterCards = (letters: { letter: string; sound: string }[]) => (
-    <div className="tray">
-      {letters.map(({ letter }) =>
-        card(letter, { kind: 'letter', letter }, letter, () => insert(letter)),
-      )}
-    </div>
-  )
-
-  const signBase = target && isConsonant(target.letter) ? target.letter : '◌'
   const written = spelled(word)
   const pronounced = said(word)
 
   return (
     <>
-      <a href="#/alphabet">← All letter sets</a>
+      <a href="#/alphabet">← Alphabet</a>
       <h1>Word builder</h1>
       <p>
-        Drag letters into the box, or tap them. A vowel sign changes the last consonant; tap a
-        letter in the box to change that one instead. Drag a letter out to remove it.
+        Pick a root letter, then tap or drag one of its forms into the box. Tap a letter in the box
+        to swap it for another. Drag a letter out to remove it.
       </p>
 
       <div className="workbench">
@@ -150,7 +141,7 @@ export function WordBuilder() {
               String(t.id),
               { kind: 'tile', id: t.id },
               t.letter + t.sign,
-              () => setSelected(t.id === selected ? null : t.id),
+              () => select(t),
               { 'data-index': i, 'aria-pressed': t.id === selected },
             ),
           )}
@@ -159,7 +150,11 @@ export function WordBuilder() {
           <button type="button" disabled={!word.length} onClick={() => setRevealed(true)}>
             Reveal
           </button>
-          <button type="button" disabled={!word.length} onClick={() => remove(target!.id)}>
+          <button
+            type="button"
+            disabled={!word.length}
+            onClick={() => remove((chosen ?? word.at(-1)!).id)}
+          >
             Delete letter
           </button>
           <button type="button" disabled={!word.length} onClick={() => change([])}>
@@ -180,18 +175,13 @@ export function WordBuilder() {
         </div>
       </div>
 
-      <h2>Vowel signs</h2>
+      <RootPicker current={group} onPick={setGroup} />
       <div className="tray">
-        {allSigns.map((sign) =>
-          card(sign, { kind: 'sign', sign }, signBase + sign, () => addSign(sign)),
-        )}
+        {family(group).map(({ letter, base, sign }) => {
+          const syllable = { letter: base, sign }
+          return card(letter, { kind: 'new', syllable }, letter, () => add(syllable))
+        })}
       </div>
-      <h2>Consonants</h2>
-      {letterCards(consonants)}
-      <h2>Vowels</h2>
-      {letterCards(vowels)}
-      <h2>Borrowed letters</h2>
-      {letterCards(grantha)}
 
       {ghost && (
         <span className="tile ghost" lang="ta" style={{ left: ghost.x, top: ghost.y }}>

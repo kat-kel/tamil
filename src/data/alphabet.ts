@@ -69,10 +69,31 @@ export const signs: [sign: string, vowel: string][] = [
   ['ௌ', 'au'],
 ]
 
-export function combinations(consonant: Letter): Letter[] {
-  const stem = consonant.sound.slice(0, -1)
+/** Every letter in the usual Tamil order, with the borrowed letters last. */
+export const alphabet: Letter[] = [...vowels, ...consonants, ...grantha]
+
+/** The letters that change shape to show which vowel follows them. */
+export const roots: Letter[] = [...consonants, ...grantha]
+
+/** Vowels said with no root before them are grouped under அ. */
+export const standalone = vowels[0]
+
+export const PULLI = '்'
+
+/** A letter as written, with the parts it is made of. */
+export type Form = Letter & { base: string; sign: string }
+
+/** All the forms built on one root: க் க கா கி … For அ, the vowels that stand alone. */
+export function family(root: Letter): Form[] {
+  if (root === standalone) return vowels.map((v) => ({ ...v, base: v.letter, sign: '' }))
+  const stem = root.sound.slice(0, -1)
+  const form = (sign: string, vowel: string, hint?: string): Form => ({
+    ...l(root.letter + sign, stem + vowel, hint),
+    base: root.letter,
+    sign,
+  })
   return [
-    l(`${consonant.letter}்`, stem, 'the dot (puḷḷi) removes the vowel'),
-    ...signs.map(([sign, vowel]) => l(consonant.letter + sign, stem + vowel)),
+    form(PULLI, '', 'the dot (puḷḷi) removes the vowel'),
+    ...signs.map(([sign, vowel]) => form(sign, vowel)),
   ]
 }

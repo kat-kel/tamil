@@ -1,100 +1,94 @@
-import { useState } from 'react'
 import { Deck, type DeckCard } from '../components/Deck'
-import { WordBuilder } from '../components/WordBuilder'
-import { combinations, consonants, grantha, vowels, type Letter } from '../data/alphabet'
+import { Matrix } from '../components/Matrix'
+import { alphabet, type Letter } from '../data/alphabet'
 
-const sections = [
-  { id: 'vowels', title: 'Vowels', sample: 'அ ஆ இ' },
-  { id: 'consonants', title: 'Consonants', sample: 'க ங ச' },
-  { id: 'combinations', title: 'Consonant + vowel', sample: 'கா கி கு' },
-  { id: 'grantha', title: 'Borrowed letters', sample: 'ஜ ஸ ஹ' },
-  { id: 'builder', title: 'Word builder', sample: 'அம்மா' },
-] as const
-
-export function AlphabetHome() {
-  return (
-    <>
-      <h1>Alphabet</h1>
-      <p>
-        Pick a set of letters. Dots and lines under or over the romanised letters tell apart sounds
-        that English spells the same way.
-      </p>
-      <ul className="tiles">
-        {sections.map((s) => (
-          <li key={s.id}>
-            <a href={`#/alphabet/${s.id}`}>
-              <span className="main">{s.title}</span>
-              <span className="muted" lang="ta">
-                {s.sample}
-              </span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </>
-  )
-}
-
-function toDeck(letters: Letter[], reversed: boolean): DeckCard[] {
+/** The Tamil letter is on both faces. Turning a card over always shows its sound. */
+function toDeck(letters: Letter[], showLatin: boolean): DeckCard[] {
   return letters.map((item) => {
     const letter = (
       <span className="letter" lang="ta">
         {item.letter}
       </span>
     )
-    const sound = (
-      <>
-        <span className="main">{item.sound}</span>
-        {item.hint && <span className="note">{item.hint}</span>}
-      </>
+    const both = (
+      <span className="pair">
+        {letter}
+        <span className="main" lang="ta-Latn">
+          {item.sound}
+        </span>
+      </span>
     )
     return {
-      key: `${reversed}-${item.letter}`,
-      front: reversed ? sound : letter,
-      back: reversed ? letter : sound,
+      key: item.letter,
+      front: showLatin ? both : letter,
+      back: (
+        <>
+          {both}
+          {item.hint && <span className="note">{item.hint}</span>}
+        </>
+      ),
     }
   })
 }
 
-export function AlphabetSection({ id }: { id: string }) {
-  const [reversed, setReversed] = useState(false)
-  const [base, setBase] = useState(consonants[0])
-  const section = sections.find((s) => s.id === id)
-  if (!section) return <AlphabetHome />
-  if (section.id === 'builder') return <WordBuilder />
+type Props = {
+  showLatin: boolean
+  onShowLatin: (show: boolean) => void
+}
 
-  const letters = {
-    vowels,
-    consonants,
-    grantha,
-    combinations: combinations(base),
-  }[section.id]
+function LatinToggle({ showLatin, onShowLatin }: Props) {
+  return (
+    <button type="button" onClick={() => onShowLatin(!showLatin)}>
+      {showLatin ? 'Hide Latin letters' : 'Show Latin letters'}
+    </button>
+  )
+}
 
+/** The landing page: how every root combines with every vowel. */
+export function Alphabet(props: Props) {
   return (
     <>
-      <a href="#/alphabet">← All letter sets</a>
-      <h1>{section.title}</h1>
-      <div className="toolbar">
-        <button type="button" onClick={() => setReversed(!reversed)}>
-          {reversed ? 'Showing: sound → letter' : 'Showing: letter → sound'}
-        </button>
+      <h1>Alphabet</h1>
+      <div className="links">
+        <a className="button" href="#/alphabet/builder">
+          Word builder →
+        </a>
+        <a className="button" href="#/alphabet/pronunciation">
+          Pronunciation →
+        </a>
       </div>
-      {section.id === 'combinations' && (
-        <div className="picker" role="group" aria-label="Choose a consonant">
-          {consonants.map((item) => (
-            <button
-              key={item.letter}
-              type="button"
-              lang="ta"
-              aria-pressed={item === base}
-              onClick={() => setBase(item)}
-            >
-              {item.letter}
-            </button>
-          ))}
-        </div>
-      )}
-      <Deck key={`${section.id}-${base.letter}-${reversed}`} cards={toDeck(letters, reversed)} small />
+      <p>
+        Each root, down the side, joins with a sign for the vowel said after it. The{' '}
+        <span className="sign-colour">sign is in this colour</span>, except with u and ū, where the
+        two usually fuse into a new shape to learn whole. Tap a letter to see what it is made of.
+      </p>
+      <div className="toolbar">
+        <LatinToggle {...props} />
+      </div>
+      <Matrix key={`${props.showLatin}`} showLatin={props.showLatin} />
+    </>
+  )
+}
+
+/** Every letter as a flip card, with help saying it. */
+export function Pronunciation(props: Props) {
+  return (
+    <>
+      <a href="#/alphabet">← Alphabet</a>
+      <h1>Pronunciation</h1>
+      <p>
+        Tap a letter for help saying it. Dots and lines under or over the Latin letters tell apart
+        sounds that English spells the same way.
+      </p>
+      <div className="toolbar sticky">
+        <LatinToggle {...props} />
+      </div>
+      <Deck
+        key={`${props.showLatin}`}
+        cards={toDeck(alphabet, props.showLatin)}
+        small
+        fixedOrder
+      />
     </>
   )
 }

@@ -11,12 +11,19 @@
   /* Yellow is too pale for text on white: use it for fills, with --on-accent text. */
   --accent: light-dark(#ffd52e, #ffd94a);
   --on-accent: #101512;
+  /* The vowel sign inside a letter of the alphabet. */
+  --sign: light-dark(#c62828, #ffd94a);
   font-family: system-ui, sans-serif, 'Tamil Sangam MN', 'Noto Sans Tamil';
   line-height: 1.5;
 }
 
 * {
   box-sizing: border-box;
+}
+
+/* The bundled font, so Tamil looks the same on every device. */
+[lang='ta'] {
+  font-family: 'Noto Sans Tamil', system-ui, sans-serif;
 }
 
 body {
@@ -172,6 +179,28 @@ button {
   cursor: pointer;
 }
 
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* A link that looks like a button. */
+.button {
+  display: inline-block;
+  padding: 0.6rem 1.2rem;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.button:hover {
+  border-color: var(--primary);
+}
+
 .toolbar,
 .picker {
   display: flex;
@@ -206,6 +235,133 @@ button {
   border: 0;
   background: none;
   perspective: 60rem;
+}
+
+.toolbar.sticky {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  margin: 0;
+  padding: 0.5rem 0;
+  background: var(--bg);
+}
+
+/* Scrolls both ways on its own, so the vowels and roots can stay in view. */
+.matrix {
+  max-height: 85vh;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--surface);
+}
+
+.matrix table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.matrix th,
+.matrix td {
+  height: 1px; /* Lets the buttons fill their cells. */
+  padding: 0;
+  border: 0 solid var(--line);
+  border-width: 0 1px 1px 0;
+  font-weight: inherit;
+}
+
+.matrix thead th,
+.matrix thead td {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--back);
+}
+
+.matrix tbody th,
+.matrix thead td {
+  position: sticky;
+  left: 0;
+  background: var(--back);
+}
+
+.matrix thead td {
+  z-index: 2;
+}
+
+.matrix button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  min-width: 3.4rem;
+  padding: 0.3rem 0.2rem;
+  border: 0;
+  background: none;
+  white-space: nowrap;
+}
+
+.matrix button:focus-visible {
+  outline-offset: -2px;
+}
+
+.matrix button.lit {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.matrix-letter {
+  font-size: 1.2rem;
+}
+
+/* The root is drawn over the whole letter, pushed right by any sign written before it. */
+.joined {
+  position: relative;
+  display: inline-block;
+  color: var(--sign);
+}
+
+.root {
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: var(--text);
+}
+
+.root::before {
+  content: attr(data-space);
+  visibility: hidden;
+}
+
+.root::after {
+  content: attr(data-root);
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+.sign-colour {
+  color: var(--sign);
+  font-weight: 600;
+}
+
+/* Red in dark mode too, because the picked cells are yellow. */
+.lit .joined {
+  color: #b71c1c;
+}
+
+.lit .root {
+  color: var(--on-accent);
+}
+
+.latin {
+  font-size: 0.85rem;
+}
+
+/* Keeps its space, so nothing moves when a letter is revealed. */
+.latin.hidden {
+  visibility: hidden;
 }
 
 /* Both faces share one grid cell, so the card is as tall as the taller face. */
@@ -304,6 +460,14 @@ button {
 
 .letter {
   font-size: 2.5rem;
+}
+
+.pair {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0 0.6rem;
 }
 
 .next {

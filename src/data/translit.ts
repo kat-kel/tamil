@@ -1,4 +1,4 @@
-import { consonants, grantha, signs, vowels } from './alphabet'
+import { PULLI, roots, signs, vowels } from './alphabet'
 
 /** One square in a word: a vowel, or a consonant with its vowel sign. */
 export type Syllable = {
@@ -7,13 +7,11 @@ export type Syllable = {
   sign: string
 }
 
-export const PULLI = '்'
-
-const consonantSounds = new Map([...consonants, ...grantha].map((c) => [c.letter, c.sound]))
+const consonantSounds = new Map(roots.map((c) => [c.letter, c.sound]))
 const vowelSounds = new Map(vowels.map((v) => [v.letter, v.sound]))
 const signSounds = new Map([...signs, [PULLI, ''] as const])
 
-export const isConsonant = (letter: string) => consonantSounds.has(letter)
+const isConsonant = (letter: string) => consonantSounds.has(letter)
 
 const nasals = 'ஙஞணநமன'
 const afterNasal: Record<string, string> = { க: 'g', ச: 'j', ட: 'ḍ', த: 'd', ப: 'b' }
