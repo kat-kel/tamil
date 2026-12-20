@@ -209,15 +209,13 @@ button {
   margin-bottom: 0.75rem;
 }
 
-.toolbar button,
-.picker button {
+.toolbar button {
   padding: 0.3rem 0.8rem;
   border: 1px solid var(--line);
   border-radius: 0.5rem;
   background: var(--surface);
 }
 
-.picker button[aria-pressed='true'],
 .picker a[aria-current='page'] {
   border-color: var(--primary);
   background: var(--accent);
@@ -250,6 +248,8 @@ button {
 .matrix {
   max-height: 85vh;
   overflow: auto;
+  /* Keeps the open letter clear of the frozen row and column, and of floating scrollbars. */
+  scroll-padding: 3.6rem 1rem 1rem 3.6rem;
   border: 1px solid var(--line);
   border-radius: 0.75rem;
   background: var(--surface);
@@ -263,18 +263,24 @@ button {
 
 .matrix th,
 .matrix td {
-  height: 1px; /* Lets the buttons fill their cells. */
+  height: 1px; /* Lets the links fill their cells. */
   padding: 0;
   border: 0 solid var(--line);
   border-width: 0 1px 1px 0;
   font-weight: inherit;
 }
 
+/* Between the groups of roots. */
+.matrix .new-group > * {
+  border-top: 3px solid var(--muted);
+}
+
+/* Letters scroll behind the roots, the roots behind the vowels, and both behind the corner. */
 .matrix thead th,
 .matrix thead td {
   position: sticky;
   top: 0;
-  z-index: 1;
+  z-index: 2;
   background: var(--back);
 }
 
@@ -282,14 +288,15 @@ button {
 .matrix thead td {
   position: sticky;
   left: 0;
+  z-index: 1;
   background: var(--back);
 }
 
 .matrix thead td {
-  z-index: 2;
+  z-index: 3;
 }
 
-.matrix button {
+.matrix a {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -299,14 +306,25 @@ button {
   padding: 0.3rem 0.2rem;
   border: 0;
   background: none;
+  color: inherit;
+  text-decoration: none;
   white-space: nowrap;
 }
 
-.matrix button:focus-visible {
+/* The frozen letters don't need to keep clear of themselves. */
+.matrix thead a {
+  scroll-margin-top: -3.6rem;
+}
+
+.matrix tbody th a {
+  scroll-margin-left: -3.6rem;
+}
+
+.matrix a:focus-visible {
   outline-offset: -2px;
 }
 
-.matrix button.lit {
+.matrix a.lit {
   background: var(--accent);
   color: var(--on-accent);
 }
@@ -346,7 +364,7 @@ button {
   font-weight: 600;
 }
 
-/* Red in dark mode too, because the picked cells are yellow. */
+/* Red in dark mode too, because the lit cells are yellow. */
 .lit .joined {
   color: #b71c1c;
 }
@@ -359,7 +377,7 @@ button {
   font-size: 0.85rem;
 }
 
-/* Keeps its space, so nothing moves when a letter is revealed. */
+/* Keeps its space, so nothing moves when the Latin letters are shown. */
 .latin.hidden {
   visibility: hidden;
 }
@@ -475,66 +493,406 @@ button {
   text-align: right;
 }
 
-.workbench {
+/* A letter, opened from the matrix: how it is said, an example, and how it is written. */
+.letter-popup {
+  padding: 0 1rem 1rem;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--surface);
+}
+
+.letter-popup:focus {
+  outline: none;
+}
+
+.letter-popup p,
+.letter-popup .hints {
+  margin: 0.6rem 0;
+}
+
+.letter-popup h3 {
+  margin: 1rem 0 0;
+  font-size: 0.95rem;
+}
+
+.letter-popup h3 + p {
+  margin: 0;
+}
+
+.popup-top {
   position: sticky;
   top: 0;
   z-index: 1;
-  padding: 0.5rem 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--surface);
+}
+
+.popup-top button {
+  align-self: flex-start;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-right: -0.75rem;
+  border: 0;
+  background: none;
+  font-size: 1.2rem;
+}
+
+.about-letter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1rem;
+  margin: 0;
+}
+
+.about-letter [lang='ta'] {
+  font-size: 3.25rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.about-letter [lang='ta-Latn'] {
+  color: var(--primary);
+  font-size: 1.9rem;
+}
+
+/* On a small screen, it fills the screen. The rest of the page is hidden, and can't be scrolled. */
+@media (max-width: 47.99rem), (max-height: 30rem) {
+  .letter-popup {
+    position: fixed;
+    inset: 0;
+    z-index: 4;
+    padding: 1rem;
+    border: 0;
+    border-radius: 0;
+    overscroll-behavior: contain;
+  }
+
+  html:has(.letter-popup) {
+    overflow: hidden;
+  }
+
+  body:has(.letter-popup) {
+    visibility: hidden;
+  }
+
+  .letter-popup {
+    visibility: visible;
+  }
+
+  .popup-top {
+    position: static;
+  }
+
+  /* Stays in the corner if the help is long enough to scroll. */
+  .popup-top button {
+    position: fixed;
+    top: 0.75rem;
+    right: 0.75rem;
+    margin: 0;
+    border-radius: 50%;
+    background: var(--back);
+  }
+
+  .about-letter {
+    padding-right: 3rem;
+  }
+
+  .about-letter [lang='ta'] {
+    font-size: 5.5rem;
+  }
+
+  .about-letter [lang='ta-Latn'] {
+    font-size: 2.75rem;
+  }
+}
+
+/* On a larger screen, it sits beside the matrix. */
+@media (min-width: 48rem) and (min-height: 30.01rem) {
+  .matrix-and-popup {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .matrix {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .letter-popup {
+    position: sticky;
+    top: 1rem;
+    flex: none;
+    width: 17rem;
+    max-height: calc(100vh - 2rem);
+  }
+}
+
+/* With room to spare, it goes in the margin, and the matrix keeps its full width. */
+@media (min-width: 90rem) and (min-height: 30.01rem) {
+  .letter-popup {
+    margin-right: -18rem;
+  }
+}
+
+.hint::first-letter {
+  text-transform: uppercase;
+}
+
+.lone-sign {
+  display: inline-block;
+}
+
+.hints {
+  margin: 1rem 0;
+}
+
+.hints div {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.hints dt {
+  min-width: 1.75rem;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.hints dd {
+  margin: 0;
+}
+
+.example {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 1rem;
+  margin: 0;
+}
+
+.example [lang='ta'],
+.written [lang='ta'] {
+  font-size: 1.75rem;
+}
+
+.written {
+  margin: 0;
+}
+
+.written a {
+  text-decoration: none;
+}
+
+/* Reading a word. The word and its sound stay in view above the keys. */
+.word-reader {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  max-width: 27rem;
+  margin: 0 auto;
+}
+
+.word-reader h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.word-reader .result {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding-bottom: 0.5rem;
   background: var(--bg);
 }
 
-.word,
-.tray {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
+.word-reader .muted {
+  margin: 0;
 }
 
+.spoken {
+  min-height: 2.6rem;
+  color: var(--primary);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 2.6rem;
+  overflow-wrap: anywhere;
+}
+
+.spoken.long {
+  font-size: 1.3rem;
+}
+
+/* A fixed height, so the keys never move. Two rows fit, and longer text scrolls. */
 .word {
-  align-items: center;
-  min-height: 4.75rem;
-  margin-bottom: 0.5rem;
-  padding: 0.6rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 0.4rem;
+  height: 8.6rem;
+  padding: 0.4rem;
+  overflow-y: auto;
   border: 2px dashed var(--line);
   border-radius: 0.75rem;
 }
 
-.tile {
-  min-width: 3rem;
-  padding: 0.25rem 0.4rem;
+.word .muted {
+  padding: 0.5rem;
+}
+
+.word button,
+.keys button,
+.lookalikes button {
   border: 1px solid var(--line);
   border-radius: 0.5rem;
   background: var(--surface);
-  font-size: 1.6rem;
-  cursor: grab;
-  touch-action: none;
-  user-select: none;
-  -webkit-user-select: none;
 }
 
-.tile[aria-pressed='true'] {
+.word button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.5rem;
+  height: 3.7rem;
+  padding: 0.1rem 0.4rem;
+}
+
+.word [lang='ta'] {
+  font-size: 1.5rem;
+  line-height: 2.2rem;
+}
+
+.word .latin {
+  line-height: 1rem;
+}
+
+.word .latin.changed {
+  color: var(--sign);
+  font-weight: 700;
+}
+
+.word button.lit,
+.keys button.lit {
   border-color: var(--primary);
   background: var(--accent);
   color: var(--on-accent);
 }
 
-.ghost {
-  position: fixed;
-  z-index: 2;
-  transform: translate(-50%, -50%);
-  text-align: center;
-  pointer-events: none;
-  box-shadow: 0 0.4rem 1rem rgb(0 0 0 / 25%);
+.word button.lit .latin.changed {
+  color: #8e1b1b;
 }
 
-.answer {
+.word button.waiting {
+  border: 2px dashed var(--primary);
+}
+
+.why {
+  min-height: 1.5rem;
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
+}
+
+/* As tall as the lookalikes, which take its place after the first letter. */
+.first-shape {
+  min-height: 2.75rem;
+  line-height: 1.375rem;
+}
+
+.first-shape p {
+  margin: 0;
+}
+
+.first-shape p:first-child {
+  font-weight: 600;
+}
+
+.lookalikes {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 1rem;
-  min-height: 1.75rem;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
 }
 
+.lookalikes button {
+  min-width: 2.75rem;
+  height: 2.75rem;
+  padding: 0 0.6rem;
+  font-size: 1.25rem;
+}
+
+/* Holds the vowels or the marks, whichever the next tap may need, without moving the letters. */
+.slot {
+  height: 7.5rem;
+}
+
+.keys {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.4rem;
+  margin-top: 0.3rem;
+}
+
+.keys.six {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+/* The last three forms have a part on each side of the root. */
+.keys.wide {
+  grid-template-columns: repeat(3, minmax(0, 4fr)) repeat(3, minmax(0, 5fr));
+}
+
+.keys.two {
+  grid-template-columns: 2fr 1fr;
+}
+
+.keys button {
+  height: 2.75rem;
+  padding: 0;
+  font-size: 1.25rem;
+  white-space: nowrap;
+}
+
+.keys.forms button {
+  font-size: 1rem;
+}
+
+.keys.two button {
+  font-size: 1rem;
+}
+
+.keys button.vowels {
+  grid-column: span 2;
+  font-size: 1rem;
+}
+
+.keys button.mark {
+  border-color: var(--sign);
+}
+
+.keys button.unlikely:not(.lit) {
+  opacity: 0.5;
+}
+
+.title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.start-over {
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.word-reader button:disabled,
 .toolbar button:disabled {
   opacity: 0.45;
   cursor: default;
@@ -544,6 +902,15 @@ button {
 @media (max-width: 23rem) {
   .table .face .main {
     font-size: 0.8rem;
+  }
+
+  .keys.forms button {
+    font-size: 0.75rem;
+  }
+
+  /* Room for two lines, so a longer note doesn't move the keys. */
+  .why {
+    min-height: 2.7rem;
   }
 }
 

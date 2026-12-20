@@ -1,54 +1,55 @@
-// Tamil letters. `sound` is the romanisation; `hint` helps with pronunciation.
+// Tamil letters. `sound` is the romanisation. Help with saying them is in content/alphabet.yaml.
 // Dots and lines tell similar letters apart. The phrase cards use only two of them, ḍ and ṭ.
 
 export type Letter = {
   letter: string
   sound: string
-  hint?: string
 }
 
-const l = (letter: string, sound: string, hint?: string): Letter => ({ letter, sound, hint })
+const l = (letter: string, sound: string): Letter => ({ letter, sound })
 
 export const vowels: Letter[] = [
-  l('அ', 'a', 'as in “about”'),
-  l('ஆ', 'ā', 'as in “father”'),
-  l('இ', 'i', 'as in “pin”'),
-  l('ஈ', 'ī', 'as in “machine”'),
-  l('உ', 'u', 'as in “put”'),
-  l('ஊ', 'ū', 'as in “rule”'),
-  l('எ', 'e', 'as in “bet”'),
-  l('ஏ', 'ē', 'like “ay” in “say”, held'),
-  l('ஐ', 'ai', 'as in “aisle”'),
-  l('ஒ', 'o', 'a short “o”'),
-  l('ஓ', 'ō', 'as in “go”, held'),
-  l('ஔ', 'au', 'as in “how”'),
-  l('ஃ', 'ak', 'āytham, a special letter that is rarely used'),
+  l('அ', 'a'),
+  l('ஆ', 'ā'),
+  l('இ', 'i'),
+  l('ஈ', 'ī'),
+  l('உ', 'u'),
+  l('ஊ', 'ū'),
+  l('எ', 'e'),
+  l('ஏ', 'ē'),
+  l('ஐ', 'ai'),
+  l('ஒ', 'o'),
+  l('ஓ', 'ō'),
+  l('ஔ', 'au'),
+  l('ஃ', 'ak'),
 ]
 
+// The usual Tamil order. Up to ம, each hard sound is followed by its nasal, moving from the back of
+// the mouth to the lips. Then come the sounds in between, and last the letters special to Tamil.
 export const consonants: Letter[] = [
-  l('க', 'ka', 'also sounds like g or h inside a word'),
-  l('ங', 'ṅa', 'ng as in “sing”'),
-  l('ச', 'cha', 'often sounds like sa'),
-  l('ஞ', 'ña', 'ny as in “canyon”'),
-  l('ட', 'ṭa', 'tongue curled back; also sounds like ḍ'),
-  l('ண', 'ṇa', 'n with the tongue curled back'),
-  l('த', 'ta', 'tongue on the teeth; also sounds like d'),
-  l('ந', 'na', 'n with the tongue on the teeth'),
-  l('ப', 'pa', 'also sounds like b'),
+  l('க', 'ka'),
+  l('ங', 'ṅa'),
+  l('ச', 'cha'),
+  l('ஞ', 'ña'),
+  l('ட', 'ṭa'),
+  l('ண', 'ṇa'),
+  l('த', 'ta'),
+  l('ந', 'na'),
+  l('ப', 'pa'),
   l('ம', 'ma'),
   l('ய', 'ya'),
-  l('ர', 'ra', 'a light, tapped r'),
+  l('ர', 'ra'),
   l('ல', 'la'),
   l('வ', 'va'),
-  l('ழ', 'zha', 'tongue curled back, close to an American r'),
-  l('ள', 'ḷa', 'l with the tongue curled back'),
-  l('ற', 'ṟa', 'a stronger r'),
-  l('ன', 'ṉa', 'n, common at the end of words'),
+  l('ழ', 'zha'),
+  l('ள', 'ḷa'),
+  l('ற', 'ṟa'),
+  l('ன', 'ṉa'),
 ]
 
 export const grantha: Letter[] = [
   l('ஜ', 'ja'),
-  l('ஷ', 'ṣa', 'like “sh”'),
+  l('ஷ', 'ṣa'),
   l('ஸ', 'sa'),
   l('ஹ', 'ha'),
 ]
@@ -75,25 +76,47 @@ export const alphabet: Letter[] = [...vowels, ...consonants, ...grantha]
 /** The letters that change shape to show which vowel follows them. */
 export const roots: Letter[] = [...consonants, ...grantha]
 
-/** Vowels said with no root before them are grouped under அ. */
-export const standalone = vowels[0]
+/** The roots that start a new group in the usual order: in-between, specially Tamil, borrowed. */
+export const groupStarts = ['ய', 'ழ', 'ஜ']
 
 export const PULLI = '்'
+
+/** Listed with the vowels, but a letter of its own kind. */
+export const AYTHAM = 'ஃ'
 
 /** A letter as written, with the parts it is made of. */
 export type Form = Letter & { base: string; sign: string }
 
-/** All the forms built on one root: க் க கா கி … For அ, the vowels that stand alone. */
+const letterPath = '#/alphabet/letter/'
+
+/** The address that opens a letter over the matrix. */
+export const letterLink = (letter: string) => letterPath + encodeURIComponent(letter)
+
+export const isLetterLink = (hash: string) => hash.startsWith(letterPath)
+
+/** All the forms built on one root: க் க கா கி … */
 export function family(root: Letter): Form[] {
-  if (root === standalone) return vowels.map((v) => ({ ...v, base: v.letter, sign: '' }))
   const stem = root.sound.slice(0, -1)
-  const form = (sign: string, vowel: string, hint?: string): Form => ({
-    ...l(root.letter + sign, stem + vowel, hint),
+  const form = (sign: string, vowel: string): Form => ({
+    ...l(root.letter + sign, stem + vowel),
     base: root.letter,
     sign,
   })
-  return [
-    form(PULLI, '', 'the dot (puḷḷi) removes the vowel'),
-    ...signs.map(([sign, vowel]) => form(sign, vowel)),
-  ]
+  return [form(PULLI, ''), ...signs.map(([sign, vowel]) => form(sign, vowel))]
+}
+
+/** Any letter, with the root and the vowel it is made of. A vowel by itself has no root. */
+export type Parts = Letter & { root?: Letter; vowel?: Letter; form?: Form }
+
+export function findLetter(letter: string): Parts | undefined {
+  const alone = vowels.find((v) => v.letter === letter)
+  if (alone) return { ...alone, vowel: alone }
+  for (const root of roots) {
+    const form = family(root).find((f) => f.letter === letter)
+    // The signs are in the same order as the vowels they stand for.
+    if (form) {
+      const vowel = vowels[signs.findIndex(([sign]) => sign === form.sign)]
+      return { ...form, root, vowel, form }
+    }
+  }
 }

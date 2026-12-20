@@ -3,7 +3,6 @@
 
 import { readdirSync } from 'node:fs'
 import { basename, dirname, join } from 'node:path'
-import { isNode, LineCounter, parseDocument } from 'yaml'
 import {
   cardKey,
   unique,
@@ -14,9 +13,7 @@ import {
   type Step,
   type Table,
 } from '../src/data/cards.ts'
-
-type Path = (string | number)[]
-type Fields = Record<string, unknown>
+import { openYaml, type Fields, type Path } from './reader.ts'
 
 export const contentFile = /[\\/]content[\\/](lessons|patterns)[\\/][^\\/]+\.yaml$/
 const fileName = /^\d+-([a-z][a-z-]*)\.yaml$/
@@ -27,80 +24,10 @@ export const pageId = (file: string) => basename(file).match(fileName)?.[1]
 const patternIds = (file: string) =>
   readdirSync(join(dirname(dirname(file)), 'patterns')).flatMap((name) => pageId(name) ?? [])
 
-/** Explains the most likely reason that a line breaks the layout of the file. */
-function unreadable(line: string): string {
-  const start = `the layout goes wrong at “${line.trim()}”. `
-  if (line.includes('\t')) return `${start}It has a tab in it. Use spaces instead.`
-  if (/^[\s-]*[a-z ]+: [^"'].*: /.test(line)) {
-    return `${start}Text with a colon in it needs straight quotes "…" around all of it.`
-  }
-  if (/^[\s-]*[a-z ]+: "/.test(line)) return `${start}Check that the quotes "…" open and close.`
-  return (
-    `${start}Check this line and the one above it: lines that belong together start with the same ` +
-    'number of spaces, and each label has a colon and a space after it.'
-  )
-}
-
 export function readPage(file: string, text: string): { section?: Section; problems: string[] } {
-  const lines = new LineCounter()
-  const doc = parseDocument(text, { lineCounter: lines })
-  if (doc.errors.length > 0) {
-    // One slip often causes many errors further down, so only the first is useful.
-    const { line } = lines.linePos(Math.min(...doc.errors.map((error) => error.pos[0])))
-    return { problems: [`Line ${line}: ${unreadable(text.split('\n')[line - 1] ?? '')}`] }
-  }
-
-  const found: { line: number; message: string }[] = []
-
-  function problem(path: Path, message: string) {
-    // If the label itself is missing, point to whatever it should be in.
-    let node: unknown
-    for (let end = path.length; end >= 0 && !isNode(node); end--) {
-      node = end > 0 ? doc.getIn(path.slice(0, end), true) : doc.contents
-    }
-    const start = isNode(node) ? (node.range?.[0] ?? 0) : 0
-    found.push({ line: lines.linePos(start).line, message })
-  }
-
-  /** Checks that `value` has only these labels, and all of the required ones. */
-  function fields(value: unknown, path: Path, required: string[], optional: string[] = []): Fields {
-    if (typeof value !== 'object' || value === null || Array.isArray(value)) {
-      problem(path, `expected labels here, such as “${required[0]}:”.`)
-      return {}
-    }
-    const known = [...required, ...optional]
-    for (const label of Object.keys(value)) {
-      if (!known.includes(label)) {
-        problem([...path, label], `“${label}:” isn’t a label I know here. Use: ${known.join(', ')}.`)
-      }
-    }
-    for (const label of required) {
-      if (!(label in value)) problem(path, `“${label}:” is missing.`)
-    }
-    return value as Fields
-  }
-
-  function words(from: Fields, label: string, path: Path): string {
-    const value = from[label]
-    if (value === undefined) return ''
-    if (typeof value === 'string' && value.trim()) return value.normalize('NFC')
-    if (typeof value === 'number') return String(value)
-    problem([...path, label], `“${label}:” needs some text after it.`)
-    return ''
-  }
-
-  const maybe = (from: Fields, label: string, path: Path) =>
-    label in from ? words(from, label, path) : undefined
-
-  function list<T>(from: Fields, label: string, path: Path, read: (item: unknown, at: Path) => T) {
-    const value = from[label]
-    if (value === undefined) return []
-    if (Array.isArray(value) && value.length > 0) {
-      return value.map((item, i) => read(item, [...path, label, i]))
-    }
-    problem([...path, label], `“${label}:” needs a list under it, with a dash before each item.`)
-    return []
-  }
+  const yaml = openYaml(text)
+  if (yaml.unreadable) return { problems: yaml.unreadable }
+  const { contents, problem, fields, words, maybe, list } = yaml
 
   function tamil(from: Fields, path: Path): string {
     const text = words(from, 'tamil', path)
@@ -236,7 +163,7 @@ export function readPage(file: string, text: string): { section?: Section; probl
   }
 
   function lesson(id: string): Section {
-    const from = fields(doc.toJS(), [], ['title', 'summary', 'parts'], ['replies'])
+    const from = fields(contents, [], ['title', 'summary', 'parts'], ['replies'])
     const parts = list(from, 'parts', [], part)
     return {
       id,
@@ -251,7 +178,7 @@ export function readPage(file: string, text: string): { section?: Section; probl
   }
 
   function pattern(id: string): Section {
-    const from = fields(doc.toJS(), [], ['title', 'summary', 'how it works', 'tables'])
+    const from = fields(contents, [], ['title', 'summary', 'how it works', 'tables'])
     const count = Array.isArray(from.tables) ? from.tables.length : 0
     const named = count > 1 ? ['title', 'rule'] : []
     const sets = list(from, 'tables', [], (value, at) => {
@@ -278,10 +205,6 @@ export function readPage(file: string, text: string): { section?: Section; probl
     }
   }
   const section = basename(dirname(file)) === 'lessons' ? lesson(id) : pattern(id)
-  if (found.length === 0) return { section, problems: [] }
-  return {
-    problems: found
-      .sort((a, b) => a.line - b.line)
-      .map(({ line, message }) => `Line ${line}: ${message}`),
-  }
+  const problems = yaml.problems()
+  return problems.length > 0 ? { problems } : { section, problems }
 }

@@ -1,7 +1,8 @@
-// Checks every page in content/. Run it with: npm run check
+// Checks every file in content/. Run it with: npm run check
 
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { readAlphabet } from './alphabet.ts'
 import { pageId, readPage } from './content.ts'
 
 const root = join(import.meta.dirname, '..', 'content')
@@ -35,8 +36,13 @@ for (const folder of ['lessons', 'patterns']) {
   }
 }
 
+report(
+  'content/alphabet.yaml',
+  readAlphabet(readFileSync(join(root, 'alphabet.yaml'), 'utf8')).problems,
+)
+
 if (problems > 0) {
   console.error(`\n${problems} ${problems === 1 ? 'problem' : 'problems'} to fix. Nothing was published.`)
   process.exit(1)
 }
-console.log(`All ${pages} pages look good.`)
+console.log(`All ${pages} pages and the alphabet look good.`)

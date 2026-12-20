@@ -11,7 +11,7 @@ const before: Record<string, string> = {
 }
 
 /** With u and ū, a native root is redrawn as a new shape, so there is no separate sign to colour. */
-const fused = ({ base, sign }: Form) =>
+export const fused = ({ base, sign }: Form) =>
   (sign === 'ு' || sign === 'ூ') && consonants.some((c) => c.letter === base)
 
 /**
@@ -19,7 +19,7 @@ const fused = ({ base, sign }: Form) =>
  * sign as one unit, so the whole letter is coloured and the root is drawn again, plain, exactly
  * on top. This relies on the bundled font.
  */
-export function Joined({ form }: { form: Form }) {
+export function TamilLetter({ form }: { form: Form }) {
   if (!form.sign || fused(form)) return form.letter
   return (
     <span className="joined">

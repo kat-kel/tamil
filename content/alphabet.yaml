@@ -1,0 +1,479 @@
+# How to say each Tamil letter, in the same order as the table in the app.
+#
+# To add something, find its line and type after the colon. Blank lines like “கௌ kau:” are fine.
+# The vowels come first. After them, each “row” is one row of the table: a letter such as க் k, joined
+# with every vowel. The notes at the top of a row are about the sound that the whole row shares.
+#
+# Under “a word that uses”, each line starts with a letter. After its colon, type a Tamil word that
+# has that letter in it, an equals sign and the meaning:   கீ kī: கீழே = below
+# The app shows the word as the letter’s example, and works out how to say it.
+
+அ a:
+  how to say it: as in “about”
+  a word that uses it: அம்மா = mother
+
+ஆ ā:
+  how to say it: as in “father”
+  a word that uses it: ஆடு = goat
+
+இ i:
+  how to say it: as in “pin”
+  a word that uses it: இலை = leaf
+
+ஈ ī:
+  how to say it: as in “machine”
+  a word that uses it: ஈ = fly (the insect)
+
+உ u:
+  how to say it: as in “put”
+  a word that uses it: உப்பு = salt
+
+ஊ ū:
+  how to say it: as in “rule”
+  a word that uses it: ஊர் = town
+
+எ e:
+  how to say it: as in “bet”
+  a word that uses it: எலி = rat
+
+ஏ ē:
+  how to say it: like “ay” in “say”, held
+  a word that uses it: ஏணி = ladder
+
+ஐ ai:
+  how to say it: as in “aisle”
+  a word that uses it: ஐந்து = five
+
+ஒ o:
+  how to say it: a short “o”
+  a word that uses it: ஒட்டகம் = camel
+
+ஓ ō:
+  how to say it: as in “go”, held
+  a word that uses it: ஓவியம் = painting
+
+ஔ au:
+  how to say it: as in “how”
+  a word that uses it:
+
+ஃ ak:
+  how to say it: āytham, a special letter that is rarely used
+  a word that uses it:
+
+row க் k:
+  how to say it: as in “skate”, with no puff of air
+  at the start of a word:
+  inside a word: g or h
+  a word that uses:
+    க் k:
+    க ka: கடை = shop
+    கா kā: காய் = vegetable
+    கி ki: கிளி = parrot
+    கீ kī: கீழே = below
+    கு ku: குடை = umbrella
+    கூ kū: கூடை = basket
+    கெ ke:
+    கே kē: கேள்வி = question
+    கை kai: கை = hand
+    கொ ko: கொடி = flag
+    கோ kō: கோழி = chicken
+    கௌ kau:
+
+row ங் ṅ:
+  how to say it: ng as in “sing”
+  at the start of a word:
+  inside a word:
+  a word that uses:
+    ங் ṅ:
+    ங ṅa:
+    ஙா ṅā:
+    ஙி ṅi:
+    ஙீ ṅī:
+    ஙு ṅu:
+    ஙூ ṅū:
+    ஙெ ṅe:
+    ஙே ṅē:
+    ஙை ṅai:
+    ஙொ ṅo:
+    ஙோ ṅō:
+    ஙௌ ṅau:
+
+row ச் ch:
+  how to say it:
+  at the start of a word: s
+  inside a word: s or j
+  a word that uses:
+    ச் ch:
+    ச cha: சட்டை = shirt
+    சா chā: சாவி = key
+    சி chi: சின்ன = small
+    சீ chī: சீப்பு = comb
+    சு chu:
+    சூ chū:
+    செ che:
+    சே chē:
+    சை chai:
+    சொ cho:
+    சோ chō:
+    சௌ chau:
+
+row ஞ் ñ:
+  how to say it: ny as in “canyon”
+  at the start of a word:
+  inside a word:
+  a word that uses:
+    ஞ் ñ:
+    ஞ ña:
+    ஞா ñā:
+    ஞி ñi:
+    ஞீ ñī:
+    ஞு ñu:
+    ஞூ ñū:
+    ஞெ ñe:
+    ஞே ñē:
+    ஞை ñai:
+    ஞொ ño:
+    ஞோ ñō:
+    ஞௌ ñau:
+
+row ட் ṭ:
+  how to say it: tongue curled back
+  at the start of a word:
+  inside a word: ḍ
+  a word that uses:
+    ட் ṭ:
+    ட ṭa:
+    டா ṭā:
+    டி ṭi:
+    டீ ṭī:
+    டு ṭu:
+    டூ ṭū:
+    டெ ṭe:
+    டே ṭē:
+    டை ṭai:
+    டொ ṭo:
+    டோ ṭō:
+    டௌ ṭau:
+
+row ண் ṇ:
+  how to say it: n with the tongue curled back
+  at the start of a word:
+  inside a word:
+  a word that uses:
+    ண் ṇ:
+    ண ṇa:
+    ணா ṇā:
+    ணி ṇi:
+    ணீ ṇī:
+    ணு ṇu:
+    ணூ ṇū:
+    ணெ ṇe:
+    ணே ṇē:
+    ணை ṇai:
+    ணொ ṇo:
+    ணோ ṇō:
+    ணௌ ṇau:
+
+row த் t:
+  how to say it: tongue on the teeth
+  at the start of a word:
+  inside a word: d
+  a word that uses:
+    த் t:
+    த ta: தம்பி = younger brother
+    தா tā:
+    தி ti:
+    தீ tī: தீ = fire
+    து tu:
+    தூ tū:
+    தெ te:
+    தே tē:
+    தை tai:
+    தொ to:
+    தோ tō: தோசை = dosa
+    தௌ tau:
+
+row ந் n:
+  how to say it: n with the tongue on the teeth
+  at the start of a word:
+  inside a word:
+  a word that uses:
+    ந் n:
+    ந na:
+    நா nā: நாய் = dog
+    நி ni:
+    நீ nī: நீ = you
+    நு nu:
+    நூ nū:
+    நெ ne:
+    நே nē:
+    நை nai:
+    நொ no:
+    நோ nō:
+    நௌ nau:
+
+row ப் p:
+  how to say it:
+  at the start of a word:
+  inside a word: b
+  a word that uses:
+    ப் p:
+    ப pa:
+    பா pā: பால் = milk
+    பி pi:
+    பீ pī:
+    பு pu:
+    பூ pū: பூ = flower
+    பெ pe: பெயர் = name
+    பே pē: பேருந்து = bus
+    பை pai:
+    பொ po:
+    போ pō:
+    பௌ pau:
+
+row ம் m:
+  how to say it:
+  at the start of a word:
+  inside a word:
+  a word that uses:
+    ம் m:
+    ம ma: மரம் = tree
+    மா mā:
+    மி mi:
+    மீ mī: மீன் = fish
+    மு mu:
+    மூ mū:
+    மெ me:
+    மே mē:
+    மை mai:
+    மொ mo:
+    மோ mō:
+    மௌ mau:
+
+row ய் y:
+  how to say it:
+  at the start of a word:
+  inside a word:
+  a word that uses:
+    ய் y:
+    ய ya:
+    யா yā: யானை = elephant
+    யி yi:
+    யீ yī:
+    யு yu:
+    யூ yū:
+    யெ ye:
+    யே yē:
+    யை yai:
+    யொ yo:
+    யோ yō:
+    யௌ yau:
+
+row ர் r:
+  how to say it: a light, tapped r
+  at the start of a word:
+  inside a word:
+  a word that uses:
+    ர் r:
+    ர ra:
+    ரா rā:
+    ரி ri:
+    ரீ rī:
+    ரு ru:
+    ரூ rū:
+    ரெ re:
+    ரே rē:
+    ரை rai:
+    ரொ ro:
+    ரோ rō:
+    ரௌ rau:
+
+row ல் l:
+  how to say it:
+  at the start of a word:
+  inside a word:
+  a word that uses:
+    ல் l:
+    ல la:
+    லா lā:
+    லி li:
+    லீ lī:
+    லு lu:
+    லூ lū:
+    லெ le:
+    லே lē:
+    லை lai:
+    லொ lo:
+    லோ lō:
+    லௌ lau:
+
+row வ் v:
+  how to say it:
+  at the start of a word:
+  inside a word:
+  a word that uses:
+    வ் v:
+    வ va:
+    வா vā:
+    வி vi:
+    வீ vī: வீடு = house
+    வு vu:
+    வூ vū:
+    வெ ve:
+    வே vē:
+    வை vai:
+    வொ vo:
+    வோ vō:
+    வௌ vau:
+
+row ழ் zh:
+  how to say it: tongue curled back, close to an American r
+  at the start of a word:
+  inside a word:
+  a word that uses:
+    ழ் zh:
+    ழ zha:
+    ழா zhā:
+    ழி zhi:
+    ழீ zhī:
+    ழு zhu:
+    ழூ zhū:
+    ழெ zhe:
+    ழே zhē:
+    ழை zhai:
+    ழொ zho:
+    ழோ zhō:
+    ழௌ zhau:
+
+row ள் ḷ:
+  how to say it: l with the tongue curled back
+  at the start of a word:
+  inside a word:
+  a word that uses:
+    ள் ḷ:
+    ள ḷa:
+    ளா ḷā:
+    ளி ḷi:
+    ளீ ḷī:
+    ளு ḷu:
+    ளூ ḷū:
+    ளெ ḷe:
+    ளே ḷē:
+    ளை ḷai:
+    ளொ ḷo:
+    ளோ ḷō:
+    ளௌ ḷau:
+
+row ற் ṟ:
+  how to say it: a stronger r
+  at the start of a word:
+  inside a word:
+  a word that uses:
+    ற் ṟ:
+    ற ṟa:
+    றா ṟā:
+    றி ṟi:
+    றீ ṟī:
+    று ṟu:
+    றூ ṟū:
+    றெ ṟe:
+    றே ṟē:
+    றை ṟai:
+    றொ ṟo:
+    றோ ṟō:
+    றௌ ṟau:
+
+row ன் ṉ:
+  how to say it: n, common at the end of words
+  at the start of a word:
+  inside a word:
+  a word that uses:
+    ன் ṉ:
+    ன ṉa:
+    னா ṉā:
+    னி ṉi:
+    னீ ṉī:
+    னு ṉu:
+    னூ ṉū:
+    னெ ṉe:
+    னே ṉē:
+    னை ṉai:
+    னொ ṉo:
+    னோ ṉō:
+    னௌ ṉau:
+
+row ஜ் j:
+  how to say it:
+  at the start of a word:
+  inside a word:
+  a word that uses:
+    ஜ் j:
+    ஜ ja: ஜன்னல் = window
+    ஜா jā:
+    ஜி ji:
+    ஜீ jī:
+    ஜு ju:
+    ஜூ jū:
+    ஜெ je:
+    ஜே jē:
+    ஜை jai:
+    ஜொ jo:
+    ஜோ jō:
+    ஜௌ jau:
+
+row ஷ் ṣ:
+  how to say it: like “sh”
+  at the start of a word:
+  inside a word:
+  a word that uses:
+    ஷ் ṣ:
+    ஷ ṣa:
+    ஷா ṣā:
+    ஷி ṣi:
+    ஷீ ṣī:
+    ஷு ṣu:
+    ஷூ ṣū:
+    ஷெ ṣe:
+    ஷே ṣē:
+    ஷை ṣai:
+    ஷொ ṣo:
+    ஷோ ṣō:
+    ஷௌ ṣau:
+
+row ஸ் s:
+  how to say it:
+  at the start of a word:
+  inside a word:
+  a word that uses:
+    ஸ் s:
+    ஸ sa:
+    ஸா sā:
+    ஸி si:
+    ஸீ sī:
+    ஸு su:
+    ஸூ sū:
+    ஸெ se:
+    ஸே sē:
+    ஸை sai:
+    ஸொ so:
+    ஸோ sō:
+    ஸௌ sau:
+
+row ஹ் h:
+  how to say it:
+  at the start of a word:
+  inside a word:
+  a word that uses:
+    ஹ் h:
+    ஹ ha:
+    ஹா hā:
+    ஹி hi:
+    ஹீ hī:
+    ஹு hu:
+    ஹூ hū:
+    ஹெ he:
+    ஹே hē:
+    ஹை hai:
+    ஹொ ho:
+    ஹோ hō: ஹோட்டல் = hotel
+    ஹௌ hau:
