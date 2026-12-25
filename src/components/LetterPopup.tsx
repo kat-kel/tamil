@@ -1,13 +1,5 @@
 import { useEffect, useRef } from 'react'
-import {
-  letterLink,
-  PULLI,
-  signs,
-  vowels,
-  type Form,
-  type Letter,
-  type Parts,
-} from '../data/alphabet'
+import { letterLink, signs, vowels, type Form, type Letter, type Parts } from '../data/alphabet'
 import { examplesOf, type Example } from '../data/examples'
 import { oneIn, tierOf } from '../data/frequency'
 import { fused, TamilLetter } from './TamilLetter'

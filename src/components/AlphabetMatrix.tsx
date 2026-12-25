@@ -18,13 +18,19 @@ const heatLook: Record<Tier, string> = {
 const cellBox = 'h-px border-r border-b border-line p-0 font-normal'
 
 /**
- * Moves the matrix and the page so that a letter is in the middle of the screen, or as near as it
- * gets. The frozen vowels only move sideways, and the frozen roots only up and down.
+ * Slides the matrix sideways so that a letter is in the middle of it, or as near as it gets. The
+ * page stays where it is, which `scrollIntoView` would not do. The frozen roots never move.
  */
 export function centreOn(cell: Element, behavior: ScrollBehavior = 'instant') {
-  cell.scrollIntoView({
-    block: cell.closest('thead') ? 'nearest' : 'center',
-    inline: cell.closest('tbody th') ? 'nearest' : 'center',
+  const box = cell.closest('#matrix')
+  if (!box || cell.closest('tbody th')) return
+  // The roots cover the left edge, so the middle is of what is left.
+  const left = parseFloat(getComputedStyle(box).scrollPaddingLeft) || 0
+  const right = parseFloat(getComputedStyle(box).scrollPaddingRight) || 0
+  const room = box.clientWidth - left - right
+  const from = cell.getBoundingClientRect().left - box.getBoundingClientRect().left - box.clientLeft
+  box.scrollTo({
+    left: box.scrollLeft + from - left - (room - cell.clientWidth) / 2,
     behavior,
   })
 }

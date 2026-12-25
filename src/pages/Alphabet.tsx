@@ -41,6 +41,17 @@ function HeatToggle({ showHeat, onShowHeat }: Pick<Props, 'showHeat' | 'onShowHe
   )
 }
 
+/** The same screens as `compact` in the styles, where the popup covers the matrix. */
+const compact = '(max-width: 47.99rem), (max-height: 30rem)'
+
+/** How far each arrow key moves across and down the matrix. */
+const arrows: Record<string, [across: number, down: number]> = {
+  ArrowLeft: [-1, 0],
+  ArrowRight: [1, 0],
+  ArrowUp: [0, -1],
+  ArrowDown: [0, 1],
+}
+
 /**
  * Opens and closes letters so that the back button always closes the popup, however many letters
  * were looked at: the first one adds a step to the browser's history, and the rest replace it.
@@ -59,11 +70,49 @@ function useLetters(open?: Parts) {
       // Another group may have been picked since.
       const back = cell ?? document.querySelector<HTMLElement>('#matrix')
       back?.focus({ preventScroll: true })
-      // Going back a step may have put the page where it was before the letter was opened.
-      if (cell) centreOn(cell)
+      // Going back a step may have put the page where it was before the letter was opened, which can
+      // be far from a letter reached with the arrow keys.
+      if (cell) {
+        cell.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+        centreOn(cell)
+      }
       last.current = undefined
       added.current = false
     }
+  }, [letter])
+
+  // The arrow keys step to the next letter in the matrix, which has the popup follow along. Where
+  // the popup covers the matrix there is nothing to follow, and the keys scroll the popup instead.
+  useEffect(() => {
+    if (!letter) return
+    const onKey = (e: KeyboardEvent) => {
+      const step = arrows[e.key]
+      if (
+        !step ||
+        window.matchMedia(compact).matches ||
+        e.defaultPrevented ||
+        e.metaKey ||
+        e.ctrlKey ||
+        e.altKey ||
+        e.shiftKey
+      )
+        return
+      const here = document.querySelector<HTMLElement>('#matrix a[aria-current]')
+      const cell = here?.closest<HTMLTableCellElement>('th, td')
+      const row = cell?.closest('tr')
+      // The āytham is not in the matrix, so there is nowhere to step from.
+      if (!cell || !row) return
+      const next =
+        row.closest('table')!.rows[row.rowIndex + step[1]]?.cells[cell.cellIndex + step[0]]
+      const link = next?.querySelector('a')
+      if (!link) return
+      e.preventDefault()
+      // The page stays still when a letter opens, but a step should keep that letter in sight.
+      link.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+      window.location.replace(link.hash)
+    }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
   }, [letter])
 
   const close = useCallback(() => {
