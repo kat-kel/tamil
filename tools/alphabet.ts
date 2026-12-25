@@ -1,95 +1,97 @@
-// Reads content/alphabet.yaml, checks it, and turns it into the help shown with each letter.
-// The file is a form to fill in: every label is already there, and any of them can be blank.
+// Reads content/alphabet.yaml, checks it, and turns it into the example words shown with each letter.
+// The file is a form to fill in: every letter is already there, and any of them can be blank.
 
-import { family, roots, vowels, type Letter } from '../src/data/alphabet.ts'
-import type { AlphabetHelp } from '../src/data/help.ts'
+import {
+  dotUses,
+  family,
+  PULLI,
+  roots,
+  vowels,
+  type DotUse,
+} from '../src/data/alphabet.ts'
+import type { Example, Examples } from '../src/data/examples.ts'
 import { lettersOf } from '../src/data/translit.ts'
-import { openYaml, type Fields, type Path } from './reader.ts'
+import { openYaml, type Path } from './reader.ts'
 
 export const alphabetFile = /[\\/]content[\\/]alphabet\.yaml$/
 
-/** A letter is labelled with its sound too: “கீ kī”. */
-const label = ({ letter, sound }: Letter) => `${letter} ${sound}`
+/** Every letter in the matrix, in its order: the vowels, then each root with every vowel. */
+const letters = [...vowels, ...roots.flatMap(family)]
 
-/** A root’s heading names its row as the table in the app does, with the dot: “row க் k”. */
-const rowLabel = (root: Letter) => `row ${label(family(root)[0])}`
+type Syllable = NonNullable<ReturnType<typeof lettersOf>>[number]
+const formOf = ({ letter, sign }: Syllable) => letter + sign
+const isRoot = (letter = '') => roots.some((root) => root.letter === letter)
 
-export function readAlphabet(text: string): { help?: AlphabetHelp; problems: string[] } {
+/** Whether a word uses a root with the dot in this way, and how to say what was expected. */
+const usedAs: Record<DotUse, { test: (word: Syllable[], at: number) => boolean; as: string }> = {
+  'at the end of a word': { test: (word, at) => at === word.length - 1, as: 'at the end' },
+  doubled: {
+    test: (word, at) => word[at + 1]?.letter === word[at].letter,
+    as: 'with the same root after it',
+  },
+  'before another letter': {
+    test: (word, at) => isRoot(word[at + 1]?.letter) && word[at + 1].letter !== word[at].letter,
+    as: 'with a different root after it',
+  },
+}
+
+export function readAlphabet(text: string): { examples?: Examples; problems: string[] } {
   const yaml = openYaml(text)
   if (yaml.unreadable) return { problems: yaml.unreadable }
   const { contents, problem, fields, words } = yaml
-  const help: AlphabetHelp = { letters: {}, examples: {} }
+  const examples: Examples = {}
 
-  /** The labels under one heading. They can all be left out or left blank. */
-  function form(value: unknown, path: Path, labels: string[]): Fields {
-    if (value === undefined || value === null) return {}
-    const filled = Object.entries(fields(value, path, [], labels)).filter(([, v]) => v !== null)
-    return Object.fromEntries(filled)
+  if (typeof contents !== 'object' || contents === null || Array.isArray(contents)) {
+    problem([], 'expected a letter on each line, such as “கா kā: காய் = vegetable”.')
+    return { problems: yaml.problems() }
   }
-
-  const maybe = (from: Fields, name: string, path: Path) =>
-    name in from ? words(from, name, path) : undefined
-
-  /** “g or h” is two sounds. */
-  function soundsIn(from: Fields, name: string, path: Path): string[] | undefined {
-    const found = maybe(from, name, path)?.split(' or ')
-    if (found?.some((sound) => !/^[a-zāēīōūñṅṇṉṟṭḍḷṣ]+$/.test(sound))) {
-      problem([...path, name], `“${name}:” should only have sounds after it, such as g or h.`)
+  const file = contents as Record<string, unknown>
+  const known = new Set(letters.map(({ letter }) => letter))
+  for (const name of Object.keys(file)) {
+    if (!known.has(name)) {
+      problem([name], `“${name}:” isn’t a letter of the table. Check the letter.`)
     }
-    return found
   }
 
-  /** “கீழே = below” is a word and its meaning. */
-  function example(letter: string, from: Fields, name: string, path: Path) {
-    const line = maybe(from, name, path)
-    if (!line) return
-    const [word, ...rest] = line.split('=').map((side) => side.trim())
+  /** “காய் kāy = vegetable” is a word, how to say it, and its meaning. */
+  function example(from: Record<string, unknown>, name: string, path: Path, letter: string, use?: DotUse) {
+    const line = words(from, name, path)
+    const [tamil, ...rest] = line.split('=').map((side) => side.trim())
+    const [word, said = ''] = tamil.split(/\s+/, 2)
     const english = rest.join('=')
     const inWord = lettersOf(word)
     const wrong = (message: string) => problem([...path, name], message)
-    if (!word || !english) {
-      wrong(`“${line}” should be a word, an equals sign and its meaning, such as கீழே = below.`)
+    if (!word || !said || !english) {
+      wrong(
+        `“${line}” should be a word, how to say it, an equals sign and its meaning, such as காய் kāy = vegetable.`,
+      )
+    } else if (!/^[a-zāēīōūñṅṇṉṟṭḍḷṣḵ]+$/.test(said)) {
+      wrong(`“${said}” should be how to say “${word}”, in Latin letters such as kāy.`)
     } else if (!inWord) {
       wrong(`“${word}” should only have Tamil letters in it.`)
-    } else if (!inWord.some((part) => part.letter + part.sign === letter)) {
+    } else if (!inWord.some((part) => formOf(part) === letter)) {
       wrong(`“${word}” doesn’t have “${letter}” in it.`)
+    } else if (use && !inWord.some((part, i) => formOf(part) === letter && usedAs[use].test(inWord, i))) {
+      wrong(`“${word}” doesn’t have “${letter}” ${usedAs[use].as}.`)
     }
-    help.examples[letter] = { word, english }
+    const found: Example = { word, said, english, ...(use && { use }) }
+    ;(examples[letter] ??= []).push(found)
   }
 
-  const file = form(contents, [], [...vowels.map(label), ...roots.map(rowLabel)])
-
-  for (const vowel of vowels) {
-    const path = [label(vowel)]
-    const from = form(file[path[0]], path, ['how to say it', 'a word that uses it'])
-    const hint = maybe(from, 'how to say it', path)
-    help.letters[vowel.letter] = { ...(hint && { hint }) }
-    example(vowel.letter, from, 'a word that uses it', path)
-  }
-
-  for (const root of roots) {
-    const path = [rowLabel(root)]
-    const forms = family(root)
-    const from = form(file[path[0]], path, [
-      'how to say it',
-      'at the start of a word',
-      'inside a word',
-      'a word that uses',
-    ])
-    const hint = maybe(from, 'how to say it', path)
-    const start = soundsIn(from, 'at the start of a word', path)
-    const inside = soundsIn(from, 'inside a word', path)
-    help.letters[root.letter] = {
-      ...(hint && { hint }),
-      ...(start && { start }),
-      ...(inside && { inside }),
+  for (const letter of known) {
+    const value = file[letter]
+    if (value === undefined || value === null) continue
+    if (!letter.endsWith(PULLI)) {
+      example(file, letter, [], letter)
+      continue
     }
-
-    const under = [...path, 'a word that uses']
-    const examples = form(from['a word that uses'], under, forms.map(label))
-    for (const each of forms) example(each.letter, examples, label(each), under)
+    // A root with the dot has a word for each way it is used.
+    const uses = fields(value, [letter], [], [...dotUses])
+    for (const use of dotUses) {
+      if (uses[use] !== undefined && uses[use] !== null) example(uses, use, [letter], letter, use)
+    }
   }
 
   const problems = yaml.problems()
-  return problems.length > 0 ? { problems } : { help, problems }
+  return problems.length > 0 ? { problems } : { examples, problems }
 }

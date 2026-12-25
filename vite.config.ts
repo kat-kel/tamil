@@ -1,6 +1,7 @@
 import { relative } from 'node:path'
 import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
+import tailwindcss from '@tailwindcss/vite'
 import { alphabetFile, readAlphabet } from './tools/alphabet.ts'
 import { contentFile, readPage } from './tools/content.ts'
 
@@ -24,5 +25,5 @@ const content: Plugin = {
 export default defineConfig({
   // Relative asset paths, so the build works under any GitHub Pages repo name.
   base: './',
-  plugins: [content, react()],
+  plugins: [content, react(), tailwindcss()],
 })

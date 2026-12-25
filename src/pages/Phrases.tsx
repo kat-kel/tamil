@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Deck, shuffled, type DeckCard } from '../components/Deck'
 import { FlipCard } from '../components/FlipCard'
 import { Gloss } from '../components/Gloss'
+import { Button, ButtonLink, CardGrid } from '../components/ui'
 import {
   cardKey,
   lessons,
@@ -16,14 +17,14 @@ import {
 const MIX_SIZE = 12
 
 const Tamil = ({ children }: { children: string }) => (
-  <span className="main" lang="ta-Latn">
+  <span className="font-semibold" lang="ta-Latn">
     {children}
   </span>
 )
 
 function toDeck(cards: Card[], reversed: boolean): DeckCard[] {
   return cards.map((card) => {
-    const en = <span className="main">{card.en}</span>
+    const en = <span className="font-semibold">{card.en}</span>
     const ta = <Tamil>{card.ta}</Tamil>
     const gloss = card.gloss && <Gloss {...card.gloss} />
     return {
@@ -33,7 +34,7 @@ function toDeck(cards: Card[], reversed: boolean): DeckCard[] {
         <>
           {reversed && en}
           {gloss ?? (!reversed && ta)}
-          {card.note && <span className="note">{card.note}</span>}
+          {card.note && <span className="text-sm text-muted">{card.note}</span>}
         </>
       ),
     }
@@ -46,11 +47,11 @@ function toReplyDeck(replies: Reply[]): DeckCard[] {
     front: <Tamil>{ask.ta}</Tamil>,
     back: (
       <>
-        <span className="note">{ask.en}</span>
+        <span className="text-sm text-muted">{ask.en}</span>
         {answers.map((answer) => (
-          <span key={answer.ta} className="reply">
+          <span key={answer.ta} className="flex flex-col items-center">
             <Tamil>{answer.ta}</Tamil>
-            <span className="note">{answer.en}</span>
+            <span className="text-sm text-muted">{answer.en}</span>
           </span>
         ))}
       </>
@@ -60,26 +61,31 @@ function toReplyDeck(replies: Reply[]): DeckCard[] {
 
 function Direction({ reversed, onToggle }: { reversed: boolean; onToggle: () => void }) {
   return (
-    <div className="toolbar">
-      <button type="button" onClick={onToggle}>
+    <div className="mb-3 flex flex-wrap gap-2">
+      <Button onClick={onToggle}>
         {reversed ? 'Showing: Tamil → English' : 'Showing: English → Tamil'}
-      </button>
+      </Button>
     </div>
   )
 }
 
+const tile =
+  'flex h-full flex-col rounded-xl border border-line bg-surface p-4 text-ink no-underline hover:border-primary'
+
 function Tiles({ sections, numbered }: { sections: Section[]; numbered?: boolean }) {
   return (
-    <ul className="tiles">
+    <CardGrid as="ul" className="my-4">
       {sections.map((s, i) => (
         <li key={s.id}>
-          <a href={`#/phrases/${s.id}`}>
-            <span className="main">{numbered ? `${i + 1}. ${s.title}` : s.title}</span>
-            <span className="muted">{s.pattern}</span>
+          <a className={tile} href={`#/phrases/${s.id}`}>
+            <span className="text-lg font-semibold">
+              {numbered ? `${i + 1}. ${s.title}` : s.title}
+            </span>
+            <span className="text-sm text-muted">{s.pattern}</span>
           </a>
         </li>
       ))}
-    </ul>
+    </CardGrid>
   )
 }
 
@@ -92,51 +98,59 @@ export function PhrasesHome() {
         under ḍ or ṭ means curl your tongue back; plain d and t touch the teeth.
       </p>
       <h2>Patterns</h2>
-      <p className="muted">Whole sets side by side, to look something up.</p>
+      <p className="mt-0 text-sm text-muted">Whole sets side by side, to look something up.</p>
       <Tiles sections={patterns} />
       <h2>Lessons</h2>
-      <p className="muted">In order. Each one builds on the lessons before it.</p>
+      <p className="mt-0 text-sm text-muted">In order. Each one builds on the lessons before it.</p>
       <Tiles sections={lessons} numbered />
       <h2>Mixed review</h2>
-      <p className="muted">A random handful of cards from the lessons you have done.</p>
-      <ul className="tiles">
+      <p className="mt-0 text-sm text-muted">
+        A random handful of cards from the lessons you have done.
+      </p>
+      <CardGrid as="ul" className="my-4">
         <li>
-          <a href={`#/phrases/mix/${lessons.length}`}>
-            <span className="main">Mix the lessons</span>
-            <span className="muted">{MIX_SIZE} cards at a time</span>
+          <a className={tile} href={`#/phrases/mix/${lessons.length}`}>
+            <span className="text-lg font-semibold">Mix the lessons</span>
+            <span className="text-sm text-muted">{MIX_SIZE} cards at a time</span>
           </a>
         </li>
-      </ul>
+      </CardGrid>
     </>
   )
 }
+
+const subheading = 'mt-6 mb-2 text-base font-bold'
 
 function LessonPart({ part, reversed }: { part: Part; reversed: boolean }) {
   const pattern = patterns.find((p) => p.id === part.seeAlso)
   const steps = toDeck(part.build, reversed)
 
   return (
-    <section className="part">
-      <h2>{part.title}</h2>
+    <section className="mt-8 border-t border-line">
+      <h2 className="mt-5 text-xl">{part.title}</h2>
       <p>{part.rule}</p>
       {pattern && (
         <p>
           <a href={`#/phrases/${pattern.id}`}>See the whole pattern: {pattern.title}</a>
         </p>
       )}
-      {(part.set || part.words) && <h3>New words</h3>}
+      {(part.set || part.words) && <h3 className={subheading}>New words</h3>}
       {part.set && <Deck cards={toDeck(part.set.cards, reversed)} table={part.set} />}
-      {part.words && <Deck cards={toDeck(part.words, reversed)} />}
-      <h3>Build it up</h3>
-      <ol className="build">
+      {part.words && (
+        <div className={part.set ? 'mt-3' : undefined}>
+          <Deck cards={toDeck(part.words, reversed)} />
+        </div>
+      )}
+      <h3 className={subheading}>Build it up</h3>
+      <ol className="m-0 grid max-w-lg list-decimal gap-3 pl-6">
         {steps.map((step, i) => (
           <li key={step.key}>
-            <span className="muted">{part.build[i].change}</span>
-            <FlipCard front={step.front} back={step.back} />
+            <span className="text-sm text-muted">{part.build[i].change}</span>
+            <FlipCard front={step.front} back={step.back} size="build" />
           </li>
         ))}
       </ol>
-      <h3>Sentences</h3>
+      <h3 className={subheading}>Sentences</h3>
       <Deck cards={toDeck(part.cards, reversed)} />
     </section>
   )
@@ -165,8 +179,8 @@ export function PhraseSection({ section }: { section: Section }) {
         <LessonPart key={`${part.title}-${reversed}`} part={part} reversed={reversed} />
       ))}
       {section.sets?.map((set) => (
-        <section key={set.title} className="part">
-          <h2>{set.title}</h2>
+        <section key={set.title} className="mt-8 border-t border-line">
+          <h2 className="mt-5 text-xl">{set.title}</h2>
           <p>{set.rule}</p>
           <Deck key={`${reversed}`} cards={toDeck(set.cards, reversed)} table={set} />
         </section>
@@ -181,19 +195,19 @@ export function PhraseSection({ section }: { section: Section }) {
       {section.replies && (
         <>
           <h2>Your turn to answer</h2>
-          <p className="muted">
+          <p className="mt-0 text-sm text-muted">
             Someone asks you this. Reply out loud, then turn the card over to see natural answers.
           </p>
           <Deck cards={toReplyDeck(section.replies)} />
         </>
       )}
       {lesson > 1 && (
-        <p className="next">
+        <p className="mt-8 text-right">
           <a href={`#/phrases/mix/${lesson}`}>Mix lessons 1–{lesson}</a>
         </p>
       )}
       {next && (
-        <p className="next">
+        <p className="mt-8 text-right">
           <a href={`#/phrases/${next.id}`}>Next: {next.title} →</a>
         </p>
       )}
@@ -215,23 +229,24 @@ export function MixedReview({ upTo }: { upTo: number }) {
       <a href="#/phrases">← All sections</a>
       <h1>Mixed review</h1>
       <p>Choose the last lesson you have done.</p>
-      <nav className="picker" aria-label="Last lesson to include">
+      <nav className="mb-3 flex flex-wrap gap-2" aria-label="Last lesson to include">
         {lessons.map((l, i) => (
-          <a
+          <ButtonLink
             key={l.id}
+            look="chip"
+            className="no-underline"
             href={`#/phrases/mix/${i + 1}`}
             aria-label={`Lesson ${i + 1}, ${l.title}`}
             aria-current={i + 1 === upTo ? 'page' : undefined}
           >
             {i + 1}
-          </a>
+          </ButtonLink>
         ))}
       </nav>
       <Direction reversed={reversed} onToggle={() => setReversed(!reversed)} />
       <Deck key={`${round}-${reversed}`} cards={toDeck(cards, reversed)} />
-      <div className="toolbar next">
-        <button
-          type="button"
+      <div className="mt-8 mb-3 flex flex-wrap gap-2">
+        <Button
           onClick={() => {
             setCards(draw(upTo))
             setRound(round + 1)
@@ -239,7 +254,7 @@ export function MixedReview({ upTo }: { upTo: number }) {
           }}
         >
           Deal {MIX_SIZE} more
-        </button>
+        </Button>
       </div>
     </>
   )

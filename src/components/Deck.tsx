@@ -1,6 +1,7 @@
 import { Fragment, useState, type ReactNode } from 'react'
 import type { Table } from '../data/phrases'
 import { FlipCard } from './FlipCard'
+import { Button, CardGrid } from './ui'
 
 export type DeckCard = {
   key: string
@@ -36,66 +37,76 @@ export function Deck({ cards, table }: Props) {
   const grouped = table?.rows.some((row) => row.group)
 
   const flipCard = (card: DeckCard) => (
-    <FlipCard key={`${round}-${card.key}`} front={card.front} back={card.back} />
+    <FlipCard
+      key={`${round}-${card.key}`}
+      front={card.front}
+      back={card.back}
+      size={table && !order ? 'table' : 'card'}
+    />
   )
 
   return (
     <>
       {cards.length > 3 && (
-        <div className="toolbar">
-          <button
-            type="button"
+        <div className="mb-3 flex flex-wrap gap-2">
+          <Button
             onClick={() => {
               setOrder(shuffled(cards.map((card) => card.key)))
               setRound(round + 1)
             }}
           >
             Shuffle
-          </button>
-          <button
-            type="button"
+          </Button>
+          <Button
             onClick={() => {
               setOrder(null)
               setRound(round + 1)
             }}
           >
             Reset
-          </button>
+          </Button>
         </div>
       )}
       {table && !order ? (
         <div
-          className="table"
+          className="grid gap-2"
           style={{
             gridTemplateColumns: `${table.sideTitles ? 'max-content ' : ''}repeat(${table.columns.length}, minmax(0, 1fr))`,
           }}
         >
           {table.sideTitles && <span />}
           {table.columns.map((column) => (
-            <div key={column.title} className="column-title">
-              <span className="main">{column.title}</span>
-              {column.hint && <span className="muted">{column.hint}</span>}
+            <div key={column.title} className="flex flex-col items-center">
+              <span className="text-lg font-semibold text-primary">{column.title}</span>
+              {column.hint && <span className="text-sm text-muted">{column.hint}</span>}
             </div>
           ))}
           {table.rows.map((row, i) => (
             <Fragment key={i}>
-              {row.group && <h2>{row.group}</h2>}
+              {row.group && <h2 className="col-span-full mt-3 mb-0 text-base">{row.group}</h2>}
               {table.sideTitles ? (
-                <div className="row-title">
-                  <span className="main" lang="ta-Latn">
+                <div className="flex flex-col justify-center">
+                  <span className="text-base font-semibold" lang="ta-Latn">
                     {row.title}
                   </span>
-                  <span className="muted">{row.hint}</span>
+                  <span className="text-sm text-muted">{row.hint}</span>
                 </div>
               ) : (
-                row.title && (grouped ? <h3>{row.title}</h3> : <h2>{row.title}</h2>)
+                row.title &&
+                (grouped ? (
+                  <h3 className="col-span-full mt-1 mb-0 text-base font-bold text-muted">
+                    {row.title}
+                  </h3>
+                ) : (
+                  <h2 className="col-span-full mt-3 mb-0 text-base">{row.title}</h2>
+                ))
               )}
               {cards.slice(i * table.columns.length, (i + 1) * table.columns.length).map(flipCard)}
             </Fragment>
           ))}
         </div>
       ) : (
-        <div className="deck">{visible.map(flipCard)}</div>
+        <CardGrid>{visible.map(flipCard)}</CardGrid>
       )}
     </>
   )

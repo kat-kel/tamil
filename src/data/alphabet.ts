@@ -1,4 +1,4 @@
-// Tamil letters. `sound` is the romanisation. Help with saying them is in content/alphabet.yaml.
+// Tamil letters. `sound` is the romanisation. The example word for each is in content/alphabet.yaml.
 
 export type Letter = {
   letter: string
@@ -28,7 +28,8 @@ export const vowels: Letter[] = [
 export const consonants: Letter[] = [
   l('க', 'ka'),
   l('ங', 'ṅa'),
-  l('ச', 'cha'),
+  // Usually said s in Tamil Nadu, as in சாப்பாடு, and ch only in ச்ச or after another dot.
+  l('ச', 'sa'),
   l('ஞ', 'ña'),
   l('ட', 'ṭa'),
   l('ண', 'ṇa'),
@@ -74,48 +75,24 @@ export const roots: Letter[] = [...consonants, ...grantha]
 
 export type RootGroup = {
   name: string
-  /** What the name means, and what it tells you when reading a word. */
-  note: string
-  /** A page in English that explains the group. */
-  more: string
   roots: Letter[]
 }
-
-// Basic Tamil, a textbook from Michigan State University.
-const threeGroups = 'https://openbooks.lib.msu.edu/basictamil/chapter/chapter-1-1/'
 
 const among = (letters: string) => roots.filter(({ letter }) => letters.includes(letter))
 
 /** The three groups that Tamil grammar sorts the roots into, and the letters added later. */
 export const rootGroups: RootGroup[] = [
-  {
-    name: 'Hard',
-    note: 'The air is blocked, and the sound can change inside a word, as when k becomes g.',
-    more: threeGroups,
-    roots: among('கசடதபற'),
-  },
-  {
-    name: 'Soft',
-    note: 'Said through the nose. These often change the next letter: த is d after ந்.',
-    more: threeGroups,
-    roots: among('ஙஞணநமன'),
-  },
-  {
-    name: 'Medium',
-    note: 'The air flows, and the sound is usually the same all through a word.',
-    more: threeGroups,
-    roots: among('யரலவழள'),
-  },
-  {
-    name: 'Sanskrit',
-    note: 'Added to write Sanskrit words, for sounds Tamil had no letter for, such as j and sh.',
-    // The University of Chicago's Tamil course.
-    more: 'https://tamilcourse.uchicago.edu/node/7',
-    roots: grantha,
-  },
+  { name: 'Hard', roots: among('கசடதபற') },
+  { name: 'Soft', roots: among('ஙஞணநமன') },
+  { name: 'Medium', roots: among('யரலவழள') },
+  { name: 'Sanskrit', roots: grantha },
 ]
 
 export const PULLI = '்'
+
+/** The ways a root with the dot turns up in a word: மீன், அம்மா, நன்றி. */
+export const dotUses = ['at the end of a word', 'doubled', 'before another letter'] as const
+export type DotUse = (typeof dotUses)[number]
 
 /** Listed with the vowels, but a letter of its own kind. */
 export const AYTHAM = 'ஃ'

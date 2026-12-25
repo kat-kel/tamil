@@ -22,10 +22,10 @@ export const fused = ({ base, sign }: Form) =>
 export function TamilLetter({ form }: { form: Form }) {
   if (!form.sign || fused(form)) return form.letter
   return (
-    <span className="joined">
+    <span className="relative inline-block text-sign group-aria-pressed:text-red-800 group-aria-[current]:text-red-800">
       {form.letter}
       <span
-        className="root"
+        className="absolute top-0 left-0 text-ink group-aria-pressed:text-on-accent group-aria-[current]:text-on-accent before:invisible before:content-[attr(data-space)] after:absolute after:top-0 after:right-0 after:content-[attr(data-root)]"
         aria-hidden
         data-root={form.base}
         data-space={form.base + (before[form.sign] ?? '')}

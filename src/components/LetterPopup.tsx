@@ -1,7 +1,15 @@
 import { useEffect, useRef } from 'react'
-import { letterLink, PULLI, signs, vowels, type Form, type Letter, type Parts } from '../data/alphabet'
-import { exampleOf, helpWith } from '../data/help'
-import { lettersOf, sounds } from '../data/translit'
+import {
+  letterLink,
+  PULLI,
+  signs,
+  vowels,
+  type Form,
+  type Letter,
+  type Parts,
+} from '../data/alphabet'
+import { examplesOf, type Example } from '../data/examples'
+import { oneIn, tierOf } from '../data/frequency'
 import { fused, TamilLetter } from './TamilLetter'
 
 /**
@@ -9,57 +17,28 @@ import { fused, TamilLetter } from './TamilLetter'
  * English around it, or else browsers draw a second circle.
  */
 const Sign = ({ sign }: { sign: string }) => (
-  <span className="lone-sign" lang="ta">
+  <span className="inline-block" lang="ta">
     {'◌' + sign}
   </span>
 )
 
-/** How to say the root and the vowel, for those that have a hint. */
-function Hints({ of }: { of: { sound: string; hint?: string }[] }) {
-  const known = of.filter(({ hint }) => hint)
-  if (!known.length) return null
-  return (
-    <dl className="hints">
-      {known.map(({ sound, hint }) => (
-        <div key={sound}>
-          <dt lang="ta-Latn">{sound}</dt>
-          <dd>{hint}</dd>
-        </div>
-      ))}
-    </dl>
-  )
-}
-
-/** A root with a vowel, said as one sound, and how that changes with its place in a word. */
-function Together({ root, vowel }: { root: Letter; vowel: Letter }) {
-  const { hint, start, inside } = helpWith(root.letter)
-  const sound = root.sound.slice(0, -1)
-  const whole = (others: string[]) => (
-    <strong lang="ta-Latn">{others.map((other) => other + vowel.sound).join(' or ')}</strong>
-  )
-  return (
-    <>
-      <p>
-        Say <strong lang="ta-Latn">{sound}</strong> and{' '}
-        <strong lang="ta-Latn">{vowel.sound}</strong> together, as one sound.
-      </p>
-      <Hints of={[{ sound, hint }, { sound: vowel.sound, hint: helpWith(vowel.letter).hint }]} />
-      {start && <p>At the start of a word, it usually sounds like {whole(start)}.</p>}
-      {inside && <p>Inside a word, it can also sound like {whole(inside)}.</p>}
-    </>
-  )
-}
+const para = 'my-2.5'
+const heading = 'mt-4 mb-0 text-base font-bold'
 
 /** The root and the sign, as they are written. This is about spelling, not sound. */
 function Written({ form, vowel }: { form: Form; vowel?: Letter }) {
   const plain = <span lang="ta">{form.base}</span>
-  if (!form.sign) return <p>{plain} by itself. The a is built in, so it needs no sign.</p>
+  if (!form.sign)
+    return <p className="m-0">{plain} by itself. The a is built in, so it needs no sign.</p>
   return (
-    <p className="written">
-      <a href={letterLink(form.base)}>{plain}</a> +{' '}
+    <p className="m-0 [&_[lang=ta]]:text-3xl">
+      <a className="no-underline" href={letterLink(form.base)}>
+        {plain}
+      </a>{' '}
+      +{' '}
       {vowel ? (
         <>
-          <a href={letterLink(vowel.letter)}>
+          <a className="no-underline" href={letterLink(vowel.letter)}>
             {fused(form) ? <span lang="ta">{vowel.letter}</span> : <Sign sign={form.sign} />}
           </a>
           {fused(form) ? (
@@ -80,14 +59,12 @@ function Written({ form, vowel }: { form: Form; vowel?: Letter }) {
 }
 
 function VowelHelp({ letter }: { letter: Letter }) {
-  const { hint } = helpWith(letter.letter)
   // The signs are in the same order as the vowels. ஃ, the last, has none.
   const [sign] = signs[vowels.findIndex((v) => v.letter === letter.letter)] ?? []
   return (
     <>
-      {hint && <p className="hint">{hint}</p>}
       {sign !== undefined && (
-        <p>
+        <p className={para}>
           This is the shape at the start of a word. After a root, it{' '}
           {sign ? (
             <>
@@ -103,42 +80,45 @@ function VowelHelp({ letter }: { letter: Letter }) {
   )
 }
 
-/** How to say a letter, a word that has it, and how it is written. */
+/** A word, how to say it, and what it means. A root with the dot also says how the word uses it. */
+function Word({ word, said, english, use }: Example) {
+  return (
+    <div className="mt-1">
+      {use && <p className="m-0 text-sm text-muted first-letter:uppercase">{use}</p>}
+      <p className="m-0 flex flex-wrap items-baseline gap-x-4">
+        <span className="text-3xl" lang="ta">
+          {word}
+        </span>
+        <strong lang="ta-Latn">{said}</strong>
+        <span>{english}</span>
+      </p>
+    </div>
+  )
+}
+
+/** How often the letter is written, words that have it, and how it is written. */
 function About({ letter }: { letter: Parts }) {
   const { root, vowel, form } = letter
-  const example = exampleOf(letter.letter)
+  const examples = examplesOf(letter.letter)
   return (
     <>
+      <p className={`${para} text-sm text-muted first-letter:uppercase`}>
+        {tierOf(letter.letter)}: found in {oneIn(letter.letter)} of Tamil Wikipedia.
+      </p>
       {!root && <VowelHelp letter={letter} />}
-      {root && vowel && <Together root={root} vowel={vowel} />}
-      {root && form?.sign === PULLI && (
-        <>
-          <p>
-            This is only the <strong lang="ta-Latn">{letter.sound}</strong>, with no vowel after it.
-            It is always said with a vowel next to it.
-          </p>
-          <Hints of={[{ sound: letter.sound, hint: helpWith(root.letter).hint }]} />
-        </>
-      )}
 
-      {example && (
+      {examples.length > 0 && (
         <>
-          <h3>Example</h3>
-          <p className="example">
-            <span lang="ta">{example.word}</span>
-            <strong lang="ta-Latn">
-              {sounds(lettersOf(example.word) ?? [])
-                .map(({ said }) => said)
-                .join('')}
-            </strong>
-            <span>{example.english}</span>
-          </p>
+          <h3 className={heading}>{examples.length > 1 ? 'Examples' : 'Example'}</h3>
+          {examples.map((example) => (
+            <Word key={example.word} {...example} />
+          ))}
         </>
       )}
 
       {form && (
         <>
-          <h3>Written with</h3>
+          <h3 className={heading}>Written with</h3>
           <Written form={form} vowel={vowel} />
         </>
       )}
@@ -169,17 +149,27 @@ export function LetterPopup({ letter, onClose }: { letter: Parts; onClose: () =>
   return (
     <aside
       ref={popup}
-      className="letter-popup"
+      id="letter-popup"
+      className="overflow-y-auto rounded-xl border border-line bg-surface px-4 pb-4 focus:outline-none compact:visible compact:fixed compact:inset-0 compact:z-4 compact:overscroll-contain compact:rounded-none compact:border-0 compact:p-4 roomy:sticky roomy:top-4 roomy:max-h-[calc(100vh-2rem)] roomy:w-68 roomy:flex-none wide:-mr-72"
       role="dialog"
       aria-labelledby="letter-title"
       tabIndex={-1}
     >
-      <div className="popup-top">
-        <h2 id="letter-title" className="about-letter">
-          <span lang="ta">{letter.form ? <TamilLetter form={letter.form} /> : letter.letter}</span>
-          <span lang="ta-Latn">{letter.sound}</span>
+      <div className="sticky top-0 z-1 flex items-center justify-between bg-surface compact:static">
+        <h2 id="letter-title" className="m-0 flex flex-wrap items-center gap-x-4 compact:pr-12">
+          <span className="text-5xl leading-normal font-normal compact:text-8xl" lang="ta">
+            {letter.form ? <TamilLetter form={letter.form} /> : letter.letter}
+          </span>
+          <span className="text-3xl text-primary compact:text-5xl" lang="ta-Latn">
+            {letter.sound}
+          </span>
         </h2>
-        <button type="button" aria-label="Close" onClick={onClose}>
+        <button
+          type="button"
+          className="-mr-3 h-11 w-11 self-start text-xl compact:fixed compact:top-3 compact:right-3 compact:m-0 compact:rounded-full compact:bg-back"
+          aria-label="Close"
+          onClick={onClose}
+        >
           ✕
         </button>
       </div>

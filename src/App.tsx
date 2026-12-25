@@ -4,7 +4,6 @@ import { findLetter } from './data/alphabet'
 import { lessons, patterns } from './data/phrases'
 import { Alphabet } from './pages/Alphabet'
 import { MixedReview, PhraseSection, PhrasesHome } from './pages/Phrases'
-import { ReadWord } from './pages/ReadWord'
 
 const parts = (hash: string) => hash.replace(/^#\/?/, '').split('/')
 
@@ -37,42 +36,49 @@ function useRoute() {
   return parts(hash)
 }
 
+const navLink =
+  'rounded-full px-3.5 py-1.5 no-underline aria-[current=page]:bg-accent aria-[current=page]:text-on-accent'
+
 export function App() {
   const path = useRoute()
   const [side, id, upTo] = path
-  // Kept here so the choice is still made after leaving the alphabet and coming back.
+  // Kept here so the choices are still made after leaving the alphabet and coming back.
   const [showLatin, setShowLatin] = useState(true)
+  const [showHeat, setShowHeat] = useState(true)
   const alphabet = side === 'alphabet'
   const section = [...lessons, ...patterns].find((s) => s.id === id)
   const mix = id === 'mix' ? (lessons[Number(upTo) - 1] ? Number(upTo) : lessons.length) : 0
 
   let page
   if (alphabet)
-    page =
-      id === 'read' ? (
-        <ReadWord />
-      ) : (
-        <Alphabet open={letterIn(path)} showLatin={showLatin} onShowLatin={setShowLatin} />
-      )
+    page = (
+      <Alphabet
+        open={letterIn(path)}
+        showLatin={showLatin}
+        onShowLatin={setShowLatin}
+        showHeat={showHeat}
+        onShowHeat={setShowHeat}
+      />
+    )
   else if (mix) page = <MixedReview key={mix} upTo={mix} />
   else page = section ? <PhraseSection key={section.id} section={section} /> : <PhrasesHome />
 
   return (
     <>
-      <header>
-        <a className="brand" href="#/">
+      <header className="mx-auto flex max-w-208 flex-wrap items-center justify-between gap-2 border-b-4 border-accent p-4">
+        <a className="text-xl font-bold no-underline" href="#/">
           Learn Tamil
         </a>
-        <nav>
-          <a href="#/phrases" aria-current={alphabet ? undefined : 'page'}>
+        <nav className="flex gap-2">
+          <a className={navLink} href="#/phrases" aria-current={alphabet ? undefined : 'page'}>
             Speaking
           </a>
-          <a href="#/alphabet" aria-current={alphabet ? 'page' : undefined}>
+          <a className={navLink} href="#/alphabet" aria-current={alphabet ? 'page' : undefined}>
             Reading
           </a>
         </nav>
       </header>
-      <main>{alphabet ? page : <CardPage>{page}</CardPage>}</main>
+      <main className="mx-auto max-w-208 p-4">{alphabet ? page : <CardPage>{page}</CardPage>}</main>
     </>
   )
 }

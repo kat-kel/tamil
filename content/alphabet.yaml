@@ -1,479 +1,397 @@
-# How to say each Tamil letter, in the same order as the table in the app.
+# Words for each Tamil letter.
 #
-# To add something, find its line and type after the colon. Blank lines like “கௌ kau:” are fine.
-# The vowels come first. After them, each “row” is one row of the table: a letter such as க் k, joined
-# with every vowel. The notes at the top of a row are about the sound that the whole row shares.
+# A letter with the dot, such as க், has a word for each way it is used:
+#   - "at the end of a word" (மீன்)
+#   - "doubled", with the same letter after it (அம்மா)
+#   - "before another letter" (நன்றி)
 #
-# Under “a word that uses”, each line starts with a letter. After its colon, type a Tamil word that
-# has that letter in it, an equals sign and the meaning:   கீ kī: கீழே = below
-# The app shows the word as the letter’s example, and works out how to say it.
+# Letters without an example word can have nothing after the colon.
+# This is expected when the letter is rare in the Tamil language.
 
-அ a:
-  how to say it: as in “about”
-  a word that uses it: அம்மா = mother
+அ: அம்மா ammā = mother
+ஆ: ஆடு āḍu = goat
+இ: இலை ilai = leaf
+ஈ: ஈ ī = fly (the insect)
+உ: உப்பு uppu = salt
+ஊ: ஊர் ūr = town
+எ: எலி eli = rat
+ஏ: ஏணி ēṇi = ladder
+ஐ: ஐந்து aindu = five
+ஒ: ஒட்டகம் oṭṭagam = camel
+ஓ: ஓவியம் ōviyam = painting
+ஔ: ஔவையார் auvaiyār = Avvaiyar, a famous poet
+ஃ: எஃகு eḵku = steel
 
-ஆ ā:
-  how to say it: as in “father”
-  a word that uses it: ஆடு = goat
+க்:
+  at the end of a word: கேக் kēk = cake
+  doubled: சக்கரம் sakkaram = wheel
+  before another letter: பக்தி bakti = devotion
+க: கடை kaḍai = shop
+கா: காய் kāy = vegetable
+கி: கிளி kiḷi = parrot
+கீ: கீழே kīzhē = below
+கு: குடை kuḍai = umbrella
+கூ: கூடை kūḍai = basket
+கெ: கெட்ட keṭṭa = bad
+கே: கேள்வி kēḷvi = question
+கை: கை kai = hand
+கொ: கொடி koḍi = flag
+கோ: கோழி kōzhi = chicken
+கௌ: கௌரவம் gauravam = honour
 
-இ i:
-  how to say it: as in “pin”
-  a word that uses it: இலை = leaf
+ங்:
+  at the end of a word:
+  doubled:
+  before another letter: இங்கே ingē = here
+ங:
+ஙா:
+ஙி:
+ஙீ:
+ஙு:
+ஙூ:
+ஙெ:
+ஙே:
+ஙை:
+ஙொ:
+ஙோ:
+ஙௌ:
 
-ஈ ī:
-  how to say it: as in “machine”
-  a word that uses it: ஈ = fly (the insect)
+ச்:
+  at the end of a word: மார்ச் mārch = March
+  doubled: பச்சை pachchai = green
+  before another letter:
+ச: சட்டை saṭṭai = shirt
+சா: சாவி sāvi = key
+சி: சின்ன sinna = small
+சீ: சீப்பு sīppu = comb
+சு: சுவர் suvar = wall
+சூ: சூரியன் sūriyan = sun
+செ: செருப்பு seruppu = sandal
+சே: சேவல் sēval = rooster
+சை: சைக்கிள் saikkiḷ = bicycle
+சொ: சொல் sol = word
+சோ: சோறு sōru = cooked rice
+சௌ: சௌக்கியம் saukkiyam = good health
 
-உ u:
-  how to say it: as in “put”
-  a word that uses it: உப்பு = salt
+ஞ்:
+  at the end of a word:
+  doubled: விஞ்ஞானம் viññānam = science
+  before another letter: மஞ்சள் manjaḷ = turmeric
+ஞ: கலைஞர் kalaiñar = artist
+ஞா: ஞாயிறு ñāyiru = Sunday
+ஞி:
+ஞீ:
+ஞு:
+ஞூ:
+ஞெ:
+ஞே:
+ஞை: சமிக்ஞை samikñai = signal
+ஞொ:
+ஞோ:
+ஞௌ:
 
-ஊ ū:
-  how to say it: as in “rule”
-  a word that uses it: ஊர் = town
+ட்:
+  at the end of a word: டிக்கெட் ṭikkeṭ = ticket
+  doubled: பட்டம் paṭṭam = kite
+  before another letter: கட்சி kaṭchi = political party
+ட: படம் paḍam = picture
+டா: டாக்டர் ḍākṭar = doctor
+டி: வண்டி vaṇḍi = cart
+டீ: டீ ṭī = tea
+டு: காடு kāḍu = forest
+டூ: டூர் ṭūr = trip
+டெ: டெல்லி ḍelli = Delhi
+டே: டேபிள் ṭēbiḷ = table
+டை: கோட்டை kōṭṭai = fort
+டொ:
+டோ: ஆட்டோ āṭṭō = auto rickshaw
+டௌ:
 
-எ e:
-  how to say it: as in “bet”
-  a word that uses it: எலி = rat
+ண்:
+  at the end of a word: கண் kaṇ = eye
+  doubled: எண்ணெய் eṇṇey = oil
+  before another letter: ரெண்டு reṇḍu = two
+ண: மணல் maṇal = sand
+ணா: கண்ணாடி kaṇṇāḍi = mirror
+ணி: மணி maṇi = bell
+ணீ: தண்ணீர் taṇṇīr = water
+ணு: அணு aṇu = atom
+ணூ: தொண்ணூறு toṇṇūru = ninety
+ணெ: எண்ணெய் eṇṇey = oil
+ணே: கணேசன் gaṇēsan = Ganesh, the god
+ணை: தலையணை talaiyaṇai = pillow
+ணொ: காணொளி kāṇoḷi = video
+ணோ: கண்ணோட்டம் kaṇṇōṭṭam = point of view
+ணௌ:
 
-ஏ ē:
-  how to say it: like “ay” in “say”, held
-  a word that uses it: ஏணி = ladder
+த்:
+  at the end of a word:
+  doubled: பத்து pattu = ten
+  before another letter:
+த: தம்பி tambi = younger brother
+தா: தாய் tāy = mother
+தி: திங்கள் tingaḷ = Monday
+தீ: தீ tī = fire
+து: துணி tuṇi = cloth
+தூ: தூக்கம் tūkkam = sleep
+தெ: தெரு teru = street
+தே: தேன் tēn = honey
+தை: கதை kadai = story
+தொ: தொப்பி toppi = hat
+தோ: தோசை dōsai = dosa
+தௌ:
 
-ஐ ai:
-  how to say it: as in “aisle”
-  a word that uses it: ஐந்து = five
+ந்:
+  at the end of a word:
+  doubled:
+  before another letter: பந்து pandu = ball
+ந: நகம் nagam = fingernail
+நா: நாய் nāy = dog
+நி: நிலா nilā = moon
+நீ: நீ nī = you
+நு: நுரை nurai = foam
+நூ: நூல் nūl = thread
+நெ: நெய் ney = ghee
+நே: நேரம் nēram = time
+நை: நையாண்டி naiyāṇḍi = teasing
+நொ: நொடி noḍi = second (of time)
+நோ: நோய் nōy = illness
+நௌ:
 
-ஒ o:
-  how to say it: a short “o”
-  a word that uses it: ஒட்டகம் = camel
+ப்:
+  at the end of a word: சூப் sūp = soup
+  doubled: அப்பா appā = father
+  before another letter: சப்தம் sabdam = sound
+ப: பல் pal = tooth
+பா: பால் pāl = milk
+பி: பிள்ளை piḷḷai = child
+பீ: பீரோ bīrō = cupboard
+பு: புலி puli = tiger
+பூ: பூ pū = flower
+பெ: பெயர் peyar = name
+பே: பேருந்து pērundu = bus
+பை: பை pai = bag
+பொ: பொம்மை pommai = doll
+போ: போ pō = go
+பௌ: பௌர்ணமி paurṇami = full moon
 
-ஓ ō:
-  how to say it: as in “go”, held
-  a word that uses it: ஓவியம் = painting
+ம்:
+  at the end of a word: பழம் pazham = fruit
+  doubled: அம்மா ammā = mother
+  before another letter: தம்பி tambi = younger brother
+ம: மரம் maram = tree
+மா: மாம்பழம் māmbazham = mango
+மி: மிளகாய் miḷagāy = chilli
+மீ: மீன் mīn = fish
+மு: முட்டை muṭṭai = egg
+மூ: மூக்கு mūkku = nose
+மெ: மெழுகுவர்த்தி mezhuguvartti = candle
+மே: மேசை mēsai = table
+மை: மை mai = ink
+மொ: மொழி mozhi = language
+மோ: மோர் mōr = buttermilk
+மௌ: மௌனம் maunam = silence
 
-ஔ au:
-  how to say it: as in “how”
-  a word that uses it:
+ய்:
+  at the end of a word: பாய் pāy = mat
+  doubled: கொய்யா koyyā = guava
+  before another letter: செய்தி seyti = news
+ய: பயம் payam = fear
+யா: யானை yānai = elephant
+யி: கோயில் kōyil = temple
+யீ: நுரையீரல் nuraiyīral = lungs
+யு: ஆயுதம் āyudam = weapon
+யூ: நியூஸ் niyūs = news
+யெ: கையெழுத்து kaiyezhuttu = signature
+யே: வெளியே veḷiyē = outside
+யை: கையை kaiyai = the hand, as in “wash the hand”
+யொ: கையொப்பம் kaiyoppam = signature
+யோ: யோகா yōgā = yoga
+யௌ: யௌவனம் yauvanam = youth
 
-ஃ ak:
-  how to say it: āytham, a special letter that is rarely used
-  a word that uses it:
+ர்:
+  at the end of a word: தயிர் tayir = curd
+  doubled:
+  before another letter: சர்க்கரை sarkkarai = sugar
+ர: இரவு iravu = night
+ரா: ராஜா rājā = king
+ரி: அரிசி arisi = rice
+ரீ: கிரீடம் kirīḍam = crown
+ரு: ஒரு oru = one
+ரூ: ரூபாய் rūpāy = rupee
+ரெ: ரெண்டு reṇḍu = two
+ரே: ஒரே orē = the same
+ரை: கீரை kīrai = greens
+ரொ: ரொட்டி roṭṭi = bread
+ரோ: ரோஜா rōjā = rose
+ரௌ: ரௌடி rauḍi = thug
 
-row க் k:
-  how to say it: as in “skate”, with no puff of air
-  at the start of a word:
-  inside a word: g or h
-  a word that uses:
-    க் k:
-    க ka: கடை = shop
-    கா kā: காய் = vegetable
-    கி ki: கிளி = parrot
-    கீ kī: கீழே = below
-    கு ku: குடை = umbrella
-    கூ kū: கூடை = basket
-    கெ ke:
-    கே kē: கேள்வி = question
-    கை kai: கை = hand
-    கொ ko: கொடி = flag
-    கோ kō: கோழி = chicken
-    கௌ kau:
+ல்:
+  at the end of a word: கல் kal = stone
+  doubled: இல்லை illai = no
+  before another letter: கல்வி kalvi = education
+ல: நிலம் nilam = land
+லா: பலாப்பழம் palāppazham = jackfruit
+லி: வலி vali = pain
+லீ: லீவு līvu = day off
+லு: தெலுங்கு telungu = Telugu
+லூ: பலூன் balūn = balloon
+லெ: லெட்டர் leṭṭar = letter (to post)
+லே: மேலே mēlē = above
+லை: தலை talai = head
+லொ: லொள்ளு loḷḷu = cheek, sass
+லோ: கிலோ kilō = kilo
+லௌ:
 
-row ங் ṅ:
-  how to say it: ng as in “sing”
-  at the start of a word:
-  inside a word:
-  a word that uses:
-    ங் ṅ:
-    ங ṅa:
-    ஙா ṅā:
-    ஙி ṅi:
-    ஙீ ṅī:
-    ஙு ṅu:
-    ஙூ ṅū:
-    ஙெ ṅe:
-    ஙே ṅē:
-    ஙை ṅai:
-    ஙொ ṅo:
-    ஙோ ṅō:
-    ஙௌ ṅau:
+வ்:
+  at the end of a word:
+  doubled: செவ்வாய் sevvāy = Tuesday
+  before another letter:
+வ: வடை vaḍai = vada
+வா: வாழைப்பழம் vāzhaippazham = banana
+வி: விளக்கு viḷakku = lamp
+வீ: வீடு vīḍu = house
+வு: உணவு uṇavu = food
+வூ: தஞ்சாவூர் tanjāvūr = Thanjavur
+வெ: வெள்ளை veḷḷai = white
+வே: வேலை vēlai = work
+வை: வைரம் vairam = diamond
+வொ: ஒவ்வொரு ovvoru = every
+வோ: போவோம் pōvōm = let’s go
+வௌ: வௌவால் vauvāl = bat (the animal)
 
-row ச் ch:
-  how to say it:
-  at the start of a word: s
-  inside a word: s or j
-  a word that uses:
-    ச் ch:
-    ச cha: சட்டை = shirt
-    சா chā: சாவி = key
-    சி chi: சின்ன = small
-    சீ chī: சீப்பு = comb
-    சு chu:
-    சூ chū:
-    செ che:
-    சே chē:
-    சை chai:
-    சொ cho:
-    சோ chō:
-    சௌ chau:
+ழ்:
+  at the end of a word: தமிழ் tamizh = Tamil
+  doubled:
+  before another letter: வாழ்க்கை vāzhkkai = life
+ழ: குழந்தை kuzhandai = child
+ழா: விழா vizhā = festival
+ழி: வழி vazhi = way
+ழீ:
+ழு: கழுதை kazhudai = donkey
+ழூ:
+ழெ: ஏழெட்டு ēzheṭṭu = seven or eight
+ழே: கீழே kīzhē = below
+ழை: மழை mazhai = rain
+ழொ:
+ழோ:
+ழௌ:
 
-row ஞ் ñ:
-  how to say it: ny as in “canyon”
-  at the start of a word:
-  inside a word:
-  a word that uses:
-    ஞ் ñ:
-    ஞ ña:
-    ஞா ñā:
-    ஞி ñi:
-    ஞீ ñī:
-    ஞு ñu:
-    ஞூ ñū:
-    ஞெ ñe:
-    ஞே ñē:
-    ஞை ñai:
-    ஞொ ño:
-    ஞோ ñō:
-    ஞௌ ñau:
+ள்:
+  at the end of a word: நாள் nāḷ = day
+  doubled: பள்ளி paḷḷi = school
+  before another letter: கேள்வி kēḷvi = question
+ள: குளம் kuḷam = pond
+ளா: வேளாண்மை vēḷāṇmai = farming
+ளி: தக்காளி takkāḷi = tomato
+ளீ: உள்ளீடு uḷḷīḍu = input
+ளு: கொள்ளு koḷḷu = horse gram
+ளூ: உள்ளூர் uḷḷūr = local
+ளெ: முள்ளெலி muḷḷeli = hedgehog
+ளே: உள்ளே uḷḷē = inside
+ளை: வளையல் vaḷaiyal = bangle
+ளொ: நாளொன்றுக்கு nāḷondrukku = per day
+ளோ: எவ்ளோ evḷō = how much
+ளௌ:
 
-row ட் ṭ:
-  how to say it: tongue curled back
-  at the start of a word:
-  inside a word: ḍ
-  a word that uses:
-    ட் ṭ:
-    ட ṭa:
-    டா ṭā:
-    டி ṭi:
-    டீ ṭī:
-    டு ṭu:
-    டூ ṭū:
-    டெ ṭe:
-    டே ṭē:
-    டை ṭai:
-    டொ ṭo:
-    டோ ṭō:
-    டௌ ṭau:
+ற்:
+  at the end of a word:
+  doubled: காற்று kāṭru = wind
+  before another letter: முயற்சி muyarchi = effort
+ற: பறவை paravai = bird
+றா: இறால் irāl = prawn
+றி: வெற்றி veṭri = victory
+றீ:
+று: எறும்பு erumbu = ant
+றூ: சிற்றூர் siṭrūr = village
+றெ: என்றென்றும் endrendrum = forever
+றே: இருக்கிறேன் irukkirēn = I am
+றை: அறை arai = room
+றொ: மற்றொரு maṭroru = another
+றோ: பெற்றோர் peṭrōr = parents
+றௌ:
 
-row ண் ṇ:
-  how to say it: n with the tongue curled back
-  at the start of a word:
-  inside a word:
-  a word that uses:
-    ண் ṇ:
-    ண ṇa:
-    ணா ṇā:
-    ணி ṇi:
-    ணீ ṇī:
-    ணு ṇu:
-    ணூ ṇū:
-    ணெ ṇe:
-    ணே ṇē:
-    ணை ṇai:
-    ணொ ṇo:
-    ணோ ṇō:
-    ணௌ ṇau:
+ன்:
+  at the end of a word: மீன் mīn = fish
+  doubled: இன்னும் innum = still, yet
+  before another letter: நன்றி nandri = thank you
+ன: தினம் tinam = day
+னா: பேனா pēnā = pen
+னி: இனிப்பு inippu = sweet
+னீ: தேனீ tēnī = bee
+னு: இன்னும் innum = still, yet
+னூ: குன்னூர் kunnūr = Coonoor, a hill town
+னெ: ஏனெனில் ēnenil = because
+னே: உடனே uḍanē = at once
+னை: பூனை pūnai = cat
+னொ: வானொலி vānoli = radio
+னோ: முன்னோர் munnōr = ancestors
+னௌ:
 
-row த் t:
-  how to say it: tongue on the teeth
-  at the start of a word:
-  inside a word: d
-  a word that uses:
-    த் t:
-    த ta: தம்பி = younger brother
-    தா tā:
-    தி ti:
-    தீ tī: தீ = fire
-    து tu:
-    தூ tū:
-    தெ te:
-    தே tē:
-    தை tai:
-    தொ to:
-    தோ tō: தோசை = dosa
-    தௌ tau:
+ஜ்:
+  at the end of a word: ஃப்ரிட்ஜ் friḍj = fridge
+  doubled:
+  before another letter:
+ஜ: ஜன்னல் jannal = window
+ஜா: ஜாம் jām = jam
+ஜி: ஜிலேபி jilēbi = jalebi
+ஜீ: ஜீப் jīp = jeep
+ஜு: ஜுரம் juram = fever
+ஜூ: ஜூஸ் jūs = juice
+ஜெ: ஜெயம் jeyam = victory
+ஜே:
+ஜை: பூஜை pūjai = worship
+ஜொ: ஜொள்ளு joḷḷu = drool
+ஜோ: ஜோடி jōḍi = pair
+ஜௌ:
 
-row ந் n:
-  how to say it: n with the tongue on the teeth
-  at the start of a word:
-  inside a word:
-  a word that uses:
-    ந் n:
-    ந na:
-    நா nā: நாய் = dog
-    நி ni:
-    நீ nī: நீ = you
-    நு nu:
-    நூ nū:
-    நெ ne:
-    நே nē:
-    நை nai:
-    நொ no:
-    நோ nō:
-    நௌ nau:
+ஷ்:
+  at the end of a word: பிரஷ் biraṣ = brush
+  doubled:
+  before another letter: கிருஷ்ணா kiruṣṇā = Krishna
+ஷ: ரேஷன் rēṣan = ration (shop)
+ஷா: ஷாம்பூ ṣāmpū = shampoo
+ஷி: மெஷின் meṣin = machine
+ஷீ: ஷீட் ṣīṭ = sheet
+ஷு:
+ஷூ: ஷூ ṣū = shoe
+ஷெ: ஷெட் ṣeṭ = shed
+ஷே: அபிஷேகம் abiṣēgam = bathing a god’s statue
+ஷை: பாஷை pāṣai = language
+ஷொ:
+ஷோ: ஷோ ṣō = show
+ஷௌ:
 
-row ப் p:
-  how to say it:
-  at the start of a word:
-  inside a word: b
-  a word that uses:
-    ப் p:
-    ப pa:
-    பா pā: பால் = milk
-    பி pi:
-    பீ pī:
-    பு pu:
-    பூ pū: பூ = flower
-    பெ pe: பெயர் = name
-    பே pē: பேருந்து = bus
-    பை pai:
-    பொ po:
-    போ pō:
-    பௌ pau:
+ஸ்:
+  at the end of a word: பஸ் bas = bus
+  doubled:
+  before another letter: ஸ்கூல் skūl = school
+ஸ: ஸலாம் salām = salaam (greeting)
+ஸா: ஸார் sār = sir
+ஸி: டாக்ஸி ṭāksi = taxi
+ஸீ:
+ஸு:
+ஸூ:
+ஸெ:
+ஸே: மெஸேஜ் mesēj = message
+ஸை:
+ஸொ:
+ஸோ: ஸோடா sōḍā = soda
+ஸௌ:
 
-row ம் m:
-  how to say it:
-  at the start of a word:
-  inside a word:
-  a word that uses:
-    ம் m:
-    ம ma: மரம் = tree
-    மா mā:
-    மி mi:
-    மீ mī: மீன் = fish
-    மு mu:
-    மூ mū:
-    மெ me:
-    மே mē:
-    மை mai:
-    மொ mo:
-    மோ mō:
-    மௌ mau:
-
-row ய் y:
-  how to say it:
-  at the start of a word:
-  inside a word:
-  a word that uses:
-    ய் y:
-    ய ya:
-    யா yā: யானை = elephant
-    யி yi:
-    யீ yī:
-    யு yu:
-    யூ yū:
-    யெ ye:
-    யே yē:
-    யை yai:
-    யொ yo:
-    யோ yō:
-    யௌ yau:
-
-row ர் r:
-  how to say it: a light, tapped r
-  at the start of a word:
-  inside a word:
-  a word that uses:
-    ர் r:
-    ர ra:
-    ரா rā:
-    ரி ri:
-    ரீ rī:
-    ரு ru:
-    ரூ rū:
-    ரெ re:
-    ரே rē:
-    ரை rai:
-    ரொ ro:
-    ரோ rō:
-    ரௌ rau:
-
-row ல் l:
-  how to say it:
-  at the start of a word:
-  inside a word:
-  a word that uses:
-    ல் l:
-    ல la:
-    லா lā:
-    லி li:
-    லீ lī:
-    லு lu:
-    லூ lū:
-    லெ le:
-    லே lē:
-    லை lai:
-    லொ lo:
-    லோ lō:
-    லௌ lau:
-
-row வ் v:
-  how to say it:
-  at the start of a word:
-  inside a word:
-  a word that uses:
-    வ் v:
-    வ va:
-    வா vā:
-    வி vi:
-    வீ vī: வீடு = house
-    வு vu:
-    வூ vū:
-    வெ ve:
-    வே vē:
-    வை vai:
-    வொ vo:
-    வோ vō:
-    வௌ vau:
-
-row ழ் zh:
-  how to say it: tongue curled back, close to an American r
-  at the start of a word:
-  inside a word:
-  a word that uses:
-    ழ் zh:
-    ழ zha:
-    ழா zhā:
-    ழி zhi:
-    ழீ zhī:
-    ழு zhu:
-    ழூ zhū:
-    ழெ zhe:
-    ழே zhē:
-    ழை zhai:
-    ழொ zho:
-    ழோ zhō:
-    ழௌ zhau:
-
-row ள் ḷ:
-  how to say it: l with the tongue curled back
-  at the start of a word:
-  inside a word:
-  a word that uses:
-    ள் ḷ:
-    ள ḷa:
-    ளா ḷā:
-    ளி ḷi:
-    ளீ ḷī:
-    ளு ḷu:
-    ளூ ḷū:
-    ளெ ḷe:
-    ளே ḷē:
-    ளை ḷai:
-    ளொ ḷo:
-    ளோ ḷō:
-    ளௌ ḷau:
-
-row ற் ṟ:
-  how to say it: a stronger r
-  at the start of a word:
-  inside a word:
-  a word that uses:
-    ற் ṟ:
-    ற ṟa:
-    றா ṟā:
-    றி ṟi:
-    றீ ṟī:
-    று ṟu:
-    றூ ṟū:
-    றெ ṟe:
-    றே ṟē:
-    றை ṟai:
-    றொ ṟo:
-    றோ ṟō:
-    றௌ ṟau:
-
-row ன் ṉ:
-  how to say it: n, common at the end of words
-  at the start of a word:
-  inside a word:
-  a word that uses:
-    ன் ṉ:
-    ன ṉa:
-    னா ṉā:
-    னி ṉi:
-    னீ ṉī:
-    னு ṉu:
-    னூ ṉū:
-    னெ ṉe:
-    னே ṉē:
-    னை ṉai:
-    னொ ṉo:
-    னோ ṉō:
-    னௌ ṉau:
-
-row ஜ் j:
-  how to say it:
-  at the start of a word:
-  inside a word:
-  a word that uses:
-    ஜ் j:
-    ஜ ja: ஜன்னல் = window
-    ஜா jā:
-    ஜி ji:
-    ஜீ jī:
-    ஜு ju:
-    ஜூ jū:
-    ஜெ je:
-    ஜே jē:
-    ஜை jai:
-    ஜொ jo:
-    ஜோ jō:
-    ஜௌ jau:
-
-row ஷ் ṣ:
-  how to say it: like “sh”
-  at the start of a word:
-  inside a word:
-  a word that uses:
-    ஷ் ṣ:
-    ஷ ṣa:
-    ஷா ṣā:
-    ஷி ṣi:
-    ஷீ ṣī:
-    ஷு ṣu:
-    ஷூ ṣū:
-    ஷெ ṣe:
-    ஷே ṣē:
-    ஷை ṣai:
-    ஷொ ṣo:
-    ஷோ ṣō:
-    ஷௌ ṣau:
-
-row ஸ் s:
-  how to say it:
-  at the start of a word:
-  inside a word:
-  a word that uses:
-    ஸ் s:
-    ஸ sa:
-    ஸா sā:
-    ஸி si:
-    ஸீ sī:
-    ஸு su:
-    ஸூ sū:
-    ஸெ se:
-    ஸே sē:
-    ஸை sai:
-    ஸொ so:
-    ஸோ sō:
-    ஸௌ sau:
-
-row ஹ் h:
-  how to say it:
-  at the start of a word:
-  inside a word:
-  a word that uses:
-    ஹ் h:
-    ஹ ha:
-    ஹா hā:
-    ஹி hi:
-    ஹீ hī:
-    ஹு hu:
-    ஹூ hū:
-    ஹெ he:
-    ஹே hē:
-    ஹை hai:
-    ஹொ ho:
-    ஹோ hō: ஹோட்டல் = hotel
-    ஹௌ hau:
+ஹ்:
+  at the end of a word: அல்லாஹ் allāh = Allah
+  doubled:
+  before another letter:
+ஹ: ஹல்வா halvā = halwa
+ஹா: ஹால் hāl = hall
+ஹி: ஹிந்தி hindi = Hindi
+ஹீ: ஹீரோ hīrō = hero
+ஹு:
+ஹூ:
+ஹெ: ஹெல்மெட் helmeṭ = helmet
+ஹே:
+ஹை: ஹைதராபாத் haidarābād = Hyderabad
+ஹொ:
+ஹோ: ஹோட்டல் hōṭṭal = hotel
+ஹௌ:

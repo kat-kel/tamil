@@ -14,4 +14,4 @@ npm run check   # check the lessons and patterns for mistakes
 npm run build   # check, type-check and build into dist/
 ```
 
-Each lesson and pattern page is one YAML file in [`content/`](content/). Help with saying each Tamil letter is in [`content/alphabet.yaml`](content/alphabet.yaml). The letters themselves are in `src/data/alphabet.ts`.
+Each lesson and pattern page is one YAML file in [`content/`](content/). A word for each Tamil letter is in [`content/alphabet.yaml`](content/alphabet.yaml). The letters themselves are in `src/data/alphabet.ts`.

@@ -1,9 +1,21 @@
 import { useEffect, useLayoutEffect, useRef, type ReactNode } from 'react'
 import { family, letterLink, signs, vowels, type Letter } from '../data/alphabet'
+import { oneIn, tierOf, type Tier } from '../data/frequency'
 import { TamilLetter } from './TamilLetter'
 
 // ஃ never combines with a root, so it has no column.
 const columns = vowels.slice(0, signs.length)
+
+// Blue draws the eye to the letters worth learning first, and the rare ones fade back.
+const heatLook: Record<Tier, string> = {
+  'very common': 'bg-heat-high',
+  common: 'bg-heat-mid',
+  uncommon: '',
+  rare: 'opacity-50',
+}
+
+// A cell is 1px tall, which lets the link in it fill the cell.
+const cellBox = 'h-px border-r border-b border-line p-0 font-normal'
 
 /**
  * Moves the matrix and the page so that a letter is in the middle of the screen, or as near as it
@@ -21,6 +33,8 @@ type Props = {
   /** The rows to show. */
   roots: Letter[]
   showLatin: boolean
+  /** Colour each letter by how often it is written. */
+  heat: boolean
   /** The letter that is open in the popup. */
   open?: string
 }
@@ -29,7 +43,7 @@ type Props = {
  * Roots down the side, vowels across the top, and every combination where they meet.
  * Each one opens in a popup, and stays lit and in the middle while it is open.
  */
-export function AlphabetMatrix({ roots, showLatin, open }: Props) {
+export function AlphabetMatrix({ roots, showLatin, heat, open }: Props) {
   const box = useRef<HTMLDivElement>(null)
   useLayoutEffect(() => {
     box.current!.scrollTop = 0
@@ -41,34 +55,47 @@ export function AlphabetMatrix({ roots, showLatin, open }: Props) {
     if (lit.current) centreOn(lit.current, still ? 'instant' : 'smooth')
   }, [open])
 
-  function cell({ letter, sound }: Letter, drawn: ReactNode = letter) {
+  function cell({ letter, sound }: Letter, drawn: ReactNode = letter, scrollMargin = '') {
     const here = letter === open
+    const tier = heat ? tierOf(letter) : undefined
+    const colour = here ? 'bg-accent text-on-accent' : `text-inherit ${tier ? heatLook[tier] : ''}`
     return (
       <a
         ref={here ? lit : undefined}
-        className={here ? 'lit' : undefined}
+        className={`group flex h-full w-full min-w-14 flex-col items-center px-1 py-1 whitespace-nowrap no-underline focus-visible:-outline-offset-2 ${scrollMargin} ${colour}`}
         aria-current={here || undefined}
         href={letterLink(letter)}
+        title={heat ? oneIn(letter) : undefined}
       >
-        <span className="matrix-letter" lang="ta">
+        <span className="text-xl" lang="ta">
           {drawn}
         </span>
-        <span className={showLatin || here ? 'latin' : 'latin hidden'} lang="ta-Latn">
+        <span className={showLatin || here ? 'text-sm' : 'invisible text-sm'} lang="ta-Latn">
           {sound}
         </span>
+        {/* Told to screen readers too, so the colour isn't the only way to know. */}
+        {tier && <span className="sr-only">, {tier}</span>}
       </a>
     )
   }
 
   return (
-    <div ref={box} className="matrix" role="region" aria-label="Roots and vowels" tabIndex={0}>
-      <table>
+    <div
+      ref={box}
+      id="matrix"
+      className="scroll-pr-4 scroll-pl-14 overflow-x-auto rounded-xl border border-line bg-surface roomy:min-w-0 roomy:flex-1"
+      role="region"
+      aria-label="Roots and vowels"
+      tabIndex={0}
+    >
+      <table className="w-full border-separate border-spacing-0">
+        {/* Letters scroll behind the roots, the roots behind the vowels, and both behind the corner. */}
         <thead>
           <tr>
-            <td />
+            <td className={`${cellBox} sticky top-0 left-0 z-3 bg-back`} />
             {columns.map((vowel) => (
-              <th key={vowel.letter} scope="col">
-                {cell(vowel)}
+              <th key={vowel.letter} scope="col" className={`${cellBox} sticky top-0 z-2 bg-back`}>
+                {cell(vowel, vowel.letter, '-scroll-mt-14')}
               </th>
             ))}
           </tr>
@@ -77,9 +104,13 @@ export function AlphabetMatrix({ roots, showLatin, open }: Props) {
           {/* The first form has the dot, which is the root with no vowel. It names the row. */}
           {roots.map(family).map(([root, ...forms]) => (
             <tr key={root.letter}>
-              <th scope="row">{cell(root, <TamilLetter form={root} />)}</th>
+              <th scope="row" className={`${cellBox} sticky left-0 z-1 bg-back`}>
+                {cell(root, <TamilLetter form={root} />, '-scroll-ml-14')}
+              </th>
               {forms.map((form) => (
-                <td key={form.letter}>{cell(form, <TamilLetter form={form} />)}</td>
+                <td key={form.letter} className={cellBox}>
+                  {cell(form, <TamilLetter form={form} />)}
+                </td>
               ))}
             </tr>
           ))}

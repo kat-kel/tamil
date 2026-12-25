@@ -1,0 +1,13 @@
+{
+  // Open CSS files in Tailwind's mode, which knows @theme, @custom-variant and @layer.
+  "files.associations": { "*.css": "tailwindcss" },
+  // Suggest class names inside quotes in TSX.
+  "editor.quickSuggestions": { "strings": "on" },
+  // Also suggest and check class names inside cn(...).
+  "tailwindCSS.classFunctions": ["cn"],
+  // Format on save with Prettier, which also sorts the Tailwind classes.
+  "[typescript][typescriptreact][css][json]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true
+  }
+}

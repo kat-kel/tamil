@@ -11,14 +11,20 @@
   },
   "dependencies": {
     "@fontsource/noto-sans-tamil": "^5.3.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "clsx": "^2.1.1",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "tailwind-merge": "^3.7.3",
+    "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
+    "prettier": "^3.10.3",
+    "prettier-plugin-tailwindcss": "^0.8.1",
     "typescript": "^7.1.2",
     "vite": "^8.4.4",
     "yaml": "^2.9.1"
