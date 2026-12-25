@@ -52,7 +52,7 @@ const closedEye = (
 function LatinToggle({ showLatin, onShowLatin }: Pick<Props, 'showLatin' | 'onShowLatin'>) {
   return (
     <Button className="inline-flex items-center gap-2" onClick={() => onShowLatin(!showLatin)}>
-      {showLatin ? closedEye : openEye} Latin letters
+      {showLatin ? closedEye : openEye} Transliteration
     </Button>
   )
 }
@@ -60,7 +60,7 @@ function LatinToggle({ showLatin, onShowLatin }: Pick<Props, 'showLatin' | 'onSh
 function HeatToggle({ showHeat, onShowHeat }: Pick<Props, 'showHeat' | 'onShowHeat'>) {
   return (
     <Button className="inline-flex items-center gap-2" onClick={() => onShowHeat(!showHeat)}>
-      {showHeat ? closedEye : openEye} Common letters
+      {showHeat ? closedEye : openEye} Frequency
     </Button>
   )
 }
