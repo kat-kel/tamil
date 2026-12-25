@@ -3,7 +3,7 @@ import { AlphabetMatrix, centreOn } from '../components/AlphabetMatrix'
 import { LetterPopup } from '../components/LetterPopup'
 import { Button } from '../components/ui'
 import { AYTHAM, isLetterLink, letterLink, roots, type Parts } from '../data/alphabet'
-import { articles } from '../data/frequency'
+import { articles, words } from '../data/frequency'
 import { lettersOf, sounds } from '../data/translit'
 
 type Props = {
@@ -14,10 +14,53 @@ type Props = {
   onShowHeat: (show: boolean) => void
 }
 
+const openEye = (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    fill="none"
+    viewBox="0 0 24 24"
+    strokeWidth={1.5}
+    stroke="currentColor"
+    className="size-6"
+  >
+    <path
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z"
+    />
+    <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+  </svg>
+)
+
+const closedEye = (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    fill="none"
+    viewBox="0 0 24 24"
+    strokeWidth={1.5}
+    stroke="currentColor"
+    className="size-6"
+  >
+    <path
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      d="M3.98 8.223A10.477 10.477 0 0 0 1.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.451 10.451 0 0 1 12 4.5c4.756 0 8.773 3.162 10.065 7.498a10.522 10.522 0 0 1-4.293 5.774M6.228 6.228 3 3m3.228 3.228 3.65 3.65m7.894 7.894L21 21m-3.228-3.228-3.65-3.65m0 0a3 3 0 1 0-4.243-4.243m4.242 4.242L9.88 9.88"
+    />
+  </svg>
+)
+
 function LatinToggle({ showLatin, onShowLatin }: Pick<Props, 'showLatin' | 'onShowLatin'>) {
   return (
-    <Button onClick={() => onShowLatin(!showLatin)}>
-      {showLatin ? 'Hide Latin letters' : 'Show Latin letters'}
+    <Button className="inline-flex items-center gap-2" onClick={() => onShowLatin(!showLatin)}>
+      {showLatin ? closedEye : openEye} Latin letters
+    </Button>
+  )
+}
+
+function HeatToggle({ showHeat, onShowHeat }: Pick<Props, 'showHeat' | 'onShowHeat'>) {
+  return (
+    <Button className="inline-flex items-center gap-2" onClick={() => onShowHeat(!showHeat)}>
+      {showHeat ? closedEye : openEye} Common letters
     </Button>
   )
 }
@@ -32,14 +75,6 @@ const Said = ({ word, english }: { word: string; english?: string }) => (
     {english && ` (${english})`}
   </>
 )
-
-function HeatToggle({ showHeat, onShowHeat }: Pick<Props, 'showHeat' | 'onShowHeat'>) {
-  return (
-    <Button onClick={() => onShowHeat(!showHeat)}>
-      {showHeat ? 'Hide common letters' : 'Show common letters'}
-    </Button>
-  )
-}
 
 /** The same screens as `compact` in the styles, where the popup covers the matrix. */
 const compact = '(max-width: 47.99rem), (max-height: 30rem)'
@@ -173,10 +208,11 @@ export function Alphabet({ open, ...props }: Props & { open?: Parts }) {
         </p>
       </div>
       <p className="mt-10 border-t border-line pt-3 text-sm text-muted">
-        How common each letter is comes from counting how many words have it, in{' '}
-        {(Math.round(articles / 1000) * 1000).toLocaleString('en')} articles of{' '}
-        <a href="https://ta.wikipedia.org/">Tamil Wikipedia</a>, as of December 2026. Wikipedia is
-        written Tamil, so spoken Tamil may use some letters more or less often.
+        How do we estimate how common each letter is? We collected a corpus of{' '}
+        {articles.toLocaleString('en')} articles from{' '}
+        <a href="https://ta.wikipedia.org/">Tamil Wikipedia</a> (ca. 25 December, 2026) and
+        extracted {words.toLocaleString('en')} words. Then we counted how many words contain the
+        alphabet letter and calculated the frequency.
       </p>
     </>
   )

@@ -22,13 +22,8 @@ export function tierOf(letter: string): Tier {
   return 'rare'
 }
 
-/** How many words have the letter, for people to read: “1 in 24 words”. */
-export function oneIn(letter: string) {
-  const share = shareOf(letter)
-  if (!share) return 'no words'
-  // Two significant figures are plenty: 1 in 1,300, not 1 in 1,287. Under ten, whole words: 1 in 5.
-  const n = share > 0.1 ? Math.round(1 / share) : Number((1 / share).toPrecision(2))
-  return `1 in ${n.toLocaleString('en')} words`
-}
+/** One in how many words has the letter: 24.4 means 1 in 24.4. Infinity if none do. */
+export const oneIn = (letter: string) => 1 / shareOf(letter)
 
 export const articles = counted.articles
+export const words = counted.words

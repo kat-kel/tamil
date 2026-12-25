@@ -6,7 +6,7 @@
   --font-tamil: 'Noto Sans Tamil', system-ui, sans-serif;
 
   /* light-dark(light mode, dark mode), chosen by the system setting. */
-  --color-page: light-dark(#f5faf6, #0b0f0c);
+  --color-page: light-dark(#F7F7E6, #262623);
   --color-surface: light-dark(#ffffff, #161d18);
   --color-ink: light-dark(#101512, #f4f8f5);
   --color-muted: light-dark(#536159, #a3b3a8);
@@ -21,8 +21,8 @@
   /*
    * The most common letters (high frequency), so the eye goes to them first.
    */
-  --color-heat-high: light-dark(#9dc8f7, #1757ac);
-  --color-heat-mid: light-dark(#cce3fd, #0e3d7e);
+  --color-heat-high: light-dark(#9dc8f7, #9C0C16);
+  --color-heat-mid: light-dark(#cce3fd, #52060C);
 
   /* A narrow phone. */
   --breakpoint-xs: 24rem;

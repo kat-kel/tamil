@@ -2,6 +2,13 @@ import { clsx, type ClassValue } from 'clsx'
 import type { ComponentProps, ElementType } from 'react'
 import { twMerge } from 'tailwind-merge'
 
+/**
+ * A big number, rounded for people to read: 24.4 is “24”, 276,576 is “280,000” and 4.6 is “5”.
+ * Two significant figures are plenty, and below ten it is a whole number.
+ */
+export const roughly = (n: number) =>
+  (n < 10 ? Math.round(n) : Number(n.toPrecision(2))).toLocaleString('en')
+
 /** Joins class names, and lets a later one win over an earlier one that sets the same thing. */
 export const cn = (...classes: ClassValue[]) => twMerge(clsx(classes))
 

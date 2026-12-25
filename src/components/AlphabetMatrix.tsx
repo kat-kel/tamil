@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, type ReactNode } from 'react'
 import { family, letterLink, signs, vowels, type Letter } from '../data/alphabet'
-import { oneIn, tierOf, type Tier } from '../data/frequency'
+import { tierOf, type Tier } from '../data/frequency'
 import { TamilLetter } from './TamilLetter'
 
 // ஃ never combines with a root, so it has no column.
@@ -71,7 +71,7 @@ export function AlphabetMatrix({ roots, showLatin, heat, open }: Props) {
         className={`group flex h-full w-full min-w-14 flex-col items-center px-1 py-1 whitespace-nowrap no-underline focus-visible:-outline-offset-2 ${scrollMargin} ${colour}`}
         aria-current={here || undefined}
         href={letterLink(letter)}
-        title={heat ? oneIn(letter) : undefined}
+        title={heat ? `${letter}` : undefined}
       >
         <span className="text-xl" lang="ta">
           {drawn}
@@ -85,11 +85,13 @@ export function AlphabetMatrix({ roots, showLatin, heat, open }: Props) {
     )
   }
 
+  // The vowels freeze against this box, not the page, so they only stay put if the box is what
+  // scrolls down. That takes a height limit, which leaves some page to scroll by on a small screen.
   return (
     <div
       ref={box}
       id="matrix"
-      className="scroll-pr-4 scroll-pl-14 overflow-x-auto rounded-xl border border-line bg-surface roomy:min-w-0 roomy:flex-1"
+      className="scroll-pt-14 scroll-pr-4 scroll-pl-14 overflow-auto overscroll-x-contain rounded-xl border border-line bg-surface compact:max-h-[80svh] roomy:min-w-0 roomy:flex-1"
       role="region"
       aria-label="Roots and vowels"
       tabIndex={0}

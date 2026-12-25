@@ -3,6 +3,7 @@ import { letterLink, signs, vowels, type Form, type Letter, type Parts } from '.
 import { examplesOf, type Example } from '../data/examples'
 import { oneIn, tierOf } from '../data/frequency'
 import { fused, TamilLetter } from './TamilLetter'
+import { roughly } from './ui'
 
 /**
  * A vowel sign or dot by itself, with a circle where its root goes. It is kept apart from the
@@ -23,7 +24,7 @@ function Written({ form, vowel }: { form: Form; vowel?: Letter }) {
   if (!form.sign)
     return <p className="m-0">{plain} by itself. The a is built in, so it needs no sign.</p>
   return (
-    <p className="m-0 [&_[lang=ta]]:text-3xl">
+    <p className="m-0 **:[[lang=ta]]:text-3xl">
       <a className="no-underline" href={letterLink(form.base)}>
         {plain}
       </a>{' '}
@@ -95,7 +96,7 @@ function About({ letter }: { letter: Parts }) {
   return (
     <>
       <p className={`${para} text-sm text-muted first-letter:uppercase`}>
-        {tierOf(letter.letter)}: found in {oneIn(letter.letter)} of Tamil Wikipedia.
+        {tierOf(letter.letter)}: 1 in every {roughly(oneIn(letter.letter))} words.
       </p>
       {!root && <VowelHelp letter={letter} />}
 
