@@ -40,13 +40,18 @@ export function Deck({ cards, table, apart }: Props) {
         gridTemplateColumns: `${table.sideTitles ? 'max-content ' : ''}repeat(${table.columns.length}, minmax(0, 1fr))`,
       }}
     >
-      {table.sideTitles && <span />}
-      {table.columns.map((column) => (
-        <div key={column.title} className="flex flex-col items-center">
-          <span className="text-lg font-semibold text-primary">{column.title}</span>
-          {column.hint && <span className="text-sm text-muted">{column.hint}</span>}
-        </div>
-      ))}
+      {/* The column titles stay above their columns while the table is on the screen, so the
+          pattern is in sight however far down it goes. They share the table's columns, so each
+          stays over its own, and the cards slide under them. */}
+      <div className="sticky top-0 z-1 col-span-full grid grid-cols-subgrid bg-page py-1">
+        {table.sideTitles && <span />}
+        {table.columns.map((column) => (
+          <div key={column.title} className="flex flex-col items-center">
+            <span className="text-lg font-semibold text-primary">{column.title}</span>
+            {column.hint && <span className="text-sm text-muted">{column.hint}</span>}
+          </div>
+        ))}
+      </div>
       {table.rows.map((row, i) => (
         <Fragment key={i}>
           {row.group && <h2 className="col-span-full mt-3 mb-0 text-base">{row.group}</h2>}

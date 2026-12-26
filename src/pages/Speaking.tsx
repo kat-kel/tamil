@@ -131,7 +131,8 @@ export function SpeakingSection({ section }: { section: Section }) {
   return (
     <>
       <a href="#/speaking">← Speaking</a>
-      <StickyTitle>{lesson ? `${lesson}. ${section.title}` : section.title}</StickyTitle>
+      {/* The columns of its tables stay at the top instead. */}
+      <h1>{lesson ? `${lesson}. ${section.title}` : section.title}</h1>
       {section.parts?.map((part) => (
         <LessonPart key={part.title} part={part} />
       ))}
