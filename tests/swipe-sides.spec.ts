@@ -35,15 +35,39 @@ test('a swipe on the background of the page works too', async ({ page }) => {
   await expect(page).toHaveURL(/#\/speaking$/)
 })
 
-test('from a lesson, a swipe goes to Reading, and Back returns to the lesson', async ({ page }) => {
-  await page.goto('/#/speaking')
+test('on a lesson, a swipe goes to the next lesson or the one before', async ({ page }) => {
+  // 3. Wanting and offering, between 2. Whose is it? and 4. Is there any? Where?
   await page.goto('/#/speaking/wanting')
   await swipeOn(page, title(page), -200)
-  await expect(page).toHaveURL(/#\/alphabet$/)
-  await page.goBack()
+  await expect(page).toHaveURL(/#\/speaking\/there-is$/)
+  await swipeOn(page, title(page), 200)
   await expect(page).toHaveURL(/#\/speaking\/wanting$/)
+  await swipeOn(page, title(page), 200)
+  await expect(page).toHaveURL(/#\/speaking\/whose$/)
 })
 
+test('from the first lesson, a swipe back goes to the Speaking home page', async ({ page }) => {
+  await page.goto('/#/speaking/pointing')
+  await swipeOn(page, title(page), 200)
+  await expect(page).toHaveURL(/#\/speaking$/)
+})
+
+test('there is nothing after the last lesson', async ({ page }) => {
+  await page.goto('/#/speaking/everyday')
+  await swipeOn(page, title(page), -200)
+  await page.waitForTimeout(400)
+  await expect(page).toHaveURL(/#\/speaking\/everyday$/)
+})
+
+test('building blocks go one to the next, apart from the lessons', async ({ page }) => {
+  // The first building block, then the second.
+  await page.goto('/#/speaking/near-far-which')
+  await swipeOn(page, title(page), -200)
+  await expect(page).toHaveURL(/#\/speaking\/questions$/)
+  await page.goto('/#/speaking/near-far-which')
+  await swipeOn(page, title(page), 200)
+  await expect(page).toHaveURL(/#\/speaking$/)
+})
 test('there is nothing further left than Speaking, or right than Reading', async ({ page }) => {
   await page.goto('/#/speaking')
   await swipeOn(page, title(page), 200)
