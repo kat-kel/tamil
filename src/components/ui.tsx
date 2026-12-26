@@ -8,6 +8,7 @@ import {
   type ReactNode,
 } from 'react'
 import { twMerge } from 'tailwind-merge'
+import * as kaveri from '../data/kaveri'
 
 /**
  * A big number, rounded for people to read: 24.4 is “24”, 276,576 is “280,000” and 4.6 is “5”.
@@ -75,6 +76,39 @@ function useStuck<T extends Element>() {
 }
 
 /**
+ * A tall band at the top of a home page, from one side of the screen to just beyond the other, that
+ * fades in and out above and below. Under it, faded, is the Kaveri with every river that flows
+ * into it, from the Western Ghats to its delta on the Bay of Bengal, as OpenStreetMap has them. It
+ * goes first in an element that is `relative`, before the page's title, and makes room for itself.
+ */
+export function RiverBanner() {
+  return (
+    <>
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -top-4 left-1/2 -z-1 h-72 w-[calc(100vw+2rem)] -translate-x-1/2 overflow-hidden mask-[linear-gradient(transparent,black_15%,black_75%,transparent)]"
+      >
+        {/* The middle of the river, near Mettur, a little above the middle of the band. */}
+        <svg
+          className="absolute top-[44%] left-1/2 w-[min(100vw,40rem)] -translate-x-1/2 -translate-y-[57%] text-muted"
+          viewBox={kaveri.viewBox}
+          fill="none"
+          stroke="currentColor"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path vectorEffect="non-scaling-stroke" strokeWidth={2} d={kaveri.main} />
+          <path vectorEffect="non-scaling-stroke" strokeWidth={1.25} d={kaveri.named} />
+          <path vectorEffect="non-scaling-stroke" strokeWidth={0.75} d={kaveri.minor} />
+        </svg>
+        <div className="absolute inset-0 bg-surface/55" />
+      </div>
+      <div className="h-36" />
+    </>
+  )
+}
+
+/**
  * A page title that stays at the top of the screen for as long as its parent element does, and
  * shrinks while it is there. Clicking it then goes back to the top of the page. It is as tall
  * either way, so nothing under it moves, as long as it fits on one line, as each title does.
@@ -93,7 +127,7 @@ export function StickyTitle({ children }: { children: ReactNode }) {
       ref={ref}
       tabIndex={-1}
       data-stuck={stuck || undefined}
-      className="sticky top-0 z-2 my-4 flex min-h-title items-center bg-page transition-[font-size] focus:outline-none data-stuck:h-title data-stuck:text-xl motion-reduce:transition-none"
+      className="sticky top-0 z-2 my-4 flex min-h-title items-center transition-[font-size] focus:outline-none data-stuck:h-title data-stuck:bg-page data-stuck:text-xl motion-reduce:transition-none"
     >
       {stuck ? (
         <button type="button" className="min-w-0 truncate text-left" onClick={toTop}>

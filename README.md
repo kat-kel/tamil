@@ -16,3 +16,5 @@ npm run build   # check, type-check and build into dist/
 ```
 
 Each Building Blocks and Phrases page is one YAML file in [`content/`](content/). A word for each Tamil letter is in [`content/alphabet.yaml`](content/alphabet.yaml). The letters themselves are in `src/data/alphabet.ts`.
+
+The sketch of the Kaveri at the top of the home pages is drawn from OpenStreetMap by [`tools/kaveri.py`](tools/kaveri.py), which says how to run it.

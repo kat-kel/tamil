@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, type MouseEvent } from 'react'
 import { AlphabetMatrix, centreOn } from '../components/AlphabetMatrix'
 import { compact, LetterPopup } from '../components/LetterPopup'
-import { Button, StickyTitle } from '../components/ui'
+import { Button, RiverBanner, StickyTitle } from '../components/ui'
 import { AYTHAM, isLetterLink, letterLink, neighbour, type Parts } from '../data/alphabet'
 import { articles, words } from '../data/frequency'
 import { lettersOf, sounds } from '../data/translit'
@@ -169,7 +169,8 @@ export function Alphabet({ open, last, ...props }: Props & { open?: Parts }) {
   return (
     <div onClick={onClick}>
       {/* The title sticks only as far as the matrix goes, and scrolls away with it. */}
-      <div>
+      <div className="relative">
+        <RiverBanner />
         {/* Above the vowels, which freeze under it. */}
         <StickyTitle>Alphabet</StickyTitle>
         <div className="mb-3 flex flex-wrap gap-2">
