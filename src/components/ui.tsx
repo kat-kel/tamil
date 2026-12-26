@@ -90,16 +90,31 @@ export function RiverBanner() {
       >
         {/* The middle of the river, near Mettur, a little above the middle of the band. */}
         <svg
-          className="absolute top-[44%] left-1/2 w-[min(100vw,40rem)] -translate-x-1/2 -translate-y-[57%] text-river-banner"
+          className="absolute top-[44%] left-1/2 w-[min(100vw,40rem)] -translate-x-1/2 translate-y-[-57%] text-river-banner"
           viewBox={kaveri.viewBox}
           fill="none"
           stroke="currentColor"
           strokeLinecap="round"
           strokeLinejoin="round"
         >
-          <path vectorEffect="non-scaling-stroke" strokeWidth={2} d={kaveri.main} />
-          <path vectorEffect="non-scaling-stroke" strokeWidth={1.25} d={kaveri.named} />
-          <path vectorEffect="non-scaling-stroke" strokeWidth={0.75} d={kaveri.minor} />
+          <path
+            vectorEffect="non-scaling-stroke"
+            strokeWidth={2}
+            className="dark:stroke-3"
+            d={kaveri.main}
+          />
+          <path
+            vectorEffect="non-scaling-stroke"
+            strokeWidth={1.25}
+            className="dark:stroke-2"
+            d={kaveri.named}
+          />
+          <path
+            vectorEffect="non-scaling-stroke"
+            strokeWidth={0.75}
+            className="dark:stroke-1"
+            d={kaveri.minor}
+          />
         </svg>
         <div className="absolute inset-0 bg-surface/55" />
       </div>
