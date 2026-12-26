@@ -1,6 +1,6 @@
 # How to edit this page: see README.md in the content folder.
 
-title: Here, there, & question?
+title: Here, there, where?
 subtitle: i-, a-, e-
 
 tables:
@@ -19,20 +19,17 @@ tables:
             tamil: idu
           - english: that
             tamil: adu
-          - english: which?
-            tamil: edu
+          - english: which one?
+            tamil: edu?
 
       - label: Determiner
         cards:
           - english: this ___
-            tamil: inda
-            note: inda vīḍu = this house
+            tamil: inda ___
           - english: that ___
-            tamil: anda
-            note: anda vīḍu = that house
+            tamil: anda ___
           - english: which ___?
-            tamil: enda
-            note: enda vīḍu? = which house?
+            tamil: enda ___?
 
       - label: Place
         cards:
@@ -41,7 +38,7 @@ tables:
           - english: there
             tamil: anga
           - english: where?
-            tamil: enga
+            tamil: enga?
 
       - label: Time
         cards:
@@ -50,13 +47,13 @@ tables:
           - english: then
             tamil: appo
           - english: when?
-            tamil: eppo
+            tamil: eppo?
 
-      - label: Manner
+      - label: Manner (How)
         cards:
-          - english: like this
+          - english: like this / this way
             tamil: ippaḍi
-          - english: like that
+          - english: like that / that way
             tamil: appaḍi
           - english: how?
-            tamil: eppaḍi
+            tamil: eppaḍi?

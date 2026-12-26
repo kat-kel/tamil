@@ -6,58 +6,51 @@ subtitle: What, where, when, how, who
 tables:
   - columns:
       - title: word
-      - title: question
-      - title: answer
+      - title: example
 
     rows:
       - heading: "Things, places, times, ways: e-"
         cards:
-          - english: what?
-            tamil: enna
-          - english: What is this?
-            tamil: idu enna?
-          - english: This is coffee.
-            tamil: idu kāpi.
+          - english: how?
+            tamil: eppaḍi
+          - english: How do I do this?
+            tamil: eppaḍi pannuven?
+            note: pannuven (I will do)
 
+      - cards:
+          - english: what
+            tamil: enna
+          - english: What do you want?
+            tamil: enna vēnum?
+            note: vēnum (want)
+      
       - cards:
           - english: which one?
             tamil: edu
           - english: Which one do you want?
-            tamil: unakku edu vēnum?
-          - english: I want this one.
-            tamil: enakku idu vēnum.
+            tamil: edu vēnum?
+            note: vēnum (want)
 
       - cards:
-          - english: which ___? (before a noun)
+          - english: which ___?
             tamil: enda
-          - english: Which house is yours?
-            tamil: enda vīḍu unnōḍadu?
-          - english: That house is mine.
-            tamil: anda vīḍu ennōḍadu.
+          - english: Which shoe?
+            tamil: enda seruppu?
+            note: seruppu (shoe)
 
       - cards:
           - english: where?
             tamil: enga
-          - english: Where is the water?
-            tamil: tanni enga irukku?
-          - english: The water is here.
-            tamil: tanni inga irukku.
+          - english: Where do we go?
+            tamil: enga polām?
+            note: polām (we will go)
 
       - cards:
           - english: when?
             tamil: eppo
-          - english: When are you going?
-            tamil: nī eppo pōra?
-          - english: I’m going now.
-            tamil: nān ippo pōrēn.
-
-      - cards:
-          - english: how?
-            tamil: eppaḍi
-          - english: How are you?
-            tamil: eppaḍi irukka?
-          - english: I’m fine.
-            tamil: nallā irukkēn.
+          - english: When do we go?
+            tamil: eppo polām?
+            note: polām (we will go)
 
       - heading: "People: yār-"
         cards:
@@ -65,21 +58,15 @@ tables:
             tamil: yāru
           - english: Who is that?
             tamil: adu yāru?
-          - english: That’s Mom.
-            tamil: adu ammā.
 
       - cards:
           - english: whose?
             tamil: yārōḍa
-          - english: Whose coffee is this?
-            tamil: idu yārōḍa kāpi?
-          - english: This is my coffee.
-            tamil: idu ennōḍa kāpi.
+          - english: Whose is it?
+            tamil: idu yārōḍa?
 
       - cards:
           - english: for whom?
             tamil: yārukku
           - english: Who is this for?
             tamil: idu yārukku?
-          - english: This is for me.
-            tamil: idu enakku.

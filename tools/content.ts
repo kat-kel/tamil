@@ -30,7 +30,7 @@ export function readPage(file: string, text: string): { section?: Section; probl
 
   function tamil(from: Fields, path: Path): string {
     const text = words(from, 'tamil', path)
-    const odd = [...new Set(text.match(/[^a-zA-ZāēīōūḍṭĀĒĪŌŪḌṬ .,!?-]/g) ?? [])]
+    const odd = [...new Set(text.match(/[^a-zA-ZāēīōūḍṭĀĒĪŌŪḌṬ _.,!?-]/g) ?? [])]
     if (odd.length > 0) {
       problem(
         [...path, 'tamil'],
