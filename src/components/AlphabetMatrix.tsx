@@ -1,10 +1,7 @@
 import { useEffect, useRef, type ReactNode } from 'react'
-import { family, letterLink, roots, signs, vowels, type Letter } from '../data/alphabet'
+import { columns, letterLink, rows, type Letter } from '../data/alphabet'
 import { tierOf, type Tier } from '../data/frequency'
 import { TamilLetter } from './TamilLetter'
-
-// ஃ never combines with a root, so it has no column.
-const columns = vowels.slice(0, signs.length)
 
 // Blue draws the eye to the letters worth learning first, and the rare ones fade back.
 const heatLook: Record<Tier, string> = {
@@ -15,10 +12,9 @@ const heatLook: Record<Tier, string> = {
 }
 
 // Fixed widths, so the vowels line up with the letters, which are in a table of their own.
-const tableBox = 'w-full min-w-196 table-fixed border-separate border-spacing-0'
+const slidingTable = 'w-full min-w-182 table-fixed border-separate border-spacing-0'
 const widths = (
   <colgroup>
-    <col className="w-14" />
     <col span={columns.length - 1} />
     {/* The au letters are the widest. */}
     <col className="w-19" />
@@ -35,12 +31,8 @@ const cellBox = 'h-px border-r border-b border-line p-0 font-normal'
 export function centreOn(link: Element, behavior: ScrollBehavior = 'instant') {
   const box = document.querySelector('#matrix-letters')
   const cell = link.closest<HTMLElement>('th, td')
-  if (!box || !cell || cell.closest('tbody th')) return
-  // The roots cover the left edge, so the middle is of what is left.
-  const left = parseFloat(getComputedStyle(box).scrollPaddingLeft) || 0
-  const right = parseFloat(getComputedStyle(box).scrollPaddingRight) || 0
-  const room = box.clientWidth - left - right
-  box.scrollTo({ left: cell.offsetLeft - left - (room - cell.offsetWidth) / 2, behavior })
+  if (!box || !cell || cell.matches('[scope=row]')) return
+  box.scrollTo({ left: cell.offsetLeft - (box.clientWidth - cell.offsetWidth) / 2, behavior })
 }
 
 type Props = {
@@ -63,18 +55,14 @@ export function AlphabetMatrix({ showLatin, heat, open }: Props) {
     if (lit.current) centreOn(lit.current, still ? 'instant' : 'smooth')
   }, [open])
 
-  function cell(
-    { letter, sound }: Letter,
-    drawn: ReactNode = letter,
-    scrollMargin = 'scroll-mt-16',
-  ) {
+  function cell({ letter, sound }: Letter, drawn: ReactNode = letter) {
     const here = letter === open
     const tier = heat ? tierOf(letter) : undefined
     const colour = here ? 'bg-accent text-on-accent' : `text-inherit ${tier ? heatLook[tier] : ''}`
     return (
       <a
         ref={here ? lit : undefined}
-        className={`group flex h-full w-full flex-col items-center py-1 whitespace-nowrap no-underline focus-visible:-outline-offset-2 ${scrollMargin} ${colour}`}
+        className={`group relative flex h-full w-full flex-col items-center py-1 whitespace-nowrap no-underline focus-visible:-outline-offset-2 ${colour}`}
         aria-current={here || undefined}
         href={letterLink(letter)}
         title={heat ? `${letter}` : undefined}
@@ -85,14 +73,15 @@ export function AlphabetMatrix({ showLatin, heat, open }: Props) {
         <span className={showLatin || here ? 'text-sm' : 'invisible text-sm'} lang="ta-Latn">
           {sound}
         </span>
-        {/* Told to screen readers too, so the colour isn't the only way to know. */}
+        {/* Told to screen readers too, so the colour isn't the only way to know. The link is
+            `relative` to hold this in, or else it makes the page wider than a phone. */}
         {tier && <span className="sr-only">, {tier}</span>}
       </a>
     )
   }
 
-  // The vowels freeze against the page, which they can't do inside a box that scrolls sideways. So
-  // they have a table of their own, which slides along with the letters.
+  // The vowels and the roots each have a table of their own, so that only the letters slide sideways.
+  // The vowels slide along with them, and freeze at the top of the page with the roots behind them.
   return (
     <div
       id="matrix"
@@ -100,51 +89,64 @@ export function AlphabetMatrix({ showLatin, heat, open }: Props) {
       role="region"
       aria-label="Roots and vowels"
     >
-      <div
-        ref={top}
-        className="sticky top-0 z-2 overflow-x-hidden"
-        onFocus={(e) => e.target.matches(':focus-visible') && centreOn(e.target)}
-      >
-        <table className={tableBox}>
-          {widths}
-          <thead>
-            <tr>
-              <td className={`${cellBox} sticky left-0 z-1 bg-back`} />
-              {columns.map((vowel) => (
-                <th key={vowel.letter} scope="col" className={`${cellBox} bg-back`}>
-                  {cell(vowel, vowel.letter, '')}
-                </th>
-              ))}
-            </tr>
-          </thead>
-        </table>
-      </div>
-      <div
-        id="matrix-letters"
-        className="scroll-pr-4 scroll-pl-14 overflow-x-auto overscroll-x-contain"
-        tabIndex={0}
-        onScroll={(e) => {
-          top.current!.scrollLeft = e.currentTarget.scrollLeft
-        }}
-      >
-        <table className={tableBox}>
-          {widths}
-          <tbody>
-            {/* The first form has the dot, which is the root with no vowel. It names the row. */}
-            {roots.map(family).map(([root, ...forms]) => (
-              <tr key={root.letter}>
-                <th scope="row" className={`${cellBox} sticky left-0 z-1 bg-back`}>
-                  {cell(root, <TamilLetter form={root} />, 'scroll-mt-16 -scroll-ml-14')}
-                </th>
-                {forms.map((form) => (
-                  <td key={form.letter} className={cellBox}>
-                    {cell(form, <TamilLetter form={form} />)}
-                  </td>
+      <div className="sticky top-0 z-1 flex bg-back">
+        <div className="w-14 flex-none border-r border-b border-line" />
+        <div
+          ref={top}
+          className="min-w-0 flex-1 overflow-x-hidden"
+          onFocus={(e) => e.target.matches(':focus-visible') && centreOn(e.target)}
+        >
+          <table className={slidingTable}>
+            {widths}
+            <thead>
+              <tr>
+                {columns.map((vowel) => (
+                  <th key={vowel.letter} scope="col" className={cellBox}>
+                    {cell(vowel)}
+                  </th>
                 ))}
+              </tr>
+            </thead>
+          </table>
+        </div>
+      </div>
+      {/* The scroll margin keeps a letter clear of the vowels when the page scrolls to it. */}
+      <div className="flex items-start [&_a]:scroll-mt-16">
+        <table className="w-14 flex-none table-fixed border-separate border-spacing-0 bg-back">
+          <tbody>
+            {/* The root with the dot, which is the root with no vowel. It names the row. */}
+            {rows.map(([root]) => (
+              <tr key={root.letter}>
+                <th scope="row" className={cellBox}>
+                  {cell(root, <TamilLetter form={root} />)}
+                </th>
               </tr>
             ))}
           </tbody>
         </table>
+        <div
+          id="matrix-letters"
+          className="min-w-0 flex-1 scroll-px-4 overflow-x-auto overscroll-x-contain"
+          tabIndex={0}
+          onScroll={(e) => {
+            top.current!.scrollLeft = e.currentTarget.scrollLeft
+          }}
+        >
+          <table className={slidingTable}>
+            {widths}
+            <tbody>
+              {rows.map(([root, ...forms]) => (
+                <tr key={root.letter}>
+                  {forms.map((form) => (
+                    <td key={form.letter} className={cellBox}>
+                      {cell(form, <TamilLetter form={form} />)}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   )

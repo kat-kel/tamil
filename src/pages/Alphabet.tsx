@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef, type MouseEvent } from 'react'
 import { AlphabetMatrix, centreOn } from '../components/AlphabetMatrix'
-import { LetterPopup } from '../components/LetterPopup'
+import { compact, LetterPopup } from '../components/LetterPopup'
 import { Button } from '../components/ui'
-import { AYTHAM, isLetterLink, letterLink, type Parts } from '../data/alphabet'
+import { AYTHAM, isLetterLink, letterLink, neighbour, type Parts } from '../data/alphabet'
 import { articles, words } from '../data/frequency'
 import { lettersOf, sounds } from '../data/translit'
 
@@ -76,9 +76,6 @@ const Said = ({ word, english }: { word: string; english?: string }) => (
   </>
 )
 
-/** The same screens as `compact` in the styles, where the popup covers the matrix. */
-const compact = '(max-width: 47.99rem), (max-height: 30rem)'
-
 /** How far each arrow key moves across and down the matrix. */
 const arrows: Record<string, [across: number, down: number]> = {
   ArrowLeft: [-1, 0],
@@ -130,15 +127,10 @@ function useLetters(open?: Parts) {
         e.shiftKey
       )
         return
-      const here = document.querySelector<HTMLElement>('#matrix a[aria-current]')
-      const cell = here?.closest<HTMLTableCellElement>('th, td')
-      const row = cell?.closest('tr')
-      // The āytham is not in the matrix, so there is nowhere to step from.
-      if (!cell || !row) return
-      // The vowels are in a table of their own, so the rows are counted across both.
-      const rows = [...document.querySelectorAll<HTMLTableRowElement>('#matrix tr')]
-      const next = rows[rows.indexOf(row) + step[1]]?.cells[cell.cellIndex + step[0]]
-      const link = next?.querySelector('a')
+      const next = neighbour(letter, step)
+      const link =
+        next &&
+        document.querySelector<HTMLAnchorElement>(`#matrix a[href="${letterLink(next.letter)}"]`)
       if (!link) return
       e.preventDefault()
       // The page stays still when a letter opens, but a step should keep that letter in sight.

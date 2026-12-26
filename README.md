@@ -11,6 +11,7 @@ GitHub-deployed static site (React) for revising and learning conversational Tam
 npm install
 npm run dev     # local preview with live reload
 npm run check   # check the building blocks and phrases for mistakes
+npm test        # try the popup's swipe in a browser (first: npx playwright install chromium)
 npm run build   # check, type-check and build into dist/
 ```
 

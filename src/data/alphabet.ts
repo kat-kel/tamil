@@ -98,6 +98,21 @@ export function family(root: Letter): Form[] {
   return [form(PULLI, ''), ...signs.map(([sign, vowel]) => form(sign, vowel))]
 }
 
+/** The vowels across the top of the matrix. ஃ never combines with a root, so it has no column. */
+export const columns = vowels.slice(0, signs.length)
+
+/** The matrix below the vowels: each root with its dot, then with every vowel. */
+export const rows = roots.map(family)
+
+/** The letter so many steps across and down the matrix from another, if there is one. */
+export function neighbour(letter: string, [across, down]: [across: number, down: number]) {
+  const grid: (Letter | undefined)[][] = [[undefined, ...columns], ...rows]
+  const at = (row: (Letter | undefined)[]) => row.findIndex((l) => l?.letter === letter)
+  const row = grid.findIndex((r) => at(r) >= 0)
+  // The āytham is not in the matrix, so there is nowhere to step from.
+  return row < 0 ? undefined : grid[row + down]?.[at(grid[row]) + across]
+}
+
 /** Any letter, with the root and the vowel it is made of. A vowel by itself has no root. */
 export type Parts = Letter & { root?: Letter; vowel?: Letter; form?: Form }
 
