@@ -41,29 +41,32 @@ type Props = {
   heat: boolean
   /** The letter that is open in the popup. */
   open?: string
+  /** The last letter opened, which stays lit once its popup closes. */
+  lit?: string
 }
 
 /**
  * Roots down the side, vowels across the top, and every combination where they meet.
- * Each one opens in a popup, and stays lit and in the middle while it is open.
+ * Each one opens in a popup, and stays in the middle while it is open. It stays lit after, to show
+ * where the reader was.
  */
-export function AlphabetMatrix({ showLatin, heat, open }: Props) {
-  const lit = useRef<HTMLAnchorElement>(null)
+export function AlphabetMatrix({ showLatin, heat, open, lit }: Props) {
+  const litCell = useRef<HTMLAnchorElement>(null)
   const top = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (lit.current) centreOn(lit.current, still ? 'instant' : 'smooth')
+    if (open && litCell.current) centreOn(litCell.current, still ? 'instant' : 'smooth')
   }, [open])
 
   function cell({ letter, sound }: Letter, drawn: ReactNode = letter) {
-    const here = letter === open
+    const here = letter === lit
     const tier = heat ? tierOf(letter) : undefined
     const colour = here ? 'bg-accent text-on-accent' : `text-inherit ${tier ? heatLook[tier] : ''}`
     return (
       <a
-        ref={here ? lit : undefined}
+        ref={here ? litCell : undefined}
         className={`group relative flex h-full w-full flex-col items-center py-1 whitespace-nowrap no-underline focus-visible:-outline-offset-2 ${colour}`}
-        aria-current={here || undefined}
+        aria-current={letter === open || undefined}
         href={letterLink(letter)}
         title={heat ? `${letter}` : undefined}
       >
