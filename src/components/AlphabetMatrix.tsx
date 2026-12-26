@@ -81,7 +81,7 @@ export function AlphabetMatrix({ showLatin, heat, open }: Props) {
   }
 
   // The vowels and the roots each have a table of their own, so that only the letters slide sideways.
-  // The vowels slide along with them, and freeze at the top of the page with the roots behind them.
+  // The vowels slide along with them, and freeze under the page title with the roots behind them.
   return (
     <div
       id="matrix"
@@ -89,7 +89,7 @@ export function AlphabetMatrix({ showLatin, heat, open }: Props) {
       role="region"
       aria-label="Roots and vowels"
     >
-      <div className="sticky top-0 z-1 flex bg-back">
+      <div className="sticky top-title z-1 flex bg-back">
         <div className="w-14 flex-none border-r border-b border-line" />
         <div
           ref={top}
@@ -110,8 +110,8 @@ export function AlphabetMatrix({ showLatin, heat, open }: Props) {
           </table>
         </div>
       </div>
-      {/* The scroll margin keeps a letter clear of the vowels when the page scrolls to it. */}
-      <div className="flex items-start [&_a]:scroll-mt-16">
+      {/* The scroll margin keeps a letter clear of the title and vowels when the page scrolls to it. */}
+      <div className="flex items-start [&_a]:scroll-mt-[calc(var(--spacing-title)+--spacing(16))]">
         <table className="w-14 flex-none table-fixed border-separate border-spacing-0 bg-back">
           <tbody>
             {/* The root with the dot, which is the root with no vowel. It names the row. */}

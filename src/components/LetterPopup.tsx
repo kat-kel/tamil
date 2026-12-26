@@ -207,7 +207,7 @@ export function LetterPopup({ letter, onClose }: { letter: Parts; onClose: () =>
     <aside
       ref={popup}
       id="letter-popup"
-      className="overflow-y-auto rounded-xl border border-line bg-surface px-4 pb-4 focus:outline-none compact:visible compact:fixed compact:inset-0 compact:z-4 compact:overscroll-none compact:rounded-none compact:border-0 compact:p-4 roomy:sticky roomy:top-4 roomy:max-h-[calc(100vh-2rem)] roomy:w-68 roomy:flex-none wide:-mr-72"
+      className="overflow-y-auto rounded-xl border border-line bg-surface px-4 pb-4 focus:outline-none compact:visible compact:fixed compact:inset-0 compact:z-4 compact:overscroll-none compact:rounded-none compact:border-0 compact:p-4 roomy:sticky roomy:top-[calc(var(--spacing-title)+--spacing(4))] roomy:max-h-[calc(100vh-var(--spacing-title)-2rem)] roomy:w-68 roomy:flex-none wide:-mr-72"
       role="dialog"
       aria-labelledby="letter-title"
       tabIndex={-1}

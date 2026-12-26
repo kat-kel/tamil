@@ -24,6 +24,9 @@
   --color-heat-high: light-dark(#9dc8f7, #9C0C16);
   --color-heat-mid: light-dark(#cce3fd, #52060C);
 
+  /* The page title, which stays at the top of the screen above the matrix's vowels. */
+  --spacing-title: 3rem;
+
   /* A narrow phone. */
   --breakpoint-xs: 24rem;
 }
