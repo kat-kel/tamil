@@ -32,7 +32,7 @@ export function CardPage({ children }: { children: ReactNode }) {
       <div className="pb-16">{children}</div>
       <div className="fixed right-4 bottom-4 z-2 flex gap-2">
         <TurnButton label="All to English" onClick={() => setTurn({ flipped: false })}>
-          A
+          <span lang="en">A</span>
         </TurnButton>
         <TurnButton label="All to Tamil" onClick={() => setTurn({ flipped: true })}>
           <span lang="ta">அ</span>
