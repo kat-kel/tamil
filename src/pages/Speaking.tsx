@@ -1,7 +1,7 @@
 import { Deck, type DeckCard } from '../components/Deck'
 import { FlipCard } from '../components/FlipCard'
 import { Gloss } from '../components/Gloss'
-import { CardGrid, StickyTitle } from '../components/ui'
+import { CardGrid, RiverBanner, StickyTitle } from '../components/ui'
 import {
   cardKey,
   phrases,
@@ -74,7 +74,8 @@ export function SpeakingHome() {
   return (
     <>
       {/* Each title stays at the top while its tiles are on screen, and the next pushes it away. */}
-      <section>
+      <section className="relative">
+        <RiverBanner />
         <StickyTitle>Building Blocks</StickyTitle>
         <Tiles sections={buildingBlocks} />
       </section>

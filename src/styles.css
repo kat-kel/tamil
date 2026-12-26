@@ -96,6 +96,12 @@ html[data-swipe='right']::view-transition-new(page) {
     color-scheme: light dark;
   }
 
+  /* What goes just beyond the edges of the screen, as the river does, is cut off there. Clipping
+   * doesn't make a scrolling box, so sticky titles still stick to the screen. */
+  #root {
+    overflow-x: clip;
+  }
+
   body {
     background: var(--color-page);
     color: var(--color-ink);
