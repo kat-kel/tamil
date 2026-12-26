@@ -1,7 +1,8 @@
-import { useEffect, useRef, type RefObject } from 'react'
+import { useEffect, useLayoutEffect, useRef, type RefObject } from 'react'
 import {
+  findLetter,
   letterLink,
-  neighbour,
+  rows,
   columns,
   PULLI,
   signs,
@@ -135,152 +136,52 @@ export const compact = '(max-width: 47.99rem), (max-height: 30rem)'
 /** How far a finger moves, in pixels, before it is a swipe and not a tap, and before it closes. */
 const SWIPE = 8
 const CLOSE = 100
-/**
- * A swipe across goes to the next letter once it has gone this share of the way across the screen,
- * or if it is a flick, as fast as this in pixels a millisecond.
- */
-const STEP = 0.25
-const FLICK = 0.4
-
-const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 
 /**
- * How far something moves when pulled past its end, as on a phone: less and less, the further the
- * finger goes, and never more than the length it is pulled against.
+ * Swiping down closes the popup where it fills the screen. It follows the finger, and springs back
+ * if let go too soon. A swipe that starts partway down a long letter scrolls it as usual, and one
+ * across is the browser's own, from one letter to the next.
  */
-const rubberBand = (pull: number, length: number) =>
-  Math.sign(pull) * (1 - 1 / ((Math.abs(pull) * 0.55) / length + 1)) * length
-
-/**
- * Where the popup fills the screen, a finger moves it about. Swiping down closes it. Swiping left or
- * right goes to the next letter along the row, as in a photo gallery: a swipe to the left brings in
- * the letter to its right. At either end of the row there is no letter to bring in, so the popup
- * holds back and shakes. Each follows the finger, and springs back if let go too soon. A swipe up,
- * or down partway down a long letter, scrolls it as usual.
- *
- * Swiping down moves the whole popup, and swiping across only the letter in it, so the map of the
- * columns stays where it is.
- */
-function useSwipe(
-  popup: RefObject<HTMLElement | null>,
-  slide: RefObject<HTMLElement | null>,
-  letter: string,
-  onClose: () => void,
-) {
-  // Read when a finger lets go, so the listeners don't need adding again for every letter.
-  const current = useRef(letter)
-  current.current = letter
-  // The letter that slid away, and which way the next one comes in from, once a swipe goes to it.
-  const leaving = useRef<{ animation?: Animation; from: number }>(undefined)
-
-  useEffect(() => {
-    if (!leaving.current) return
-    const { animation, from } = leaving.current
-    leaving.current = undefined
-    animation?.cancel()
-    if (!still())
-      slide.current!.animate(
-        { translate: [`${from * 100}% 0`, '0 0'] },
-        { duration: 200, easing: 'ease-out' },
-      )
-  }, [slide, letter])
-
+function useSwipeDown(popup: RefObject<HTMLElement | null>, onClose: () => void) {
   useEffect(() => {
     const box = popup.current!
-    const card = slide.current!
     let start: Touch | undefined
     let fromTop = false
-    let way: 'down' | 'across' | undefined
-    let moved = 0
-    let shown = 0
-    // How fast the finger was going across, in pixels a millisecond, when it last moved.
-    let speed = 0
-    let last = { x: 0, time: 0 }
+    let pulled = 0
 
     const onStart = (e: TouchEvent) => {
       // A second finger clears the start, so the popup springs back when they let go.
-      if (way) return void (start = undefined)
+      if (pulled) return void (start = undefined)
       // Zoomed in, a finger moves around the letter instead.
       const zoomed = (visualViewport?.scale ?? 1) > 1.01
       const ours = e.touches.length === 1 && !zoomed && matchMedia(compact).matches
       start = ours ? e.touches[0] : undefined
-      fromTop = box.scrollTop <= 0
-      speed = 0
-      last = { x: start?.clientX ?? 0, time: e.timeStamp }
+      // Each letter scrolls by itself.
+      const page = (e.target as Element).closest('[data-page]')
+      fromTop = (page?.scrollTop ?? 0) <= 0
     }
-
     const onMove = (e: TouchEvent) => {
       if (!start) return
-      const { clientX, clientY } = e.touches[0]
-      const across = clientX - start.clientX
-      const down = clientY - start.clientY
-      if (!way) {
-        if (Math.max(Math.abs(across), Math.abs(down)) < SWIPE) return
-        if (Math.abs(across) > Math.abs(down)) way = 'across'
-        else if (down > 0 && fromTop) way = 'down'
-        // Scrolling is not ours, so leave the rest of this touch to the browser.
-        else return void (start = undefined)
+      const across = Math.abs(e.touches[0].clientX - start.clientX)
+      const down = e.touches[0].clientY - start.clientY
+      if (!pulled) {
+        if (Math.max(across, Math.abs(down)) < SWIPE) return
+        // Up, sideways or down a scrolled letter is not ours, so leave the rest to the browser.
+        if (down <= across || !fromTop) return void (start = undefined)
       }
       if (e.cancelable) e.preventDefault()
-      if (way === 'down') {
-        moved = shown = Math.max(down, 1)
-        box.style.translate = `0 ${shown}px`
-        return
-      }
-      if (e.timeStamp > last.time) speed = (clientX - last.x) / (e.timeStamp - last.time)
-      last = { x: clientX, time: e.timeStamp }
-      moved = across
-      shown = nextTo(across) ? across : rubberBand(across, box.clientWidth)
-      card.style.translate = `${shown}px 0`
+      pulled = Math.max(down, 1)
+      box.style.translate = `0 ${pulled}px`
     }
-
-    /** The letter that a swipe this way brings in, if there is one. */
-    const nextTo = (across: number) => neighbour(current.current, [across < 0 ? 1 : -1, 0])
-
-    const springBack = (moving: HTMLElement, from: string) => {
-      if (!still()) moving.animate({ translate: [from, '0 0'] }, 200)
-    }
-
     const letGo = (e: TouchEvent) => {
-      const done = start && e.type === 'touchend'
-      box.style.translate = card.style.translate = ''
-      if (way === 'down') {
-        if (done && moved > CLOSE) onClose()
-        else springBack(box, `0 ${shown}px`)
-      } else if (way === 'across') {
-        const far =
-          Math.abs(moved) > box.clientWidth * STEP ||
-          (Math.abs(speed) > FLICK && Math.sign(speed) === Math.sign(moved))
-        const next = nextTo(moved)
-        const step = moved < 0 ? 1 : -1
-        if (done && far && next) {
-          // The letter slides off the way the finger went, and the next one comes in behind it.
-          const animation = still()
-            ? undefined
-            : card.animate(
-                { translate: [`${shown}px 0`, `${-step * 100}% 0`] },
-                { duration: 150, easing: 'ease-in', fill: 'forwards' },
-              )
-          leaving.current = { animation, from: step }
-          // Unless the popup was closed, or another letter opened, while it slid.
-          const from = current.current
-          const go = () => {
-            if (box.isConnected && current.current === from)
-              window.location.replace(letterLink(next.letter))
-          }
-          if (animation) animation.finished.then(go, go)
-          else go()
-        } else if (done && far && !still()) {
-          // The end of the row: a shake, as a phone gives a wrong passcode.
-          card.animate(
-            { translate: [`${shown}px 0`, '-12px 0', '10px 0', '-6px 0', '3px 0', '0 0'] },
-            { duration: 400, easing: 'ease-out' },
-          )
-        } else springBack(card, `${shown}px 0`)
+      if (start && pulled > CLOSE && e.type === 'touchend') onClose()
+      else if (pulled) {
+        box.style.translate = ''
+        const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+        if (!still) box.animate({ translate: [`0 ${pulled}px`, '0 0'] }, 200)
       }
       start = undefined
-      way = undefined
-      moved = shown = 0
+      pulled = 0
     }
 
     box.addEventListener('touchstart', onStart, { passive: true })
@@ -294,7 +195,15 @@ function useSwipe(
       box.removeEventListener('touchend', letGo)
       box.removeEventListener('touchcancel', letGo)
     }
-  }, [popup, slide, onClose])
+  }, [popup, onClose])
+}
+
+/** The letters a swipe across goes through: the row of the matrix that the letter is in. */
+function rowOf(letter: Parts): Parts[] {
+  const has = (row: Letter[]) => row.some((l) => l.letter === letter.letter)
+  const row = rows.find(has) ?? (has(columns) ? columns : undefined)
+  // The āytham is in no row, so it is by itself.
+  return row ? row.map((l) => findLetter(l.letter)!) : [letter]
 }
 
 /**
@@ -308,7 +217,7 @@ function ColumnMap({ letter }: { letter: Parts }) {
   const vowel = letter.vowel ? columns.indexOf(letter.vowel) : -1
   const at = letter.form?.sign === PULLI ? 0 : vowel >= 0 ? vowel + 1 : undefined
   return (
-    <div className="sticky bottom-0 z-1 -mx-4 mt-auto hidden border-t border-line bg-surface pb-[env(safe-area-inset-bottom)] compact:block">
+    <div className="hidden flex-none border-t border-line bg-surface pb-[env(safe-area-inset-bottom)] compact:block">
       {at !== undefined && (
         <p className="sr-only">
           {at ? `Vowel ${at} of ${columns.length}` : 'With the dot, before the vowels'}
@@ -330,19 +239,73 @@ function ColumnMap({ letter }: { letter: Parts }) {
   )
 }
 
+/** One letter, with its close button only if it is the one open. */
+function Page({ letter, here, onClose }: { letter: Parts; here: boolean; onClose: () => void }) {
+  return (
+    <div
+      data-page
+      // The letters either side are only there to swipe to.
+      inert={!here}
+      className={`${here ? '' : 'hidden'} compact:block compact:w-full compact:flex-none compact:snap-center compact:snap-always compact:overflow-y-auto compact:overscroll-y-contain compact:p-4`}
+    >
+      <div className="sticky top-0 z-1 flex items-center justify-between bg-surface compact:static">
+        <h2
+          id={here ? 'letter-title' : undefined}
+          className="m-0 flex flex-wrap items-center gap-x-4 compact:pr-12"
+        >
+          <span className="text-5xl leading-normal font-normal compact:text-letter" lang="ta">
+            {letter.form ? <TamilLetter form={letter.form} /> : letter.letter}
+          </span>
+          <span className="text-3xl text-primary compact:text-5xl" lang="ta-Latn">
+            {letter.sound}
+          </span>
+        </h2>
+        {/* On a small screen it stays put while the letters slide under it. */}
+        {here && (
+          <button
+            type="button"
+            className="-mr-3 h-11 w-11 self-start text-xl compact:fixed compact:top-3 compact:right-3 compact:z-1 compact:m-0 compact:rounded-full compact:bg-back"
+            aria-label="Close"
+            onClick={onClose}
+          >
+            ✕
+          </button>
+        )}
+      </div>
+      <About letter={letter} />
+    </div>
+  )
+}
+
 /**
- * One letter of the matrix. On a small screen it fills the screen. On a larger one it sits beside the
- * matrix, which still works, so picking another letter shows that one instead.
+ * One letter of the matrix. On a small screen it fills the screen, and the rest of its row is lined
+ * up either side of it, to swipe through as the browser scrolls: it follows the finger, keeps going
+ * after a flick, and stops at each letter. At either end of the row it bounces, as a phone does at
+ * the end of anything. On a larger screen it sits beside the matrix, which still works, so picking
+ * another letter shows that one instead.
  */
 export function LetterPopup({ letter, onClose }: { letter: Parts; onClose: () => void }) {
   const popup = useRef<HTMLElement>(null)
-  const slide = useRef<HTMLDivElement>(null)
-  useSwipe(popup, slide, letter.letter, onClose)
+  const track = useRef<HTMLDivElement>(null)
+  useSwipeDown(popup, onClose)
+  const row = rowOf(letter)
+  const at = row.findIndex((l) => l.letter === letter.letter)
 
-  useEffect(() => {
+  // A letter opened from elsewhere is brought into view at once. One swiped to is already there.
+  useLayoutEffect(() => {
+    const box = track.current!
+    if (Math.round(box.scrollLeft / box.clientWidth) !== at) box.scrollLeft = at * box.clientWidth
+    // Beside the matrix, the popup itself scrolls, back to the top for each letter.
     popup.current!.scrollTop = 0
     popup.current!.focus({ preventScroll: true })
-  }, [letter.letter])
+  }, [letter.letter, at])
+
+  // The letter more than halfway in is the open one, so the map and the address follow the finger.
+  function onScroll() {
+    const box = track.current!
+    const shown = row[Math.round(box.scrollLeft / box.clientWidth)]
+    if (shown && shown.letter !== letter.letter) window.location.replace(letterLink(shown.letter))
+  }
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -356,32 +319,19 @@ export function LetterPopup({ letter, onClose }: { letter: Parts; onClose: () =>
     <aside
       ref={popup}
       id="letter-popup"
-      className="overflow-y-auto rounded-xl border border-line bg-surface px-4 pb-4 focus:outline-none compact:visible compact:fixed compact:inset-0 compact:z-4 compact:flex compact:flex-col compact:overscroll-none compact:rounded-none compact:border-0 compact:px-4 compact:pt-4 compact:pb-0 roomy:sticky roomy:top-[calc(var(--spacing-title)+--spacing(4))] roomy:max-h-[calc(100vh-var(--spacing-title)-2rem)] roomy:w-68 roomy:flex-none wide:-mr-72"
+      className="overflow-y-auto rounded-xl border border-line bg-surface px-4 pb-4 focus:outline-none compact:visible compact:fixed compact:inset-0 compact:z-4 compact:flex compact:flex-col compact:overflow-hidden compact:rounded-none compact:border-0 compact:p-0 roomy:sticky roomy:top-[calc(var(--spacing-title)+--spacing(4))] roomy:max-h-[calc(100vh-var(--spacing-title)-2rem)] roomy:w-68 roomy:flex-none wide:-mr-72"
       role="dialog"
       aria-labelledby="letter-title"
       tabIndex={-1}
     >
-      {/* What a swipe across slides away. */}
-      <div ref={slide} className="compact:pb-4">
-        <div className="sticky top-0 z-1 flex items-center justify-between bg-surface compact:static">
-          <h2 id="letter-title" className="m-0 flex flex-wrap items-center gap-x-4 compact:pr-12">
-            <span className="text-5xl leading-normal font-normal compact:text-letter" lang="ta">
-              {letter.form ? <TamilLetter form={letter.form} /> : letter.letter}
-            </span>
-            <span className="text-3xl text-primary compact:text-5xl" lang="ta-Latn">
-              {letter.sound}
-            </span>
-          </h2>
-          <button
-            type="button"
-            className="-mr-3 h-11 w-11 self-start text-xl compact:fixed compact:top-3 compact:right-3 compact:m-0 compact:rounded-full compact:bg-back"
-            aria-label="Close"
-            onClick={onClose}
-          >
-            ✕
-          </button>
-        </div>
-        <About letter={letter} />
+      <div
+        ref={track}
+        className="compact:flex compact:min-h-0 compact:flex-1 compact:snap-x compact:snap-mandatory compact:[scrollbar-width:none] compact:overflow-x-auto compact:overscroll-x-contain"
+        onScroll={onScroll}
+      >
+        {row.map((l) => (
+          <Page key={l.letter} letter={l} here={l.letter === letter.letter} onClose={onClose} />
+        ))}
       </div>
       <ColumnMap letter={letter} />
     </aside>
