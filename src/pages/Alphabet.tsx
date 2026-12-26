@@ -184,42 +184,43 @@ export function Alphabet({ open, ...props }: Props & { open?: Parts }) {
   const { close, onClick } = useLetters(open)
   const [title, stuck] = useStuck<HTMLHeadingElement>()
   return (
-    <>
-      {/* The title stays above the vowels, and shrinks once the page scrolls under it. It is the same
-          height either way, so nothing below it moves. */}
-      <h1
-        ref={title}
-        data-stuck={stuck || undefined}
-        className="sticky top-0 z-2 my-4 flex h-title items-center bg-page transition-[font-size] data-stuck:text-xl motion-reduce:transition-none"
-      >
-        Alphabet
-      </h1>
-      <div className="mb-3 flex flex-wrap gap-2">
-        <LatinToggle {...props} />
-        <HeatToggle {...props} />
-      </div>
-      <div onClick={onClick}>
+    <div onClick={onClick}>
+      {/* The title sticks only as far as the matrix goes, and scrolls away with it. */}
+      <div>
+        {/* The title stays above the vowels, and shrinks once the page scrolls under it. It is the
+            same height either way, so nothing below it moves. */}
+        <h1
+          ref={title}
+          data-stuck={stuck || undefined}
+          className="sticky top-0 z-2 my-4 flex h-title items-center bg-page transition-[font-size] data-stuck:text-xl motion-reduce:transition-none"
+        >
+          Alphabet
+        </h1>
+        <div className="mb-3 flex flex-wrap gap-2">
+          <LatinToggle {...props} />
+          <HeatToggle {...props} />
+        </div>
         <div className="roomy:flex roomy:items-start roomy:gap-4">
           <AlphabetMatrix showLatin={props.showLatin} heat={props.showHeat} open={open?.letter} />
           {open && <LetterPopup letter={open} onClose={close} />}
         </div>
-        <h2>The dot (puḷḷi)</h2>
-        <p>
-          A letter with the dot closes the sound before it, as in <Said word="மீன்" english="fish" />,
-          doubles the next letter, as in <Said word="அம்மா" english="mother" />, or runs into a
-          different one, as in <Said word="நன்றி" english="thank you" />. A Tamil word never starts
-          with one, though a borrowed word can, as in <Said word="ஸ்கூல்" english="school" />.
-        </p>
-        <p>
-          One letter stands apart, and never joins with a root:{' '}
-          <a className="inline-block px-1 py-2" href={letterLink(AYTHAM)}>
-            <span className="text-xl" lang="ta">
-              {AYTHAM}
-            </span>{' '}
-            (āytham)
-          </a>
-        </p>
       </div>
+      <h2>The dot (puḷḷi)</h2>
+      <p>
+        A letter with the dot closes the sound before it, as in <Said word="மீன்" english="fish" />,
+        doubles the next letter, as in <Said word="அம்மா" english="mother" />, or runs into a
+        different one, as in <Said word="நன்றி" english="thank you" />. A Tamil word never starts
+        with one, though a borrowed word can, as in <Said word="ஸ்கூல்" english="school" />.
+      </p>
+      <p>
+        One letter stands apart, and never joins with a root:{' '}
+        <a className="inline-block px-1 py-2" href={letterLink(AYTHAM)}>
+          <span className="text-xl" lang="ta">
+            {AYTHAM}
+          </span>{' '}
+          (āytham)
+        </a>
+      </p>
       <p className="mt-10 border-t border-line pt-3 text-sm text-muted">
         How do we estimate how common each letter is? We collected a corpus of{' '}
         {articles.toLocaleString('en')} articles from{' '}
@@ -227,6 +228,6 @@ export function Alphabet({ open, ...props }: Props & { open?: Parts }) {
         extracted {words.toLocaleString('en')} words. Then we counted how many words contain the
         alphabet letter and calculated the frequency.
       </p>
-    </>
+    </div>
   )
 }
