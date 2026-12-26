@@ -43,6 +43,54 @@
 @custom-variant roomy (@media (min-width: 48rem) and (min-height: 30.01rem));
 @custom-variant wide (@media (min-width: 90rem) and (min-height: 30.01rem));
 
+/*
+ * A swipe between Speaking and Reading slides the page the way the finger went, and the menu above
+ * it fades from one to the other.
+ */
+html[data-swipe] main {
+  view-transition-name: page;
+}
+
+html[data-swipe='left']::view-transition-old(page) {
+  animation: 250ms ease-out both slide-out-left;
+}
+
+html[data-swipe='left']::view-transition-new(page) {
+  animation: 250ms ease-out both slide-in-right;
+}
+
+html[data-swipe='right']::view-transition-old(page) {
+  animation: 250ms ease-out both slide-out-right;
+}
+
+html[data-swipe='right']::view-transition-new(page) {
+  animation: 250ms ease-out both slide-in-left;
+}
+
+@keyframes slide-out-left {
+  to {
+    translate: -100% 0;
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    translate: 100% 0;
+  }
+}
+
+@keyframes slide-out-right {
+  to {
+    translate: 100% 0;
+  }
+}
+
+@keyframes slide-in-left {
+  from {
+    translate: -100% 0;
+  }
+}
+
 @layer base {
   :root {
     color-scheme: light dark;

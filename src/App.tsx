@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { CardPage } from './components/FlipCard'
 import { findLetter } from './data/alphabet'
 import { phrases, buildingBlocks } from './data/speaking'
@@ -27,13 +28,74 @@ function useRoute() {
   useEffect(() => {
     const onChange = (e: HashChangeEvent) => {
       const { hash } = window.location
-      setHash(hash)
+      // At once, so that a swipe's slide can show the page it goes to.
+      flushSync(() => setHash(hash))
       if (!isMatrix(parts(hash)) || !isMatrix(parts(new URL(e.oldURL).hash))) window.scrollTo(0, 0)
     }
     window.addEventListener('hashchange', onChange)
     return () => window.removeEventListener('hashchange', onChange)
   }, [])
   return parts(hash)
+}
+
+/** Speaking on the left and Reading on the right, as in the menu. */
+const sides = ['#/speaking', '#/alphabet']
+
+/** How far, in pixels, a finger goes across the page to swipe to the other side. */
+const SWIPE = 60
+
+/** Goes to a side of the site, with the page sliding the way the finger went. */
+function slideTo(side: string, way: 'left' | 'right') {
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (still || !document.startViewTransition) return window.location.assign(side)
+  const html = document.documentElement
+  html.dataset.swipe = way
+  const slide = document.startViewTransition(
+    () =>
+      new Promise<void>((done) => {
+        window.addEventListener('hashchange', () => done(), { once: true })
+        window.location.assign(side)
+      }),
+  )
+  slide.finished.finally(() => delete html.dataset.swipe)
+}
+
+/**
+ * Swiping left or right across a page goes to the other side of the site: a swipe to the left goes
+ * from Speaking to Reading, and one to the right comes back. It goes from anywhere in Speaking to
+ * the alphabet, and from the alphabet to the Speaking home page. A swipe that starts on a card or
+ * the matrix is theirs, and so is one in a letter, which has swipes of its own. The listeners are
+ * passive, so scrolling never waits for them.
+ */
+function useSwipeBetweenSides(side: number) {
+  useEffect(() => {
+    let start: Touch | undefined
+    const onStart = (e: TouchEvent) => {
+      // Zoomed in, a finger moves around the page instead.
+      const zoomed = (visualViewport?.scale ?? 1) > 1.01
+      const taken = (e.target as Element).closest('[data-card], #matrix, #letter-popup')
+      start = e.touches.length === 1 && !zoomed && !taken ? e.touches[0] : undefined
+    }
+    const onEnd = (e: TouchEvent) => {
+      if (!start) return
+      const across = e.changedTouches[0].clientX - start.clientX
+      const down = e.changedTouches[0].clientY - start.clientY
+      start = undefined
+      // Mostly across, so that scrolling down the page at a slant doesn't count.
+      if (Math.abs(across) < SWIPE || Math.abs(across) < 2 * Math.abs(down)) return
+      const to = sides[side + (across < 0 ? 1 : -1)]
+      if (to) slideTo(to, across < 0 ? 'left' : 'right')
+    }
+    const onCancel = () => (start = undefined)
+    document.addEventListener('touchstart', onStart, { passive: true })
+    document.addEventListener('touchend', onEnd, { passive: true })
+    document.addEventListener('touchcancel', onCancel, { passive: true })
+    return () => {
+      document.removeEventListener('touchstart', onStart)
+      document.removeEventListener('touchend', onEnd)
+      document.removeEventListener('touchcancel', onCancel)
+    }
+  }, [side])
 }
 
 const navLink =
@@ -46,6 +108,7 @@ export function App() {
   const [showLatin, setShowLatin] = useState(true)
   const [showHeat, setShowHeat] = useState(true)
   const alphabet = side === 'alphabet'
+  useSwipeBetweenSides(alphabet ? 1 : 0)
   const section = [...phrases, ...buildingBlocks].find((s) => s.id === id)
 
   let page
