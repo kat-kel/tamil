@@ -107,6 +107,10 @@ export function App() {
   // Kept here so the choices are still made after leaving the alphabet and coming back.
   const [showLatin, setShowLatin] = useState(true)
   const [showHeat, setShowHeat] = useState(true)
+  // The last letter opened, which stays lit in the matrix once its popup closes.
+  const open = letterIn(path)
+  const [last, setLast] = useState<string>()
+  if (open && open.letter !== last) setLast(open.letter)
   const alphabet = side === 'alphabet'
   useSwipeBetweenSides(alphabet ? 1 : 0)
   const section = [...phrases, ...buildingBlocks].find((s) => s.id === id)
@@ -115,7 +119,8 @@ export function App() {
   if (alphabet)
     page = (
       <Alphabet
-        open={letterIn(path)}
+        open={open}
+        last={last}
         showLatin={showLatin}
         onShowLatin={setShowLatin}
         showHeat={showHeat}

@@ -12,6 +12,8 @@ type Props = {
   /** Colour each letter by how often it is written. */
   showHeat: boolean
   onShowHeat: (show: boolean) => void
+  /** The last letter opened, which stays lit in the matrix once its popup closes. */
+  last?: string
 }
 
 const openEye = (
@@ -162,7 +164,7 @@ function useLetters(open?: Parts) {
 }
 
 /** The landing page: how every root combines with every vowel. */
-export function Alphabet({ open, ...props }: Props & { open?: Parts }) {
+export function Alphabet({ open, last, ...props }: Props & { open?: Parts }) {
   const { close, onClick } = useLetters(open)
   return (
     <div onClick={onClick}>
@@ -175,7 +177,12 @@ export function Alphabet({ open, ...props }: Props & { open?: Parts }) {
           <HeatToggle {...props} />
         </div>
         <div className="roomy:flex roomy:items-start roomy:gap-4">
-          <AlphabetMatrix showLatin={props.showLatin} heat={props.showHeat} open={open?.letter} />
+          <AlphabetMatrix
+            showLatin={props.showLatin}
+            heat={props.showHeat}
+            open={open?.letter}
+            lit={last}
+          />
           {open && <LetterPopup letter={open} onClose={close} />}
         </div>
       </div>
