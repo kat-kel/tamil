@@ -40,8 +40,8 @@ function useRoute() {
 
 /**
  * The pages a swipe goes to, either side of this one. Speaking is on the left of Reading, as in the
- * menu. Each lesson or building block has the one before it on its left, or the Speaking home page
- * for the first, and the one after it on its right, as its Next link goes.
+ * menu. Each lesson or building block has the one before it on its left and the one after it on its
+ * right, as its Next link goes, and the Speaking home page beyond the first and the last.
  */
 function besidePage(alphabet: boolean, section?: Section): { left?: string; right?: string } {
   if (alphabet) return { left: '#/speaking' }
@@ -49,7 +49,7 @@ function besidePage(alphabet: boolean, section?: Section): { left?: string; righ
   const { previous, next } = besideOf(section)
   return {
     left: previous ? `#/speaking/${previous.id}` : '#/speaking',
-    right: next && `#/speaking/${next.id}`,
+    right: next ? `#/speaking/${next.id}` : '#/speaking',
   }
 }
 

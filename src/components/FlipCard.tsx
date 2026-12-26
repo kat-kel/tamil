@@ -89,15 +89,22 @@ type Props = {
   front: ReactNode
   back: ReactNode
   size?: Size
-  /** Leaves the card out of the buttons that turn them all. */
+  /**
+   * Leaves the card out of the buttons that turn them all, and starts it on its front: a card with
+   * Tamil on both sides, a question with its answers on the back.
+   */
   apart?: boolean
 }
 
+// The side turned away is also made invisible, halfway through the turn, when the card is edge-on.
+// Hiding its back face alone isn't enough: the picture of the page that a swipe slides away, in
+// Safari, doesn't hide it, and shows that side through the other one, back to front.
 const face =
-  'col-start-1 row-start-1 flex flex-col items-center justify-center gap-1.5 rounded-xl border border-line backface-hidden'
+  'col-start-1 row-start-1 flex flex-col items-center justify-center gap-1.5 rounded-xl border border-line backface-hidden transition-[visibility] delay-200 duration-0 motion-reduce:delay-0'
 
 export function FlipCard({ front, back, size = 'card', apart }: Props) {
-  const [flipped, setFlipped] = useState(false)
+  // Each card starts on its Tamil side, which is its back.
+  const [flipped, setFlipped] = useState(!apart)
   const all = useContext(TurnAll)
   const turn = apart ? undefined : all?.turn
   const count = apart ? undefined : all?.count
@@ -122,10 +129,16 @@ export function FlipCard({ front, back, size = 'card', apart }: Props) {
     >
       {/* Both faces share one grid cell, so the card is as tall as the taller face. */}
       <span className="grid h-full transition-transform duration-400 ease-in-out transform-3d group-aria-pressed:rotate-y-180 motion-reduce:transition-none">
-        <span className={`${face} ${sizes[size].face} bg-surface`} aria-hidden={flipped}>
+        <span
+          className={`${face} ${sizes[size].face} bg-surface group-aria-pressed:invisible`}
+          aria-hidden={flipped}
+        >
           {front}
         </span>
-        <span className={`${face} ${sizes[size].face} rotate-y-180 bg-back`} aria-hidden={!flipped}>
+        <span
+          className={`${face} ${sizes[size].face} invisible rotate-y-180 bg-back group-aria-pressed:visible`}
+          aria-hidden={!flipped}
+        >
           {back}
         </span>
       </span>

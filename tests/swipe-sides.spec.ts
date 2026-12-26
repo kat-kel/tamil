@@ -52,13 +52,16 @@ test('from the first lesson, a swipe back goes to the Speaking home page', async
   await expect(page).toHaveURL(/#\/speaking$/)
 })
 
-test('there is nothing after the last lesson', async ({ page }) => {
+test('after the last lesson, or the last building block, a swipe on goes to Speaking home', async ({
+  page,
+}) => {
   await page.goto('/#/speaking/everyday')
   await swipeOn(page, title(page), -200)
-  await page.waitForTimeout(400)
-  await expect(page).toHaveURL(/#\/speaking\/everyday$/)
+  await expect(page).toHaveURL(/#\/speaking$/)
+  await page.goto('/#/speaking/whose-for-whom')
+  await swipeOn(page, title(page), -200)
+  await expect(page).toHaveURL(/#\/speaking$/)
 })
-
 test('building blocks go one to the next, apart from the lessons', async ({ page }) => {
   // The first building block, then the second.
   await page.goto('/#/speaking/near-far-which')
