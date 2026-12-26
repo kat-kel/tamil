@@ -123,10 +123,16 @@ function LessonPart({ part }: { part: Part }) {
   )
 }
 
+/** The lessons, or the building blocks, either side of one, in their order. */
+export function besideOf(section: Section) {
+  const siblings = phrases.includes(section) ? phrases : buildingBlocks
+  const at = siblings.indexOf(section)
+  return { previous: at > 0 ? siblings[at - 1] : undefined, next: siblings[at + 1] }
+}
+
 export function SpeakingSection({ section }: { section: Section }) {
   const lesson = phrases.indexOf(section) + 1 // 0 for a building block
-  const siblings = lesson ? phrases : buildingBlocks
-  const next = siblings[siblings.indexOf(section) + 1]
+  const { next } = besideOf(section)
 
   return (
     <>
