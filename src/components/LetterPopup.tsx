@@ -2,6 +2,8 @@ import { useEffect, useRef, type RefObject } from 'react'
 import {
   letterLink,
   neighbour,
+  columns,
+  PULLI,
   signs,
   vowels,
   type Form,
@@ -155,8 +157,16 @@ const rubberBand = (pull: number, length: number) =>
  * the letter to its right. At either end of the row there is no letter to bring in, so the popup
  * holds back and shakes. Each follows the finger, and springs back if let go too soon. A swipe up,
  * or down partway down a long letter, scrolls it as usual.
+ *
+ * Swiping down moves the whole popup, and swiping across only the letter in it, so the map of the
+ * columns stays where it is.
  */
-function useSwipe(popup: RefObject<HTMLElement | null>, letter: string, onClose: () => void) {
+function useSwipe(
+  popup: RefObject<HTMLElement | null>,
+  slide: RefObject<HTMLElement | null>,
+  letter: string,
+  onClose: () => void,
+) {
   // Read when a finger lets go, so the listeners don't need adding again for every letter.
   const current = useRef(letter)
   current.current = letter
@@ -169,14 +179,15 @@ function useSwipe(popup: RefObject<HTMLElement | null>, letter: string, onClose:
     leaving.current = undefined
     animation?.cancel()
     if (!still())
-      popup.current!.animate(
+      slide.current!.animate(
         { translate: [`${from * 100}% 0`, '0 0'] },
         { duration: 200, easing: 'ease-out' },
       )
-  }, [popup, letter])
+  }, [slide, letter])
 
   useEffect(() => {
     const box = popup.current!
+    const card = slide.current!
     let start: Touch | undefined
     let fromTop = false
     let way: 'down' | 'across' | undefined
@@ -220,22 +231,22 @@ function useSwipe(popup: RefObject<HTMLElement | null>, letter: string, onClose:
       last = { x: clientX, time: e.timeStamp }
       moved = across
       shown = nextTo(across) ? across : rubberBand(across, box.clientWidth)
-      box.style.translate = `${shown}px 0`
+      card.style.translate = `${shown}px 0`
     }
 
     /** The letter that a swipe this way brings in, if there is one. */
     const nextTo = (across: number) => neighbour(current.current, [across < 0 ? 1 : -1, 0])
 
-    const springBack = (from: string) => {
-      if (!still()) box.animate({ translate: [from, '0 0'] }, 200)
+    const springBack = (moving: HTMLElement, from: string) => {
+      if (!still()) moving.animate({ translate: [from, '0 0'] }, 200)
     }
 
     const letGo = (e: TouchEvent) => {
       const done = start && e.type === 'touchend'
-      box.style.translate = ''
+      box.style.translate = card.style.translate = ''
       if (way === 'down') {
         if (done && moved > CLOSE) onClose()
-        else springBack(`0 ${shown}px`)
+        else springBack(box, `0 ${shown}px`)
       } else if (way === 'across') {
         const far =
           Math.abs(moved) > box.clientWidth * STEP ||
@@ -246,7 +257,7 @@ function useSwipe(popup: RefObject<HTMLElement | null>, letter: string, onClose:
           // The letter slides off the way the finger went, and the next one comes in behind it.
           const animation = still()
             ? undefined
-            : box.animate(
+            : card.animate(
                 { translate: [`${shown}px 0`, `${-step * 100}% 0`] },
                 { duration: 150, easing: 'ease-in', fill: 'forwards' },
               )
@@ -261,11 +272,11 @@ function useSwipe(popup: RefObject<HTMLElement | null>, letter: string, onClose:
           else go()
         } else if (done && far && !still()) {
           // The end of the row: a shake, as a phone gives a wrong passcode.
-          box.animate(
+          card.animate(
             { translate: [`${shown}px 0`, '-12px 0', '10px 0', '-6px 0', '3px 0', '0 0'] },
             { duration: 400, easing: 'ease-out' },
           )
-        } else springBack(`${shown}px 0`)
+        } else springBack(card, `${shown}px 0`)
       }
       start = undefined
       way = undefined
@@ -283,7 +294,40 @@ function useSwipe(popup: RefObject<HTMLElement | null>, letter: string, onClose:
       box.removeEventListener('touchend', letGo)
       box.removeEventListener('touchcancel', letGo)
     }
-  }, [popup, onClose])
+  }, [popup, slide, onClose])
+}
+
+/**
+ * The columns of the matrix, small: the dot, then the vowels. The one the letter is in is lit, as
+ * in the matrix, to show where a swipe across has got to. It is only a map: some of it is too
+ * narrow to tap.
+ */
+function ColumnMap({ letter }: { letter: Parts }) {
+  const marks = [`◌${PULLI}`, ...columns.map((vowel) => vowel.letter)]
+  // The column the letter is in. A root with the dot has no vowel, and the āytham is in no column.
+  const vowel = letter.vowel ? columns.indexOf(letter.vowel) : -1
+  const at = letter.form?.sign === PULLI ? 0 : vowel >= 0 ? vowel + 1 : undefined
+  return (
+    <div className="sticky bottom-0 z-1 -mx-4 mt-auto hidden border-t border-line bg-surface pb-[env(safe-area-inset-bottom)] compact:block">
+      {at !== undefined && (
+        <p className="sr-only">
+          {at ? `Vowel ${at} of ${columns.length}` : 'With the dot, before the vowels'}
+        </p>
+      )}
+      <div className="flex" aria-hidden>
+        {marks.map((mark, i) => (
+          <span
+            key={mark}
+            className="flex h-11 flex-auto items-center justify-center text-sm data-here:bg-accent data-here:text-on-accent max-xs:text-xs"
+            data-here={i === at || undefined}
+            lang="ta"
+          >
+            {mark}
+          </span>
+        ))}
+      </div>
+    </div>
+  )
 }
 
 /**
@@ -292,7 +336,8 @@ function useSwipe(popup: RefObject<HTMLElement | null>, letter: string, onClose:
  */
 export function LetterPopup({ letter, onClose }: { letter: Parts; onClose: () => void }) {
   const popup = useRef<HTMLElement>(null)
-  useSwipe(popup, letter.letter, onClose)
+  const slide = useRef<HTMLDivElement>(null)
+  useSwipe(popup, slide, letter.letter, onClose)
 
   useEffect(() => {
     popup.current!.scrollTop = 0
@@ -311,30 +356,34 @@ export function LetterPopup({ letter, onClose }: { letter: Parts; onClose: () =>
     <aside
       ref={popup}
       id="letter-popup"
-      className="overflow-y-auto rounded-xl border border-line bg-surface px-4 pb-4 focus:outline-none compact:visible compact:fixed compact:inset-0 compact:z-4 compact:overscroll-none compact:rounded-none compact:border-0 compact:p-4 roomy:sticky roomy:top-[calc(var(--spacing-title)+--spacing(4))] roomy:max-h-[calc(100vh-var(--spacing-title)-2rem)] roomy:w-68 roomy:flex-none wide:-mr-72"
+      className="overflow-y-auto rounded-xl border border-line bg-surface px-4 pb-4 focus:outline-none compact:visible compact:fixed compact:inset-0 compact:z-4 compact:flex compact:flex-col compact:overscroll-none compact:rounded-none compact:border-0 compact:px-4 compact:pt-4 compact:pb-0 roomy:sticky roomy:top-[calc(var(--spacing-title)+--spacing(4))] roomy:max-h-[calc(100vh-var(--spacing-title)-2rem)] roomy:w-68 roomy:flex-none wide:-mr-72"
       role="dialog"
       aria-labelledby="letter-title"
       tabIndex={-1}
     >
-      <div className="sticky top-0 z-1 flex items-center justify-between bg-surface compact:static">
-        <h2 id="letter-title" className="m-0 flex flex-wrap items-center gap-x-4 compact:pr-12">
-          <span className="text-5xl leading-normal font-normal compact:text-8xl" lang="ta">
-            {letter.form ? <TamilLetter form={letter.form} /> : letter.letter}
-          </span>
-          <span className="text-3xl text-primary compact:text-5xl" lang="ta-Latn">
-            {letter.sound}
-          </span>
-        </h2>
-        <button
-          type="button"
-          className="-mr-3 h-11 w-11 self-start text-xl compact:fixed compact:top-3 compact:right-3 compact:m-0 compact:rounded-full compact:bg-back"
-          aria-label="Close"
-          onClick={onClose}
-        >
-          ✕
-        </button>
+      {/* What a swipe across slides away. */}
+      <div ref={slide} className="compact:pb-4">
+        <div className="sticky top-0 z-1 flex items-center justify-between bg-surface compact:static">
+          <h2 id="letter-title" className="m-0 flex flex-wrap items-center gap-x-4 compact:pr-12">
+            <span className="text-5xl leading-normal font-normal compact:text-8xl" lang="ta">
+              {letter.form ? <TamilLetter form={letter.form} /> : letter.letter}
+            </span>
+            <span className="text-3xl text-primary compact:text-5xl" lang="ta-Latn">
+              {letter.sound}
+            </span>
+          </h2>
+          <button
+            type="button"
+            className="-mr-3 h-11 w-11 self-start text-xl compact:fixed compact:top-3 compact:right-3 compact:m-0 compact:rounded-full compact:bg-back"
+            aria-label="Close"
+            onClick={onClose}
+          >
+            ✕
+          </button>
+        </div>
+        <About letter={letter} />
       </div>
-      <About letter={letter} />
+      <ColumnMap letter={letter} />
     </aside>
   )
 }

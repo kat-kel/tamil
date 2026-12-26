@@ -46,7 +46,7 @@ async function watchAnimations(page: Page) {
     const played: number[] = (window.played = [])
     const animate = Element.prototype.animate
     Element.prototype.animate = function (frames, options) {
-      if (this.id === 'letter-popup')
+      if (this.closest('#letter-popup'))
         played.push((Object.values(frames ?? {})[0] as unknown[] | undefined)?.length ?? 0)
       return animate.call(this, frames, options)
     }
@@ -121,4 +121,55 @@ test('closing the letter while it slides away keeps it closed', async ({ page })
   await page.evaluate(() => history.back())
   await page.waitForTimeout(400)
   await expect(popup(page)).toBeHidden()
+})
+
+const map = (page: Page) => popup(page).locator('[aria-hidden] > span')
+const lit = (page: Page) => popup(page).locator('[aria-hidden] > [data-here]')
+
+test('a map of the vowels stays at the bottom of the screen, with the letter’s lit', async ({
+  page,
+}) => {
+  await openLetter(page, 'கா')
+  // The dot, then the twelve vowels.
+  await expect(map(page)).toHaveCount(13)
+  await expect(lit(page)).toHaveText('ஆ')
+  await expect(popup(page).getByText('Vowel 2 of 12')).toBeAttached()
+  const bottom = await lit(page).evaluate((el) => el.getBoundingClientRect().bottom)
+  expect(bottom).toBe(page.viewportSize()!.height)
+
+  await swipeAcross(page, 350, 100)
+  await expect(lit(page)).toHaveText('இ')
+})
+
+test('the map stays at the bottom of a scrolled letter', async ({ page }) => {
+  await page.setViewportSize({ width: 412, height: 240 }) // Too short for the letter to fit.
+  await openLetter(page, 'கா')
+  await popup(page).evaluate((el) => el.scrollTo(0, 100))
+  const bottom = await lit(page).evaluate((el) => el.getBoundingClientRect().bottom)
+  expect(bottom).toBe(240)
+})
+
+test('the map is the same for every letter', async ({ page }) => {
+  await openLetter(page, 'க்')
+  await expect(map(page)).toHaveCount(13)
+  await expect(lit(page)).toHaveText('◌்')
+  await expect(popup(page).getByText('With the dot, before the vowels')).toBeAttached()
+
+  await openLetter(page, 'அ')
+  await expect(map(page)).toHaveCount(13)
+  await expect(lit(page)).toHaveText('அ')
+})
+
+test('the map is only on screens where the popup fills the screen', async ({ page }) => {
+  await page.setViewportSize({ width: 1100, height: 700 })
+  await page.goto('/#/alphabet/letter/' + encodeURIComponent('கா'))
+  await expect(popup(page)).toBeVisible()
+  await expect(map(page).first()).toBeHidden()
+})
+
+test('the āytham, in no column, has nothing lit', async ({ page }) => {
+  await page.goto('/#/alphabet')
+  await page.locator(`main a[href="#/alphabet/letter/${encodeURIComponent('ஃ')}"]`).tap()
+  await expect(map(page)).toHaveCount(13)
+  await expect(lit(page)).toHaveCount(0)
 })
