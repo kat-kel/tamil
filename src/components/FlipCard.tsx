@@ -1,17 +1,29 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
+import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { Button } from './ui'
 
-/** The last button pressed, which every card on the page follows. */
-const TurnAll = createContext<{ flipped: boolean } | undefined>(undefined)
+type TurnAllValue = {
+  /** The last button pressed, which every card on the page follows. */
+  turn?: { flipped: boolean }
+  /** Adds to the number of cards showing one side. */
+  count: (flipped: boolean, change: number) => void
+}
 
-type TurnButtonProps = { label: string; onClick: () => void; children: ReactNode }
+const TurnAll = createContext<TurnAllValue | undefined>(undefined)
+
+type TurnButtonProps = {
+  label: string
+  disabled: boolean
+  onClick: () => void
+  children: ReactNode
+}
 
 /** A floating button, with a tooltip above it that shows on hover or keyboard focus. */
-const TurnButton = ({ label, onClick, children }: TurnButtonProps) => (
+const TurnButton = ({ label, disabled, onClick, children }: TurnButtonProps) => (
   <Button
     look="accent"
-    className="group relative min-h-11 rounded-full shadow-md"
+    className="group relative min-h-11 rounded-full shadow-md disabled:cursor-default disabled:border-line disabled:bg-surface disabled:text-muted disabled:shadow-none"
     aria-label={label}
+    disabled={disabled}
     onClick={onClick}
   >
     {children}
@@ -25,16 +37,35 @@ const TurnButton = ({ label, onClick, children }: TurnButtonProps) => (
 export function CardPage({ children }: { children: ReactNode }) {
   // A new object for each press, so that pressing the same button again still turns the cards.
   const [turn, setTurn] = useState<{ flipped: boolean }>()
+  // How many cards show each side, so that a button with nothing left to turn is greyed out.
+  const [english, setEnglish] = useState(0)
+  const [tamil, setTamil] = useState(0)
+
+  const value = useMemo<TurnAllValue>(
+    () => ({
+      turn,
+      count: (flipped, change) => (flipped ? setTamil : setEnglish)((n) => n + change),
+    }),
+    [turn],
+  )
 
   return (
-    <TurnAll value={turn}>
+    <TurnAll value={value}>
       {/* Room to scroll the last link clear of the floating buttons. */}
       <div className="pb-16">{children}</div>
       <div className="fixed right-4 bottom-4 z-2 flex gap-2">
-        <TurnButton label="All to English" onClick={() => setTurn({ flipped: false })}>
+        <TurnButton
+          label="All to English"
+          disabled={tamil === 0}
+          onClick={() => setTurn({ flipped: false })}
+        >
           <span lang="en">A</span>
         </TurnButton>
-        <TurnButton label="All to Tamil" onClick={() => setTurn({ flipped: true })}>
+        <TurnButton
+          label="All to Tamil"
+          disabled={english === 0}
+          onClick={() => setTurn({ flipped: true })}
+        >
           <span lang="ta">அ</span>
         </TurnButton>
       </div>
@@ -67,11 +98,18 @@ const face =
 
 export function FlipCard({ front, back, size = 'card', apart }: Props) {
   const [flipped, setFlipped] = useState(false)
-  const turn = useContext(TurnAll)
+  const all = useContext(TurnAll)
+  const turn = apart ? undefined : all?.turn
+  const count = apart ? undefined : all?.count
 
   useEffect(() => {
-    if (turn && !apart) setFlipped(turn.flipped)
-  }, [turn, apart])
+    if (turn) setFlipped(turn.flipped)
+  }, [turn])
+
+  useEffect(() => {
+    count?.(flipped, 1)
+    return () => count?.(flipped, -1)
+  }, [count, flipped])
 
   return (
     <button
