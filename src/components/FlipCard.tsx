@@ -89,7 +89,10 @@ type Props = {
   front: ReactNode
   back: ReactNode
   size?: Size
-  /** Leaves the card out of the buttons that turn them all. */
+  /**
+   * Leaves the card out of the buttons that turn them all, and starts it on its front: a card with
+   * Tamil on both sides, a question with its answers on the back.
+   */
   apart?: boolean
 }
 
@@ -100,7 +103,8 @@ const face =
   'col-start-1 row-start-1 flex flex-col items-center justify-center gap-1.5 rounded-xl border border-line backface-hidden transition-[visibility] delay-200 duration-0 motion-reduce:delay-0'
 
 export function FlipCard({ front, back, size = 'card', apart }: Props) {
-  const [flipped, setFlipped] = useState(false)
+  // Each card starts on its Tamil side, which is its back.
+  const [flipped, setFlipped] = useState(!apart)
   const all = useContext(TurnAll)
   const turn = apart ? undefined : all?.turn
   const count = apart ? undefined : all?.count
