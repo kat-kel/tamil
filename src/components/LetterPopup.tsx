@@ -1,5 +1,13 @@
 import { useEffect, useRef, type RefObject } from 'react'
-import { letterLink, signs, vowels, type Form, type Letter, type Parts } from '../data/alphabet'
+import {
+  letterLink,
+  neighbour,
+  signs,
+  vowels,
+  type Form,
+  type Letter,
+  type Parts,
+} from '../data/alphabet'
 import { examplesOf, type Example } from '../data/examples'
 import { oneIn, tierOf } from '../data/frequency'
 import { fused, TamilLetter } from './TamilLetter'
@@ -125,47 +133,143 @@ export const compact = '(max-width: 47.99rem), (max-height: 30rem)'
 /** How far a finger moves, in pixels, before it is a swipe and not a tap, and before it closes. */
 const SWIPE = 8
 const CLOSE = 100
+/**
+ * A swipe across goes to the next letter once it has gone this share of the way across the screen,
+ * or if it is a flick, as fast as this in pixels a millisecond.
+ */
+const STEP = 0.25
+const FLICK = 0.4
+
+const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 
 /**
- * Swiping down closes the popup where it fills the screen. It follows the finger, and springs back
- * if let go too soon. A swipe that starts partway down a long letter scrolls it as usual.
+ * How far something moves when pulled past its end, as on a phone: less and less, the further the
+ * finger goes, and never more than the length it is pulled against.
  */
-function useSwipeDown(popup: RefObject<HTMLElement | null>, onClose: () => void) {
+const rubberBand = (pull: number, length: number) =>
+  Math.sign(pull) * (1 - 1 / ((Math.abs(pull) * 0.55) / length + 1)) * length
+
+/**
+ * Where the popup fills the screen, a finger moves it about. Swiping down closes it. Swiping left or
+ * right goes to the next letter along the row, as in a photo gallery: a swipe to the left brings in
+ * the letter to its right. At either end of the row there is no letter to bring in, so the popup
+ * holds back and shakes. Each follows the finger, and springs back if let go too soon. A swipe up,
+ * or down partway down a long letter, scrolls it as usual.
+ */
+function useSwipe(popup: RefObject<HTMLElement | null>, letter: string, onClose: () => void) {
+  // Read when a finger lets go, so the listeners don't need adding again for every letter.
+  const current = useRef(letter)
+  current.current = letter
+  // The letter that slid away, and which way the next one comes in from, once a swipe goes to it.
+  const leaving = useRef<{ animation?: Animation; from: number }>(undefined)
+
+  useEffect(() => {
+    if (!leaving.current) return
+    const { animation, from } = leaving.current
+    leaving.current = undefined
+    animation?.cancel()
+    if (!still())
+      popup.current!.animate(
+        { translate: [`${from * 100}% 0`, '0 0'] },
+        { duration: 200, easing: 'ease-out' },
+      )
+  }, [popup, letter])
+
   useEffect(() => {
     const box = popup.current!
     let start: Touch | undefined
-    let pulled = 0
+    let fromTop = false
+    let way: 'down' | 'across' | undefined
+    let moved = 0
+    let shown = 0
+    // How fast the finger was going across, in pixels a millisecond, when it last moved.
+    let speed = 0
+    let last = { x: 0, time: 0 }
 
     const onStart = (e: TouchEvent) => {
+      // A second finger clears the start, so the popup springs back when they let go.
+      if (way) return void (start = undefined)
       // Zoomed in, a finger moves around the letter instead.
       const zoomed = (visualViewport?.scale ?? 1) > 1.01
-      const canPull =
-        e.touches.length === 1 && !zoomed && box.scrollTop <= 0 && matchMedia(compact).matches
-      start = canPull ? e.touches[0] : undefined
+      const ours = e.touches.length === 1 && !zoomed && matchMedia(compact).matches
+      start = ours ? e.touches[0] : undefined
+      fromTop = box.scrollTop <= 0
+      speed = 0
+      last = { x: start?.clientX ?? 0, time: e.timeStamp }
     }
+
     const onMove = (e: TouchEvent) => {
       if (!start) return
-      const across = Math.abs(e.touches[0].clientX - start.clientX)
-      const down = e.touches[0].clientY - start.clientY
-      if (!pulled) {
-        if (Math.max(across, Math.abs(down)) < SWIPE) return
-        // Up or sideways is not ours, so leave the rest of this touch to the browser.
-        if (down <= across) return void (start = undefined)
+      const { clientX, clientY } = e.touches[0]
+      const across = clientX - start.clientX
+      const down = clientY - start.clientY
+      if (!way) {
+        if (Math.max(Math.abs(across), Math.abs(down)) < SWIPE) return
+        if (Math.abs(across) > Math.abs(down)) way = 'across'
+        else if (down > 0 && fromTop) way = 'down'
+        // Scrolling is not ours, so leave the rest of this touch to the browser.
+        else return void (start = undefined)
       }
       if (e.cancelable) e.preventDefault()
-      pulled = Math.max(down, 1)
-      box.style.translate = `0 ${pulled}px`
+      if (way === 'down') {
+        moved = shown = Math.max(down, 1)
+        box.style.translate = `0 ${shown}px`
+        return
+      }
+      if (e.timeStamp > last.time) speed = (clientX - last.x) / (e.timeStamp - last.time)
+      last = { x: clientX, time: e.timeStamp }
+      moved = across
+      shown = nextTo(across) ? across : rubberBand(across, box.clientWidth)
+      box.style.translate = `${shown}px 0`
     }
+
+    /** The letter that a swipe this way brings in, if there is one. */
+    const nextTo = (across: number) => neighbour(current.current, [across < 0 ? 1 : -1, 0])
+
+    const springBack = (from: string) => {
+      if (!still()) box.animate({ translate: [from, '0 0'] }, 200)
+    }
+
     const letGo = (e: TouchEvent) => {
-      // A second finger clears the start, so the popup springs back.
-      if (start && pulled > CLOSE && e.type === 'touchend') onClose()
-      else if (pulled) {
-        box.style.translate = ''
-        const still = matchMedia('(prefers-reduced-motion: reduce)').matches
-        if (!still) box.animate({ translate: [`0 ${pulled}px`, '0 0'] }, 200)
+      const done = start && e.type === 'touchend'
+      box.style.translate = ''
+      if (way === 'down') {
+        if (done && moved > CLOSE) onClose()
+        else springBack(`0 ${shown}px`)
+      } else if (way === 'across') {
+        const far =
+          Math.abs(moved) > box.clientWidth * STEP ||
+          (Math.abs(speed) > FLICK && Math.sign(speed) === Math.sign(moved))
+        const next = nextTo(moved)
+        const step = moved < 0 ? 1 : -1
+        if (done && far && next) {
+          // The letter slides off the way the finger went, and the next one comes in behind it.
+          const animation = still()
+            ? undefined
+            : box.animate(
+                { translate: [`${shown}px 0`, `${-step * 100}% 0`] },
+                { duration: 150, easing: 'ease-in', fill: 'forwards' },
+              )
+          leaving.current = { animation, from: step }
+          // Unless the popup was closed, or another letter opened, while it slid.
+          const from = current.current
+          const go = () => {
+            if (box.isConnected && current.current === from)
+              window.location.replace(letterLink(next.letter))
+          }
+          if (animation) animation.finished.then(go, go)
+          else go()
+        } else if (done && far && !still()) {
+          // The end of the row: a shake, as a phone gives a wrong passcode.
+          box.animate(
+            { translate: [`${shown}px 0`, '-12px 0', '10px 0', '-6px 0', '3px 0', '0 0'] },
+            { duration: 400, easing: 'ease-out' },
+          )
+        } else springBack(`${shown}px 0`)
       }
       start = undefined
-      pulled = 0
+      way = undefined
+      moved = shown = 0
     }
 
     box.addEventListener('touchstart', onStart, { passive: true })
@@ -188,7 +292,7 @@ function useSwipeDown(popup: RefObject<HTMLElement | null>, onClose: () => void)
  */
 export function LetterPopup({ letter, onClose }: { letter: Parts; onClose: () => void }) {
   const popup = useRef<HTMLElement>(null)
-  useSwipeDown(popup, onClose)
+  useSwipe(popup, letter.letter, onClose)
 
   useEffect(() => {
     popup.current!.scrollTop = 0
