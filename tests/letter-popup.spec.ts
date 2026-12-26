@@ -28,7 +28,11 @@ async function swipe(page: Page, from: number, to: number, { secondFinger = fals
 }
 
 const popup = (page: Page) => page.getByRole('dialog')
-const scrolled = (page: Page) => popup(page).evaluate((el) => el.scrollTop)
+// Each letter in the popup scrolls by itself.
+const scrolled = (page: Page) =>
+  popup(page)
+    .locator('[data-page]:not([inert])')
+    .evaluate((el) => el.scrollTop)
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/#/alphabet')
@@ -82,7 +86,7 @@ test('swiping down a scrolled letter scrolls it, and only closes it from the top
   page,
 }) => {
   await page.setViewportSize({ width: 412, height: 240 }) // Too short for the letter to fit.
-  await swipe(page, 220, 40)
+  await swipe(page, 180, 40) // Above the map of the vowels.
   await expect.poll(() => scrolled(page)).toBeGreaterThan(50)
 
   await swipe(page, 40, 230)
