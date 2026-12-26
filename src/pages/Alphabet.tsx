@@ -1,7 +1,7 @@
-import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react'
+import { useCallback, useEffect, useRef, type MouseEvent } from 'react'
 import { AlphabetMatrix, centreOn } from '../components/AlphabetMatrix'
 import { compact, LetterPopup } from '../components/LetterPopup'
-import { Button } from '../components/ui'
+import { Button, StickyTitle } from '../components/ui'
 import { AYTHAM, isLetterLink, letterLink, neighbour, type Parts } from '../data/alphabet'
 import { articles, words } from '../data/frequency'
 import { lettersOf, sounds } from '../data/translit'
@@ -161,41 +161,15 @@ function useLetters(open?: Parts) {
   return { close, onClick }
 }
 
-/**
- * Whether a sticky element is stuck to the top of the screen. It counts as stuck once its top edge
- * is above the line one pixel down, which it only gets to by scrolling.
- */
-function useStuck<T extends Element>() {
-  const ref = useRef<T>(null)
-  const [stuck, setStuck] = useState(false)
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => setStuck(entry.intersectionRatio < 1 && entry.boundingClientRect.top < 1),
-      { rootMargin: '-1px 0px 0px 0px', threshold: 1 },
-    )
-    observer.observe(ref.current!)
-    return () => observer.disconnect()
-  }, [])
-  return [ref, stuck] as const
-}
-
 /** The landing page: how every root combines with every vowel. */
 export function Alphabet({ open, ...props }: Props & { open?: Parts }) {
   const { close, onClick } = useLetters(open)
-  const [title, stuck] = useStuck<HTMLHeadingElement>()
   return (
     <div onClick={onClick}>
       {/* The title sticks only as far as the matrix goes, and scrolls away with it. */}
       <div>
-        {/* The title stays above the vowels, and shrinks once the page scrolls under it. It is the
-            same height either way, so nothing below it moves. */}
-        <h1
-          ref={title}
-          data-stuck={stuck || undefined}
-          className="sticky top-0 z-2 my-4 flex h-title items-center bg-page transition-[font-size] data-stuck:text-xl motion-reduce:transition-none"
-        >
-          Alphabet
-        </h1>
+        {/* Above the vowels, which freeze under it. */}
+        <StickyTitle>Alphabet</StickyTitle>
         <div className="mb-3 flex flex-wrap gap-2">
           <LatinToggle {...props} />
           <HeatToggle {...props} />

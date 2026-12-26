@@ -1,7 +1,7 @@
 import { Deck, type DeckCard } from '../components/Deck'
 import { FlipCard } from '../components/FlipCard'
 import { Gloss } from '../components/Gloss'
-import { CardGrid } from '../components/ui'
+import { CardGrid, StickyTitle } from '../components/ui'
 import {
   cardKey,
   phrases,
@@ -73,10 +73,15 @@ function Tiles({ sections, numbered }: { sections: Section[]; numbered?: boolean
 export function SpeakingHome() {
   return (
     <>
-      <h1>Building Blocks</h1>
-      <Tiles sections={buildingBlocks} />
-      <h1>Phrases</h1>
-      <Tiles sections={phrases} numbered />
+      {/* Each title stays at the top while its tiles are on screen, and the next pushes it away. */}
+      <section>
+        <StickyTitle>Building Blocks</StickyTitle>
+        <Tiles sections={buildingBlocks} />
+      </section>
+      <section>
+        <StickyTitle>Phrases</StickyTitle>
+        <Tiles sections={phrases} numbered />
+      </section>
     </>
   )
 }
@@ -126,7 +131,7 @@ export function SpeakingSection({ section }: { section: Section }) {
   return (
     <>
       <a href="#/speaking">← Speaking</a>
-      <h1>{lesson ? `${lesson}. ${section.title}` : section.title}</h1>
+      <StickyTitle>{lesson ? `${lesson}. ${section.title}` : section.title}</StickyTitle>
       {section.parts?.map((part) => (
         <LessonPart key={part.title} part={part} />
       ))}
