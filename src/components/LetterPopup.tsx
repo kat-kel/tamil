@@ -365,7 +365,7 @@ export function LetterPopup({ letter, onClose }: { letter: Parts; onClose: () =>
       <div ref={slide} className="compact:pb-4">
         <div className="sticky top-0 z-1 flex items-center justify-between bg-surface compact:static">
           <h2 id="letter-title" className="m-0 flex flex-wrap items-center gap-x-4 compact:pr-12">
-            <span className="text-5xl leading-normal font-normal compact:text-8xl" lang="ta">
+            <span className="text-5xl leading-normal font-normal compact:text-letter" lang="ta">
               {letter.form ? <TamilLetter form={letter.form} /> : letter.letter}
             </span>
             <span className="text-3xl text-primary compact:text-5xl" lang="ta-Latn">

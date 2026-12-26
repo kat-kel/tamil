@@ -27,6 +27,10 @@
   /* The page title, which stays at the top of the screen above the matrix's vowels. */
   --spacing-title: 3rem;
 
+  /* The letter that fills a phone's screen: smaller on a narrow phone, so the widest still fits. */
+  --text-letter: min(var(--text-8xl), 21vw);
+  --text-letter--line-height: 1;
+
   /* A narrow phone. */
   --breakpoint-xs: 24rem;
 }

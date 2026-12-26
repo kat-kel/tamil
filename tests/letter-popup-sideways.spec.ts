@@ -173,3 +173,12 @@ test('the āytham, in no column, has nothing lit', async ({ page }) => {
   await expect(map(page)).toHaveCount(13)
   await expect(lit(page)).toHaveCount(0)
 })
+
+test('the widest letter fits a narrow phone, so there is nothing to scroll sideways', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 568 })
+  await openLetter(page, 'ணௌ')
+  const extra = await popup(page).evaluate((el) => el.scrollWidth - el.clientWidth)
+  expect(extra).toBe(0)
+})
