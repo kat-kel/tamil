@@ -4,7 +4,6 @@ import {
   useRef,
   useState,
   type ComponentProps,
-  type CSSProperties,
   type ElementType,
   type ReactNode,
 } from 'react'
@@ -77,26 +76,11 @@ function useStuck<T extends Element>() {
 
 /**
  * A page title that stays at the top of the screen for as long as its parent element does, and
- * shrinks to one line while it is there. Clicking it then goes back to the top of the page.
+ * shrinks while it is there. Clicking it then goes back to the top of the page. It is as tall
+ * either way, so nothing under it moves, as long as it fits on one line, as each title does.
  */
 export function StickyTitle({ children }: { children: ReactNode }) {
   const [ref, stuck] = useStuck<HTMLHeadingElement>()
-  // How far the title reaches down the page before it shrinks: its own height, which can be more
-  // than one line, and the gap after it. While it is stuck, its bottom margin keeps it reaching as
-  // far, so the page under it doesn't move.
-  const [room, setRoom] = useState<number>()
-  useEffect(() => {
-    const title = ref.current!
-    const observer = new ResizeObserver(() => {
-      if (title.dataset.stuck) return
-      const next = title.nextElementSibling
-      const end = next ? next.getBoundingClientRect().top : title.getBoundingClientRect().bottom
-      setRoom(end - title.getBoundingClientRect().top)
-    })
-    observer.observe(title)
-    return () => observer.disconnect()
-  }, [ref])
-
   function toTop() {
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     window.scrollTo({ top: 0, behavior: still ? 'instant' : 'smooth' })
@@ -109,8 +93,7 @@ export function StickyTitle({ children }: { children: ReactNode }) {
       ref={ref}
       tabIndex={-1}
       data-stuck={stuck || undefined}
-      style={{ '--title-room': room && `${room}px` } as CSSProperties}
-      className="sticky top-0 z-2 my-4 flex min-h-title items-center bg-page transition-[font-size] focus:outline-none data-stuck:mb-[calc(var(--title-room)-var(--spacing-title))] data-stuck:h-title data-stuck:text-xl motion-reduce:transition-none"
+      className="sticky top-0 z-2 my-4 flex min-h-title items-center bg-page transition-[font-size] focus:outline-none data-stuck:h-title data-stuck:text-xl motion-reduce:transition-none"
     >
       {stuck ? (
         <button type="button" className="min-w-0 truncate text-left" onClick={toTop}>
