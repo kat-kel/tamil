@@ -90,7 +90,7 @@ export function RiverBanner() {
       >
         {/* The middle of the river, near Mettur, a little above the middle of the band. */}
         <svg
-          className="absolute top-[44%] left-1/2 w-[min(100vw,40rem)] -translate-x-1/2 -translate-y-[57%] text-muted"
+          className="absolute top-[44%] left-1/2 w-[min(100vw,40rem)] -translate-x-1/2 -translate-y-[57%] text-river-banner"
           viewBox={kaveri.viewBox}
           fill="none"
           stroke="currentColor"

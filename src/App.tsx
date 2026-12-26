@@ -164,10 +164,17 @@ export function App() {
         </nav>
       </header>
       <main className="mx-auto max-w-208 p-4">{page}</main>
-      <footer className="mx-auto max-w-208 border-t border-line p-4 text-sm text-muted">
-        © 2026 Kelly Christensen. The code is free under the{' '}
-        <a href="https://github.com/kat-kel/tamil/blob/main/LICENSE">GNU GPL v3</a>. The rivers are
-        from <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>.
+      <footer className="mx-auto flex max-w-208 flex-col gap-2 border-t border-line p-4 text-sm text-muted">
+        <span>
+          © 2026 Kelly Christensen. The code is under the{' '}
+          <a href="https://github.com/kat-kel/tamil/blob/main/LICENSE">GNU GPL v3</a>. The sketch of
+          the Kaveri river is from{' '}
+          <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>.
+        </span>
+        <span>
+          Built with open-source tools and AI-assisted coding. The Tamil-language content and
+          teaching philosophy are human made and reviewed by native speakers.
+        </span>
       </footer>
     </>
   )

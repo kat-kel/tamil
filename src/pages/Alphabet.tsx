@@ -204,8 +204,7 @@ export function Alphabet({ open, last, ...props }: Props & { open?: Parts }) {
         </a>
       </p>
       <p className="mt-10 border-t border-line pt-3 text-sm text-muted">
-        How do we estimate how common each letter is? We collected a corpus of{' '}
-        {articles.toLocaleString('en')} articles from{' '}
+        We collected a corpus of {articles.toLocaleString('en')} articles from{' '}
         <a href="https://ta.wikipedia.org/">Tamil Wikipedia</a> (ca. 25 December, 2026) and
         extracted {words.toLocaleString('en')} words. Then we counted how many words contain the
         alphabet letter and calculated the frequency.

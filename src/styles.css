@@ -13,6 +13,7 @@
   --color-line: light-dark(#cfdfd3, #2f3d33);
   --color-primary: light-dark(#136b3a, #5fd38d);
   --color-back: light-dark(#dff2e5, #225334);
+  --color-river-banner: light-dark(#488CD4, #5fd38d);
   /* Yellow is too pale for text on white: use it for fills, with on-accent text. */
   --color-accent: light-dark(#ffd52e, #ffd94a);
   --color-on-accent: #101512;
