@@ -32,3 +32,10 @@ test('the title scrolls away with the matrix', async ({ page }) => {
   await page.evaluate((end) => window.scrollTo(0, end), end)
   await expect(title).not.toBeInViewport()
 })
+
+test('clicking the stuck title goes back to the top', async ({ page }) => {
+  await page.goto('/#/alphabet')
+  await page.evaluate(() => window.scrollTo(0, 600))
+  await page.getByRole('button', { name: /back to the top/ }).click()
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(0)
+})

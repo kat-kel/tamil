@@ -1,5 +1,13 @@
 import { clsx, type ClassValue } from 'clsx'
-import type { ComponentProps, ElementType } from 'react'
+import {
+  useEffect,
+  useRef,
+  useState,
+  type ComponentProps,
+  type CSSProperties,
+  type ElementType,
+  type ReactNode,
+} from 'react'
 import { twMerge } from 'tailwind-merge'
 
 /**
@@ -45,5 +53,73 @@ export function CardGrid({
       )}
       {...props}
     />
+  )
+}
+
+/**
+ * Whether a sticky element is stuck to the top of the screen. It counts as stuck once its top edge
+ * is above the line one pixel down, which it only gets to by scrolling.
+ */
+function useStuck<T extends Element>() {
+  const ref = useRef<T>(null)
+  const [stuck, setStuck] = useState(false)
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => setStuck(entry.intersectionRatio < 1 && entry.boundingClientRect.top < 1),
+      // Both, so that a jump straight from off the screen to stuck counts too.
+      { rootMargin: '-1px 0px 0px 0px', threshold: [0, 1] },
+    )
+    observer.observe(ref.current!)
+    return () => observer.disconnect()
+  }, [])
+  return [ref, stuck] as const
+}
+
+/**
+ * A page title that stays at the top of the screen for as long as its parent element does, and
+ * shrinks to one line while it is there. Clicking it then goes back to the top of the page.
+ */
+export function StickyTitle({ children }: { children: ReactNode }) {
+  const [ref, stuck] = useStuck<HTMLHeadingElement>()
+  // How far the title reaches down the page before it shrinks: its own height, which can be more
+  // than one line, and the gap after it. While it is stuck, its bottom margin keeps it reaching as
+  // far, so the page under it doesn't move.
+  const [room, setRoom] = useState<number>()
+  useEffect(() => {
+    const title = ref.current!
+    const observer = new ResizeObserver(() => {
+      if (title.dataset.stuck) return
+      const next = title.nextElementSibling
+      const end = next ? next.getBoundingClientRect().top : title.getBoundingClientRect().bottom
+      setRoom(end - title.getBoundingClientRect().top)
+    })
+    observer.observe(title)
+    return () => observer.disconnect()
+  }, [ref])
+
+  function toTop() {
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    window.scrollTo({ top: 0, behavior: still ? 'instant' : 'smooth' })
+    // The button goes once the title is back in place, so the title keeps the keyboard focus.
+    ref.current!.focus({ preventScroll: true })
+  }
+
+  return (
+    <h1
+      ref={ref}
+      tabIndex={-1}
+      data-stuck={stuck || undefined}
+      style={{ '--title-room': room && `${room}px` } as CSSProperties}
+      className="sticky top-0 z-2 my-4 flex min-h-title items-center bg-page transition-[font-size] focus:outline-none data-stuck:mb-[calc(var(--title-room)-var(--spacing-title))] data-stuck:h-title data-stuck:text-xl motion-reduce:transition-none"
+    >
+      {stuck ? (
+        <button type="button" className="min-w-0 truncate text-left" onClick={toTop}>
+          {children}
+          <span className="sr-only">, back to the top</span>
+        </button>
+      ) : (
+        children
+      )}
+    </h1>
   )
 }
