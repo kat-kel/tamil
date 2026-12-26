@@ -18,7 +18,7 @@ test('the column titles stay at the top while their table is on the screen', asy
 
 test('each column title stays over its own column', async ({ page }) => {
   await page.evaluate(() => window.scrollTo(0, 700))
-  const cards = page.locator('[data-card]')
+  const cards = page.locator('button[aria-pressed]')
   const middle = (box: { x: number; width: number } | null) => box!.x + box!.width / 2
   // The first row of cards: here, there, which?
   for (const [i, title] of ['i-', 'a-', 'e-'].entries())

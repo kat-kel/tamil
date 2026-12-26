@@ -121,8 +121,6 @@ export function FlipCard({ front, back, size = 'card', apart }: Props) {
   return (
     <button
       type="button"
-      // A swipe across the page doesn't start on a card.
-      data-card
       className={`group perspective-midrange ${sizes[size].card}`}
       aria-pressed={flipped}
       onClick={() => setFlipped(!flipped)}
