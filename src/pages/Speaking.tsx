@@ -58,7 +58,7 @@ function Tiles({ sections, numbered }: { sections: Section[]; numbered?: boolean
     <CardGrid as="ul" className="my-4">
       {sections.map((s, i) => (
         <li key={s.id}>
-          <a className={tile} href={`#/speaking/${s.id}`} data-card>
+          <a className={tile} href={`#/speaking/${s.id}`}>
             <span className="text-lg font-semibold">
               {numbered ? `${i + 1}. ${s.title}` : s.title}
             </span>

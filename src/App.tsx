@@ -74,9 +74,10 @@ function slideTo(page: string, way: 'left' | 'right') {
 
 /**
  * Swiping across a page goes to the page beside it, as a finger moves a page in a book: a finger
- * going left brings in the page on the right. Where there is no page that way, nothing happens. A
- * swipe that starts on a card or the matrix is theirs, and so is one in a letter, which has swipes
- * of its own. The listeners are passive, so scrolling never waits for them.
+ * going left brings in the page on the right. Where there is no page that way, nothing happens. It
+ * works anywhere on the page, cards too, as a swipe that goes across doesn't turn a card. What
+ * slides across by itself has the swipe first, as on a phone: the matrix, and a letter open over
+ * it. The listeners are passive, so scrolling never waits for them.
  */
 function useSwipeBetweenPages({ left, right }: { left?: string; right?: string }) {
   useEffect(() => {
@@ -84,7 +85,7 @@ function useSwipeBetweenPages({ left, right }: { left?: string; right?: string }
     const onStart = (e: TouchEvent) => {
       // Zoomed in, a finger moves around the page instead.
       const zoomed = (visualViewport?.scale ?? 1) > 1.01
-      const taken = (e.target as Element).closest('[data-card], #matrix, #letter-popup')
+      const taken = (e.target as Element).closest('#matrix, #letter-popup')
       start = e.touches.length === 1 && !zoomed && !taken ? e.touches[0] : undefined
     }
     const onEnd = (e: TouchEvent) => {

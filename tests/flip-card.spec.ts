@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 
-const card = (page: Page) => page.locator('[data-card]').first()
+const card = (page: Page) => page.locator('button[aria-pressed]').first()
 const side = (page: Page, i: number) => card(page).locator('> span > span').nth(i)
 
 test.beforeEach(async ({ page }) => {
@@ -36,6 +36,6 @@ test('every card on a page starts on Tamil, so there is nothing to turn to Tamil
 
 test('a question to answer starts on the question, not its answers', async ({ page }) => {
   await page.goto('/#/speaking/whose')
-  const reply = page.locator('[data-card]').last()
+  const reply = page.locator('button[aria-pressed]').last()
   await expect(reply).toHaveAttribute('aria-pressed', 'false')
 })

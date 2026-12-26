@@ -82,19 +82,25 @@ test('there is nothing further left than Speaking, or right than Reading', async
   await expect(page).toHaveURL(/#\/speaking$/)
 })
 
-test('a swipe on a card is the card’s', async ({ page }) => {
+test('a swipe on a card goes to the page beside it, and doesn’t turn the card', async ({
+  page,
+}) => {
   await page.goto('/#/speaking/wanting')
-  const card = page.locator('[data-card]').first()
+  const card = page.locator('button[aria-pressed]').first()
+  const turned = await card.getAttribute('aria-pressed')
   await swipeOn(page, card, -200)
-  await page.waitForTimeout(400)
-  await expect(page).toHaveURL(/#\/speaking\/wanting$/)
+  await expect(page).toHaveURL(/#\/speaking\/there-is$/)
+  await page.goBack()
+  await expect(page.locator('button[aria-pressed]').first()).toHaveAttribute(
+    'aria-pressed',
+    turned!,
+  )
 
+  // A tile on the Speaking home page too.
   await page.goto('/#/speaking')
-  await swipeOn(page, page.locator('[data-card]').first(), -200)
-  await page.waitForTimeout(400)
-  await expect(page).toHaveURL(/#\/speaking$/)
+  await swipeOn(page, page.getByRole('link', { name: /Pointing and asking/ }), -200)
+  await expect(page).toHaveURL(/#\/alphabet$/)
 })
-
 test('a swipe on the matrix slides the matrix, not the page', async ({ page }) => {
   await page.goto('/#/alphabet')
   const letters = page.locator('#matrix-letters')
