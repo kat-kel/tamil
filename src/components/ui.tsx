@@ -8,6 +8,7 @@ import {
   type ReactNode,
 } from 'react'
 import { twMerge } from 'tailwind-merge'
+import * as kaveri from '../data/kaveri'
 
 /**
  * A big number, rounded for people to read: 24.4 is “24”, 276,576 is “280,000” and 4.6 is “5”.
@@ -75,41 +76,37 @@ function useStuck<T extends Element>() {
 }
 
 /**
- * A tall band at the top of a home page, from one side of the screen to the other, that fades in
- * and out above and below. In it is a sketch of the Kaveri, from Talakaveri in the Western Ghats
- * to the Bay of Bengal, with the Kollidam branching off it at Srirangam. It goes first in an
- * element that is `relative`, before the page's title, and makes room above the title for itself.
+ * A tall band at the top of a home page, from one side of the screen to just beyond the other, that
+ * fades in and out above and below. Under it, faded, is the Kaveri with every river that flows
+ * into it, from the Western Ghats to its delta on the Bay of Bengal, as OpenStreetMap has them. It
+ * goes first in an element that is `relative`, before the page's title, and makes room for itself.
  */
 export function RiverBanner() {
   return (
     <>
       <div
         aria-hidden
-        className="pointer-events-none absolute -top-4 left-1/2 -z-1 h-48 w-[calc(100vw+2rem)] -translate-x-1/2 bg-muted/8 mask-[linear-gradient(transparent,black_30%,black_70%,transparent)] text-muted"
+        className="pointer-events-none absolute -top-4 left-1/2 -z-1 h-72 w-[calc(100vw+2rem)] -translate-x-1/2 overflow-hidden mask-[linear-gradient(transparent,black_15%,black_75%,transparent)]"
       >
+        {/* The middle of the river, near Mettur, a little above the middle of the band. */}
         <svg
-          className="size-full"
-          viewBox="-40 -60 1080 620"
-          preserveAspectRatio="none"
+          className="absolute top-[44%] left-1/2 w-[min(100vw,40rem)] -translate-x-1/2 -translate-y-[57%] text-muted"
+          viewBox={kaveri.viewBox}
           fill="none"
           stroke="currentColor"
           strokeLinecap="round"
           strokeLinejoin="round"
         >
-          <path vectorEffect="non-scaling-stroke" strokeWidth={2} d={KAVERI} />
-          <path vectorEffect="non-scaling-stroke" strokeWidth={1.25} d={KOLLIDAM} />
+          <path vectorEffect="non-scaling-stroke" strokeWidth={2} d={kaveri.main} />
+          <path vectorEffect="non-scaling-stroke" strokeWidth={1.25} d={kaveri.named} />
+          <path vectorEffect="non-scaling-stroke" strokeWidth={0.75} d={kaveri.minor} />
         </svg>
+        <div className="absolute inset-0 bg-surface/55" />
       </div>
-      <div className="h-16" />
+      <div className="h-36" />
     </>
   )
 }
-
-// Traced from the map, west to east: 1000 across is 4.55° of longitude, 400 down is 1.85° of latitude.
-const KAVERI =
-  'M20 45C21 46 22 51 29 50C35 49 47 41 57 39C68 37 81 39 92 37C103 35 113 31 123 28C133 25 141 17 154 17C166 17 181 25 198 28C215 31 243 35 257 37C271 39 271 37 281 41C292 45 306 50 319 58C332 66 347 87 358 89C370 90 379 69 389 67C399 65 408 77 418 78C427 79 435 69 446 71C457 74 471 88 484 93C496 98 516 96 523 104C530 112 527 129 527 141C528 152 530 160 527 173C525 186 519 204 514 216C510 229 501 239 501 249C501 258 505 262 514 275C523 287 541 314 554 324C566 335 575 335 589 339C603 344 624 350 637 352C651 355 656 353 668 357C680 360 695 370 708 374C721 378 730 379 747 378C765 378 792 376 813 372C834 368 855 363 875 355C895 347 917 331 934 324C951 318 971 317 978 316'
-const KOLLIDAM =
-  'M708 374C711 373 718 371 730 368C742 364 763 360 780 352C798 345 815 334 835 324C855 314 878 302 901 292C924 282 962 268 974 264'
 
 /**
  * A page title that stays at the top of the screen for as long as its parent element does, and

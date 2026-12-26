@@ -166,7 +166,8 @@ export function App() {
       <main className="mx-auto max-w-208 p-4">{page}</main>
       <footer className="mx-auto max-w-208 border-t border-line p-4 text-sm text-muted">
         © 2026 Kelly Christensen. The code is free under the{' '}
-        <a href="https://github.com/kat-kel/tamil/blob/main/LICENSE">GNU GPL v3</a>.
+        <a href="https://github.com/kat-kel/tamil/blob/main/LICENSE">GNU GPL v3</a>. The rivers are
+        from <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>.
       </footer>
     </>
   )
