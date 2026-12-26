@@ -1,21 +1,7 @@
 # How to edit this page: see README.md in the content folder.
 
 title: Asking yes or no
-summary: -ā?
-
-how it works:
-  - >-
-    Add -ā to turn a word or a whole sentence into a yes/no question. The order of the
-    words stays the same.
-  - >-
-    It goes on the end of the last word: unakku kāpi vēnum → unakku kāpi vēnumā?
-  - >-
-    Tamil does not like two vowels in a row, so a y or a v steps in between them:
-    kāpi-y-ā, ammā-v-ā.
-  - >-
-    A light u at the end usually drops instead: enakku → enakkā. The short words idu and
-    adu keep theirs and take v.
-  - "Words that hide an l get it back: avanga → avangalā?"
+subtitle: -ā?
 
 tables:
   - columns:

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, type MouseEvent } from 'react'
 import { AlphabetMatrix, centreOn } from '../components/AlphabetMatrix'
 import { LetterPopup } from '../components/LetterPopup'
 import { Button } from '../components/ui'
-import { AYTHAM, isLetterLink, letterLink, roots, type Parts } from '../data/alphabet'
+import { AYTHAM, isLetterLink, letterLink, type Parts } from '../data/alphabet'
 import { articles, words } from '../data/frequency'
 import { lettersOf, sounds } from '../data/translit'
 
@@ -102,9 +102,7 @@ function useLetters(open?: Parts) {
     else if (last.current) {
       // The popup had the keyboard focus, so give it back to the letter that opened it.
       const cell = document.querySelector<HTMLElement>(`main a[href="${letterLink(last.current)}"]`)
-      // Another group may have been picked since.
-      const back = cell ?? document.querySelector<HTMLElement>('#matrix')
-      back?.focus({ preventScroll: true })
+      cell?.focus({ preventScroll: true })
       // Going back a step may have put the page where it was before the letter was opened, which can
       // be far from a letter reached with the arrow keys.
       if (cell) {
@@ -137,8 +135,9 @@ function useLetters(open?: Parts) {
       const row = cell?.closest('tr')
       // The āytham is not in the matrix, so there is nowhere to step from.
       if (!cell || !row) return
-      const next =
-        row.closest('table')!.rows[row.rowIndex + step[1]]?.cells[cell.cellIndex + step[0]]
+      // The vowels are in a table of their own, so the rows are counted across both.
+      const rows = [...document.querySelectorAll<HTMLTableRowElement>('#matrix tr')]
+      const next = rows[rows.indexOf(row) + step[1]]?.cells[cell.cellIndex + step[0]]
       const link = next?.querySelector('a')
       if (!link) return
       e.preventDefault()
@@ -182,12 +181,7 @@ export function Alphabet({ open, ...props }: Props & { open?: Parts }) {
       </div>
       <div onClick={onClick}>
         <div className="roomy:flex roomy:items-start roomy:gap-4">
-          <AlphabetMatrix
-            roots={roots}
-            showLatin={props.showLatin}
-            heat={props.showHeat}
-            open={open?.letter}
-          />
+          <AlphabetMatrix showLatin={props.showLatin} heat={props.showHeat} open={open?.letter} />
           {open && <LetterPopup letter={open} onClose={close} />}
         </div>
         <h2>The dot (puḷḷi)</h2>

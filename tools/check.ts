@@ -17,7 +17,7 @@ function report(name: string, messages: string[]) {
   for (const message of messages) console.error(`  ${message}`)
 }
 
-for (const folder of ['lessons', 'patterns']) {
+for (const folder of ['building_blocks', 'phrases']) {
   for (const name of readdirSync(join(root, folder)).sort()) {
     if (name.startsWith('.')) continue
     const label = `content/${folder}/${name}`

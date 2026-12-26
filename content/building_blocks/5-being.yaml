@@ -1,35 +1,12 @@
 # How to edit this page: see README.md in the content folder.
 
 title: Two kinds of “is”
-summary: irukku for where or how, ākkum for what
-
-how it works:
-  - >-
-    English uses “is” for two different jobs. Tamil keeps them apart, so ask yourself: am
-    I saying where or how something is, or what it is?
-  - >-
-    Where or how it is, or that it exists: irukku. It is a full verb, so it takes the same
-    endings as “go”: pōrēn, irukkēn; pōra, irukka. Things take -u: irukku.
-  - >-
-    So “how are you?” is eppaḍi irukka?, and “I’m fine” is nallā irukkēn. To several
-    people, or to someone older, ask eppaḍi irukkīnga?
-  - >-
-    What or who it is: ākkum. It goes last, as verbs do, but it never changes for the
-    person: idu kāpi ākkum, “this is coffee”.
-  - >-
-    You can also leave ākkum out: idu kāpi. ākkum is typical of Tamil speakers from
-    Kerala; in Tamil Nadu the short way is usual, and the lessons use it.
-  - >-
-    āma, “yes”, goes back to the same old root as ākkum. It first meant “it is so”.
-  - >-
-    Both kinds share one opposite, ille: inga ille, “it’s not here”; idu kāpi ille, “this
-    is not coffee”.
+subtitle: irukku for where or how, ākkum for what
 
 tables:
   - title: Where or how, or what?
     rule: >-
-      Read across: the same thing, with each kind of “is”. irukku says where or how it is.
-      ākkum says what it is.
+      irukku says where or how something is. ākkum says what it is.
     columns:
       - title: irukku
         hint: where or how
@@ -63,8 +40,8 @@ tables:
 
   - title: "irukku: where or how"
     rule: >-
-      Read down: the verb is always irukk-, and the ending tells you who. Read across:
-      before -ā, the same hidden sounds come back as in “People and verb endings”.
+      The verb is always irukk-, and the ending tells you who. Before -ā, the same hidden
+      sounds come back as in “People and verb endings”.
     row labels: left
     columns:
       - title: irukk-
@@ -153,9 +130,9 @@ tables:
 
   - title: "ākkum: what it is"
     rule: >-
-      Put ākkum last, after what the thing is. It stays the same for everyone. Read
-      across: leave it out for the short way, with the same meaning. For a question or a
-      “not”, use the short way: idu kāpiyā?, idu kāpi ille.
+      Put ākkum last, after what the thing is. It stays the same for everyone. You
+      can leave it out, with the same meaning. For a question or a “not”, always leave it
+      out: idu kāpiyā?, idu kāpi ille.
     columns:
       - title: ākkum
         hint: the full way

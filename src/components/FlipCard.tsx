@@ -1,33 +1,44 @@
-import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react'
+import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
 import { Button } from './ui'
 
-type TurnBack = () => void
+/** The last button pressed, which every card on the page follows. */
+const TurnAll = createContext<{ flipped: boolean } | undefined>(undefined)
 
-/** Lists a card as turned over. Returns a function that takes it off the list. */
-const TurnedCards = createContext<(turnBack: TurnBack) => () => void>(() => () => {})
+type TurnButtonProps = { label: string; onClick: () => void; children: ReactNode }
 
-/** A page of flip cards, with a floating button that turns them all back, in every deck at once. */
+/** A floating button, with a tooltip above it that shows on hover or keyboard focus. */
+const TurnButton = ({ label, onClick, children }: TurnButtonProps) => (
+  <Button
+    look="accent"
+    className="group relative min-h-11 rounded-full shadow-md"
+    aria-label={label}
+    onClick={onClick}
+  >
+    {children}
+    <span className="pointer-events-none absolute right-0 bottom-full mb-2 hidden rounded-md bg-ink px-2 py-1 text-sm font-normal whitespace-nowrap text-page group-hover:block group-focus-visible:block">
+      {label}
+    </span>
+  </Button>
+)
+
+/** A page of flip cards, with floating buttons that turn them all to one language, in every deck. */
 export function CardPage({ children }: { children: ReactNode }) {
-  const [turned, setTurned] = useState<TurnBack[]>([])
-  const addTurned = useCallback((turnBack: TurnBack) => {
-    setTurned((all) => [...all, turnBack])
-    return () => setTurned((all) => all.filter((other) => other !== turnBack))
-  }, [])
+  // A new object for each press, so that pressing the same button again still turns the cards.
+  const [turn, setTurn] = useState<{ flipped: boolean }>()
 
   return (
-    <TurnedCards value={addTurned}>
-      {/* Room to scroll the last link clear of the floating button. */}
+    <TurnAll value={turn}>
+      {/* Room to scroll the last link clear of the floating buttons. */}
       <div className="pb-16">{children}</div>
-      {turned.length > 0 && (
-        <Button
-          look="accent"
-          className="fixed right-4 bottom-4 z-2 min-h-11 rounded-full shadow-md"
-          onClick={() => turned.forEach((turnBack) => turnBack())}
-        >
-          Turn all cards back
-        </Button>
-      )}
-    </TurnedCards>
+      <div className="fixed right-4 bottom-4 z-2 flex gap-2">
+        <TurnButton label="All to English" onClick={() => setTurn({ flipped: false })}>
+          A
+        </TurnButton>
+        <TurnButton label="All to Tamil" onClick={() => setTurn({ flipped: true })}>
+          <span lang="ta">அ</span>
+        </TurnButton>
+      </div>
+    </TurnAll>
   )
 }
 
@@ -47,19 +58,20 @@ type Props = {
   front: ReactNode
   back: ReactNode
   size?: Size
+  /** Leaves the card out of the buttons that turn them all. */
+  apart?: boolean
 }
 
 const face =
-  'col-start-1 row-start-1 flex flex-col items-center justify-center gap-1.5 rounded-xl border border-line bg-surface backface-hidden'
+  'col-start-1 row-start-1 flex flex-col items-center justify-center gap-1.5 rounded-xl border border-line backface-hidden'
 
-export function FlipCard({ front, back, size = 'card' }: Props) {
+export function FlipCard({ front, back, size = 'card', apart }: Props) {
   const [flipped, setFlipped] = useState(false)
-  const addTurned = useContext(TurnedCards)
+  const turn = useContext(TurnAll)
 
-  // Also takes the card off the list when it leaves the page, such as when its deck is shuffled.
   useEffect(() => {
-    if (flipped) return addTurned(() => setFlipped(false))
-  }, [flipped, addTurned])
+    if (turn && !apart) setFlipped(turn.flipped)
+  }, [turn, apart])
 
   return (
     <button
@@ -70,7 +82,7 @@ export function FlipCard({ front, back, size = 'card' }: Props) {
     >
       {/* Both faces share one grid cell, so the card is as tall as the taller face. */}
       <span className="grid h-full transition-transform duration-400 ease-in-out transform-3d group-aria-pressed:rotate-y-180 motion-reduce:transition-none">
-        <span className={`${face} ${sizes[size].face}`} aria-hidden={flipped}>
+        <span className={`${face} ${sizes[size].face} bg-surface`} aria-hidden={flipped}>
           {front}
         </span>
         <span className={`${face} ${sizes[size].face} rotate-y-180 bg-back`} aria-hidden={!flipped}>

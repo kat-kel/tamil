@@ -1,4 +1,4 @@
-// Loads the Phrases pages from the YAML files in content/. To change a card, edit those.
+// Loads the Speaking pages from the YAML files in content/. To change a card, edit those.
 // tools/content.ts checks each file and turns it into a Section.
 
 import type { Section } from './cards'
@@ -12,11 +12,11 @@ const inOrder = (files: Record<string, Section>): Section[] =>
     .map(([, section]) => section)
 
 /** In teaching order: each lesson only relies on the ones before it. */
-export const lessons = inOrder(
-  import.meta.glob('/content/lessons/*.yaml', { eager: true, import: 'default' }),
+export const phrases = inOrder(
+  import.meta.glob('/content/phrases/*.yaml', { eager: true, import: 'default' }),
 )
 
 /** Reference pages that show a whole pattern side by side. */
-export const patterns = inOrder(
-  import.meta.glob('/content/patterns/*.yaml', { eager: true, import: 'default' }),
+export const buildingBlocks = inOrder(
+  import.meta.glob('/content/building_blocks/*.yaml', { eager: true, import: 'default' }),
 )

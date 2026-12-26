@@ -1,9 +1,9 @@
-# Editing the lessons and patterns
+# Editing the building blocks and phrases
 
 Each file in these folders is one page of the app, and `alphabet.yaml` is about the Tamil letters. You can change the words, sentences and explanations without touching any code.
 
-- `lessons/` has the lessons, such as `3-wanting.yaml`.
-- `patterns/` has the Patterns pages.
+- `building_blocks/` has the Building Blocks pages, such as `2-questions.yaml`.
+- `phrases/` has the Phrases lessons, such as `3-wanting.yaml`.
 - `alphabet.yaml` has words for each letter.
 
 The number at the start of a file name sets the page's place in the list.
@@ -45,23 +45,23 @@ The app updates a few minutes later. If there is a mistake in the file, the app 
 
 Only use hyphens in the Tamil when the card has a `meaning`.
 
-## Lessons
+## Phrases
 
 A lesson is made of `parts`, and then `replies`. Each part has:
 
 | Label | What it is |
 |---|---|
 | `rule` | The explanation at the top. |
-| `see also` | The Patterns page to link to: its file name without the number and `.yaml`. |
+| `see also` | The Building Blocks page to link to: its file name without the number and `.yaml`. |
 | `table of new words`, `new words` | The words this part introduces. Both are optional. |
 | `build` | A sentence built up step by step. `change` says what is new in each step. |
 | `sentences` | More practice cards. |
 
 Each of the `replies` is a question in Tamil, its English, and one or more `answers`.
 
-## Patterns
+## Building blocks
 
-A pattern has `how it works` (the explanations) and one or more `tables`. In a table:
+A building block has one or more `tables`. If there are several, each has a `title` and a `rule`. In a table:
 
 - `columns` are the headings across the top.
 - Each of the `rows` holds its `cards`, in the same order as the columns.

@@ -5,7 +5,6 @@ import { readdirSync } from 'node:fs'
 import { basename, dirname, join } from 'node:path'
 import {
   cardKey,
-  unique,
   type Card,
   type Part,
   type Reply,
@@ -15,14 +14,14 @@ import {
 } from '../src/data/cards.ts'
 import { openYaml, type Fields, type Path } from './reader.ts'
 
-export const contentFile = /[\\/]content[\\/](lessons|patterns)[\\/][^\\/]+\.yaml$/
+export const contentFile = /[\\/]content[\\/](building_blocks|phrases)[\\/][^\\/]+\.yaml$/
 const fileName = /^\d+-([a-z][a-z-]*)\.yaml$/
 
 /** “3-wanting.yaml” is the page “wanting”. */
 export const pageId = (file: string) => basename(file).match(fileName)?.[1]
 
-const patternIds = (file: string) =>
-  readdirSync(join(dirname(dirname(file)), 'patterns')).flatMap((name) => pageId(name) ?? [])
+const buildingBlockIds = (file: string) =>
+  readdirSync(join(dirname(dirname(file)), 'building_blocks')).flatMap((name) => pageId(name) ?? [])
 
 export function readPage(file: string, text: string): { section?: Section; problems: string[] } {
   const yaml = openYaml(text)
@@ -129,10 +128,10 @@ export function readPage(file: string, text: string): { section?: Section; probl
     const setPath = [...path, 'table of new words']
     const set = from['table of new words']
     const seeAlso = maybe(from, 'see also', path)
-    if (seeAlso && !patternIds(file).includes(seeAlso)) {
+    if (seeAlso && !buildingBlockIds(file).includes(seeAlso)) {
       problem(
         [...path, 'see also'],
-        `there is no pattern called “${seeAlso}”. Use one of: ${patternIds(file).join(', ')}.`,
+        `there is no building block called “${seeAlso}”. Use one of: ${buildingBlockIds(file).join(', ')}.`,
       )
     }
     return {
@@ -163,22 +162,19 @@ export function readPage(file: string, text: string): { section?: Section; probl
   }
 
   function lesson(id: string): Section {
-    const from = fields(contents, [], ['title', 'summary', 'parts'], ['replies'])
+    const from = fields(contents, [], ['title', 'subtitle', 'parts'], ['replies'])
     const parts = list(from, 'parts', [], part)
     return {
       id,
       title: words(from, 'title', []),
-      pattern: words(from, 'summary', []),
+      subtitle: words(from, 'subtitle', []),
       parts,
       ...('replies' in from && { replies: list(from, 'replies', [], reply) }),
-      cards: unique(
-        parts.flatMap((p) => [...(p.set?.cards ?? []), ...(p.words ?? []), ...p.build, ...p.cards]),
-      ),
     }
   }
 
-  function pattern(id: string): Section {
-    const from = fields(contents, [], ['title', 'summary', 'how it works', 'tables'])
+  function buildingBlock(id: string): Section {
+    const from = fields(contents, [], ['title', 'subtitle', 'tables'])
     const count = Array.isArray(from.tables) ? from.tables.length : 0
     const named = count > 1 ? ['title', 'rule'] : []
     const sets = list(from, 'tables', [], (value, at) => {
@@ -188,14 +184,11 @@ export function readPage(file: string, text: string): { section?: Section; probl
     const page = {
       id,
       title: words(from, 'title', []),
-      pattern: words(from, 'summary', []),
-      help: list(from, 'how it works', [], (line, at) => words({ line }, 'line', at)),
+      subtitle: words(from, 'subtitle', []),
     }
-    if (sets.length !== 1) {
-      return { ...page, sets, cards: unique(sets.flatMap((set) => set.cards)) }
-    }
-    const { title: _title, rule: _rule, cards, ...only } = sets[0]
-    return { ...page, table: only, cards }
+    if (sets.length !== 1) return { ...page, sets }
+    const { title: _title, rule: _rule, ...only } = sets[0]
+    return { ...page, table: only }
   }
 
   const id = pageId(file)
@@ -204,7 +197,7 @@ export function readPage(file: string, text: string): { section?: Section; probl
       problems: ['The file name should be a number, a dash and a name in small letters, such as 3-wanting.yaml.'],
     }
   }
-  const section = basename(dirname(file)) === 'lessons' ? lesson(id) : pattern(id)
+  const section = basename(dirname(file)) === 'phrases' ? lesson(id) : buildingBlock(id)
   const problems = yaml.problems()
   return problems.length > 0 ? { problems } : { section, problems }
 }

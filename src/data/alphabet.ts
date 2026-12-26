@@ -47,12 +47,7 @@ export const consonants: Letter[] = [
   l('ன', 'ṉa'),
 ]
 
-export const grantha: Letter[] = [
-  l('ஜ', 'ja'),
-  l('ஷ', 'ṣa'),
-  l('ஸ', 'sa'),
-  l('ஹ', 'ha'),
-]
+const grantha: Letter[] = [l('ஜ', 'ja'), l('ஷ', 'ṣa'), l('ஸ', 'sa'), l('ஹ', 'ha')]
 
 /** Vowel signs attached to a consonant. The empty sign is the built-in "a". */
 export const signs: [sign: string, vowel: string][] = [
@@ -72,21 +67,6 @@ export const signs: [sign: string, vowel: string][] = [
 
 /** The letters that change shape to show which vowel follows them. */
 export const roots: Letter[] = [...consonants, ...grantha]
-
-export type RootGroup = {
-  name: string
-  roots: Letter[]
-}
-
-const among = (letters: string) => roots.filter(({ letter }) => letters.includes(letter))
-
-/** The three groups that Tamil grammar sorts the roots into, and the letters added later. */
-export const rootGroups: RootGroup[] = [
-  { name: 'Hard', roots: among('கசடதபற') },
-  { name: 'Soft', roots: among('ஙஞணநமன') },
-  { name: 'Medium', roots: among('யரலவழள') },
-  { name: 'Sanskrit', roots: grantha },
-]
 
 export const PULLI = '்'
 

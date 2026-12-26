@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
 import { CardPage } from './components/FlipCard'
 import { findLetter } from './data/alphabet'
-import { lessons, patterns } from './data/phrases'
+import { phrases, buildingBlocks } from './data/speaking'
 import { Alphabet } from './pages/Alphabet'
-import { MixedReview, PhraseSection, PhrasesHome } from './pages/Phrases'
+import { SpeakingSection, SpeakingHome } from './pages/Speaking'
 
 const parts = (hash: string) => hash.replace(/^#\/?/, '').split('/')
 
@@ -41,13 +41,12 @@ const navLink =
 
 export function App() {
   const path = useRoute()
-  const [side, id, upTo] = path
+  const [side, id] = path
   // Kept here so the choices are still made after leaving the alphabet and coming back.
   const [showLatin, setShowLatin] = useState(true)
   const [showHeat, setShowHeat] = useState(true)
   const alphabet = side === 'alphabet'
-  const section = [...lessons, ...patterns].find((s) => s.id === id)
-  const mix = id === 'mix' ? (lessons[Number(upTo) - 1] ? Number(upTo) : lessons.length) : 0
+  const section = [...phrases, ...buildingBlocks].find((s) => s.id === id)
 
   let page
   if (alphabet)
@@ -60,8 +59,14 @@ export function App() {
         onShowHeat={setShowHeat}
       />
     )
-  else if (mix) page = <MixedReview key={mix} upTo={mix} />
-  else page = section ? <PhraseSection key={section.id} section={section} /> : <PhrasesHome />
+  else if (section)
+    page = (
+      // The key starts each section afresh, with its cards on the front.
+      <CardPage key={section.id}>
+        <SpeakingSection section={section} />
+      </CardPage>
+    )
+  else page = <SpeakingHome />
 
   return (
     <>
@@ -70,7 +75,7 @@ export function App() {
           Learn Tamil
         </a>
         <nav className="flex gap-2">
-          <a className={navLink} href="#/phrases" aria-current={alphabet ? undefined : 'page'}>
+          <a className={navLink} href="#/speaking" aria-current={alphabet ? undefined : 'page'}>
             Speaking
           </a>
           <a className={navLink} href="#/alphabet" aria-current={alphabet ? 'page' : undefined}>
@@ -78,7 +83,7 @@ export function App() {
           </a>
         </nav>
       </header>
-      <main className="mx-auto max-w-208 p-4">{alphabet ? page : <CardPage>{page}</CardPage>}</main>
+      <main className="mx-auto max-w-208 p-4">{page}</main>
     </>
   )
 }

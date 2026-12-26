@@ -1,4 +1,4 @@
-// The shape of a Phrases page. The words themselves are in the YAML files in content/.
+// The shape of a Speaking page. The words themselves are in the YAML files in content/.
 
 export type Card = {
   en: string
@@ -36,35 +36,26 @@ export type Part = {
   words?: Card[]
   build: Step[]
   cards: Card[]
-  /** The id of the Patterns page that shows this rule in full. */
+  /** The id of the Building Blocks page that shows this rule in full. */
   seeAlso?: string
 }
 
-/** One of several tables on a Patterns page. */
-export type PatternSet = Table & { title: string; rule: string; cards: Card[] }
+/** One of several tables on a Building Blocks page. */
+export type TitledTable = Table & { title: string; rule: string; cards: Card[] }
 
 export type Section = {
   id: string
   title: string
-  /** Short summary of what the section practises, shown on its tile. */
-  pattern: string
-  /** Every card in the section. Lessons fill this in from their parts. */
-  cards: Card[]
-  /** Patterns only: shown under "How it works" at the top. */
-  help?: string[]
-  /** Patterns only. */
-  table?: Table
-  /** Patterns only: several tables, instead of one. */
-  sets?: PatternSet[]
-  /** Lessons only: the lesson, split up by rule. */
+  /** Says what the section practises. Shown on its tile. */
+  subtitle: string
+  /** Building Blocks only. */
+  table?: Table & { cards: Card[] }
+  /** Building Blocks only: several tables, instead of one. */
+  sets?: TitledTable[]
+  /** Phrases only: the lesson, split up by rule. */
   parts?: Part[]
-  /** Lessons only: question-and-reply cards, at the end. */
+  /** Phrases only: question-and-reply cards, at the end. */
   replies?: Reply[]
 }
 
 export const cardKey = (card: Card) => `${card.en}|${card.ta}`
-
-/** Drops repeats, such as a build step that carries over from one part to the next. */
-export const unique = (cards: Card[]): Card[] => [
-  ...new Map(cards.map((card) => [cardKey(card), card])).values(),
-]

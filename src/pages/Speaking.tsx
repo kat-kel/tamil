@@ -1,0 +1,158 @@
+import { Deck, type DeckCard } from '../components/Deck'
+import { FlipCard } from '../components/FlipCard'
+import { Gloss } from '../components/Gloss'
+import { CardGrid } from '../components/ui'
+import {
+  cardKey,
+  phrases,
+  buildingBlocks,
+  type Card,
+  type Part,
+  type Reply,
+  type Section,
+} from '../data/speaking'
+
+const Tamil = ({ children }: { children: string }) => (
+  <span className="font-semibold" lang="ta-Latn">
+    {children}
+  </span>
+)
+
+/** English on the front, and Tamil on the back. */
+function toDeck(cards: Card[]): DeckCard[] {
+  return cards.map((card) => ({
+    key: cardKey(card),
+    front: <span className="font-semibold">{card.en}</span>,
+    back: (
+      <>
+        {card.gloss ? <Gloss {...card.gloss} /> : <Tamil>{card.ta}</Tamil>}
+        {card.note && <span className="text-sm text-muted">{card.note}</span>}
+      </>
+    ),
+  }))
+}
+
+function toReplyDeck(replies: Reply[]): DeckCard[] {
+  return replies.map(({ ask, answers }) => ({
+    key: ask.ta,
+    front: <Tamil>{ask.ta}</Tamil>,
+    back: (
+      <>
+        <span className="text-sm text-muted">{ask.en}</span>
+        {answers.map((answer) => (
+          <span key={answer.ta} className="flex flex-col items-center">
+            <Tamil>{answer.ta}</Tamil>
+            <span className="text-sm text-muted">{answer.en}</span>
+          </span>
+        ))}
+      </>
+    ),
+  }))
+}
+
+const tile =
+  'flex h-full flex-col rounded-xl border border-line bg-surface p-4 text-ink no-underline hover:border-primary'
+
+function Tiles({ sections, numbered }: { sections: Section[]; numbered?: boolean }) {
+  return (
+    <CardGrid as="ul" className="my-4">
+      {sections.map((s, i) => (
+        <li key={s.id}>
+          <a className={tile} href={`#/speaking/${s.id}`}>
+            <span className="text-lg font-semibold">
+              {numbered ? `${i + 1}. ${s.title}` : s.title}
+            </span>
+            <span className="text-sm text-muted">{s.subtitle}</span>
+          </a>
+        </li>
+      ))}
+    </CardGrid>
+  )
+}
+
+export function SpeakingHome() {
+  return (
+    <>
+      <h1>Building Blocks</h1>
+      <Tiles sections={buildingBlocks} />
+      <h1>Phrases</h1>
+      <Tiles sections={phrases} numbered />
+    </>
+  )
+}
+
+const subheading = 'mt-6 mb-2 text-base font-bold'
+
+function LessonPart({ part }: { part: Part }) {
+  const block = buildingBlocks.find((p) => p.id === part.seeAlso)
+  const steps = toDeck(part.build)
+
+  return (
+    <section className="mt-8 border-t border-line">
+      <h2 className="mt-5 text-xl">{part.title}</h2>
+      <p>{part.rule}</p>
+      {block && (
+        <p>
+          <a href={`#/speaking/${block.id}`}>See the whole pattern: {block.title}</a>
+        </p>
+      )}
+      {(part.set || part.words) && <h3 className={subheading}>New words</h3>}
+      {part.set && <Deck cards={toDeck(part.set.cards)} table={part.set} />}
+      {part.words && (
+        <div className={part.set ? 'mt-3' : undefined}>
+          <Deck cards={toDeck(part.words)} />
+        </div>
+      )}
+      <h3 className={subheading}>Build it up</h3>
+      <ol className="m-0 grid max-w-lg list-decimal gap-3 pl-6">
+        {steps.map((step, i) => (
+          <li key={step.key}>
+            <span className="text-sm text-muted">{part.build[i].change}</span>
+            <FlipCard front={step.front} back={step.back} size="build" />
+          </li>
+        ))}
+      </ol>
+      <h3 className={subheading}>Sentences</h3>
+      <Deck cards={toDeck(part.cards)} />
+    </section>
+  )
+}
+
+export function SpeakingSection({ section }: { section: Section }) {
+  const lesson = phrases.indexOf(section) + 1 // 0 for a building block
+  const siblings = lesson ? phrases : buildingBlocks
+  const next = siblings[siblings.indexOf(section) + 1]
+
+  return (
+    <>
+      <a href="#/speaking">← Speaking</a>
+      <h1>{lesson ? `${lesson}. ${section.title}` : section.title}</h1>
+      {section.parts?.map((part) => (
+        <LessonPart key={part.title} part={part} />
+      ))}
+      {section.sets?.map((set) => (
+        <section key={set.title} className="mt-8 border-t border-line">
+          <h2 className="mt-5 text-xl">{set.title}</h2>
+          <p>{set.rule}</p>
+          <Deck cards={toDeck(set.cards)} table={set} />
+        </section>
+      ))}
+      {section.table && <Deck cards={toDeck(section.table.cards)} table={section.table} />}
+      {section.replies && (
+        <>
+          <h2>Your turn to answer</h2>
+          <p className="mt-0 text-sm text-muted">
+            Someone asks you this. Reply out loud, then turn the card over to see natural answers.
+          </p>
+          {/* These have Tamil on both sides, so turning them all to one language makes no sense. */}
+          <Deck cards={toReplyDeck(section.replies)} apart />
+        </>
+      )}
+      {next && (
+        <p className="mt-8 text-right">
+          <a href={`#/speaking/${next.id}`}>Next: {next.title} →</a>
+        </p>
+      )}
+    </>
+  )
+}
