@@ -219,17 +219,23 @@ export function readPage(file: string, text: string): { section?: Section; probl
   }
 
   function buildingBlock(id: string): Section {
-    const from = fields(contents, [], ['title', 'subtitle', 'tables'])
+    const from = fields(contents, [], ['title', 'subtitle', 'tables'], ['notes'])
     const count = Array.isArray(from.tables) ? from.tables.length : 0
     const named = count > 1 ? ['title', 'rule'] : []
     const sets = list(from, 'tables', [], (value, at) => {
       const item = fields(value, at, [...named, ...tableLabels], ['row labels'])
       return { title: words(item, 'title', at), rule: words(item, 'rule', at), ...table(item, at) }
     })
+    const notes = list(from, 'notes', [], (item, at) => {
+      if (typeof item === 'string' && item.trim()) return item.normalize('NFC')
+      problem(at, 'each note needs text after its dash. If the text has a colon, put >- after the dash and the text below it.')
+      return ''
+    })
     const page = {
       id,
       title: words(from, 'title', []),
       subtitle: words(from, 'subtitle', []),
+      ...(notes.length > 0 && { notes }),
     }
     if (sets.length !== 1) return { ...page, sets }
     const { title: _title, rule: _rule, ...only } = sets[0]

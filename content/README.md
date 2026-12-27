@@ -77,12 +77,12 @@ Each of the `replies` is a question in Tamil, its English, and one or more `answ
 
 ## Building blocks
 
-A building block has one or more `tables`. If there are several, each has a `title` and a `rule`. In a table:
+A building block has one or more `tables`. If there are several, each has a `title` and a `rule`. An optional list of `notes` at the end of the file goes under the last table, one paragraph for each dash. In a table:
 
 - `columns` are the headings across the top.
 - Each of the `rows` holds its `cards`, in the same order as the columns.
 - In a table with three or more columns, each side of a card can have up to 22 letters and spaces. Put anything extra in a note.
-- `heading` starts a new group of rows. `label` and `hint` name a single row.
+- `heading` starts a new group of rows. `label` names a single row, and `hint` is a small subtitle under it.
 
 ## Alphabet
 

@@ -14,6 +14,7 @@ tables:
 
     rows:
       - label: Noun (thing)
+        hint: து - du
         cards:
           - english: this
             tamil: idu
@@ -26,6 +27,7 @@ tables:
             script: எது?
 
       - label: Determiner
+        hint: ந்த - nda
         cards:
           - english: this ___
             tamil: inda ___
@@ -38,6 +40,7 @@ tables:
             script: எந்த ___?
 
       - label: Place
+        hint: ங்க - nga
         cards:
           - english: here
             tamil: inga
@@ -50,6 +53,7 @@ tables:
             script: எங்க?
 
       - label: Time
+        hint: ப்போ - ppo
         cards:
           - english: now
             tamil: ippo
@@ -62,6 +66,7 @@ tables:
             script: எப்போ?
 
       - label: Manner (How)
+        hint: ப்படி - ppaḍi
         cards:
           - english: like this / this way
             tamil: ippaḍi

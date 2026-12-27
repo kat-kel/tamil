@@ -183,6 +183,13 @@ export function SpeakingSection({ section }: { section: Section }) {
       {section.table && (
         <Deck cards={toDeck(section.table.cards, section.table.columns)} table={section.table} />
       )}
+      {section.notes && (
+        <div className="mt-6 flex flex-col gap-2 text-sm text-muted">
+          {section.notes.map((note) => (
+            <span key={note}>{note}</span>
+          ))}
+        </div>
+      )}
       {section.replies && (
         <>
           <h2>Your turn to answer</h2>

@@ -58,6 +58,8 @@ export type Section = {
   table?: Table & { cards: Card[] }
   /** Building Blocks only: several tables, instead of one. */
   sets?: TitledTable[]
+  /** Building Blocks only: paragraphs under the last table. */
+  notes?: string[]
   /** Phrases only: the lesson, split up by rule. */
   parts?: Part[]
   /** Phrases only: question-and-reply cards, at the end. */

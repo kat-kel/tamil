@@ -9,12 +9,12 @@ tables:
       - title: -ōḍa
         hint: belongs to
       - title: -kku
-        hint: to / for
+        hint: is for
 
     rows:
-      - heading: Short shapes
-        label: nān
-        hint: en-
+      - heading: Singular first-, second-person
+        label: me
+        hint: nān
         cards:
           - english: my
             tamil: ennōḍa
@@ -23,49 +23,50 @@ tables:
             tamil: enakku
             script: எனக்கு
 
-      - label: nī
-        hint: un-
+      - label: you
+        hint: nī*
         cards:
-          - english: your (one person)
+          - english: your
             tamil: unnōḍa
             script: உன்னோட
-          - english: for you (one person)
+          - english: for you
             tamil: unakku
             script: உனக்கு
 
-      - label: nāma
-        hint: nam-
+      - heading: Plural first-, second-person
+        label: we + you
+        hint: nāma
         cards:
-          - english: our (yours and mine)
+          - english: our
             tamil: nammōḍa
             script: நம்மோட
-          - english: for us (you and me)
+          - english: for us
             tamil: namakku
             script: நமக்கு
-
-      - heading: The hidden l comes back
-        label: nānga
-        hint: engal-
+        
+      - label: we - you
+        hint: nānga
         cards:
-          - english: our (not yours)
+          - english: our
             tamil: engalōḍa
             script: எங்களோட
-          - english: for us (not you)
+          - english: for us
             tamil: engalukku
             script: எங்களுக்கு
 
-      - label: nīnga
-        hint: ungal-
+      - label: you all
+        hint: nīnga*
         cards:
-          - english: your (several people)
+          - english: your
             tamil: ungalōḍa
             script: உங்களோட
-          - english: for you (several people)
+          - english: for you
             tamil: ungalukku
             script: உங்களுக்கு
 
-      - label: avanga
-        hint: avangal-
+      - heading: Third-person (all)
+        label: them
+        hint: avanga
         cards:
           - english: their
             tamil: avangalōḍa
@@ -74,9 +75,8 @@ tables:
             tamil: avangalukku
             script: அவங்களுக்கு
 
-      - heading: Little or no change
-        label: aval
-        hint: aval-
+      - label: her
+        hint: aval
         cards:
           - english: her
             tamil: avalōḍa
@@ -85,8 +85,8 @@ tables:
             tamil: avalukku
             script: அவளுக்கு
 
-      - label: avan
-        hint: avan-
+      - label: him
+        hint: avan
         cards:
           - english: his
             tamil: avanōḍa
@@ -95,8 +95,8 @@ tables:
             tamil: avanukku
             script: அவனுக்கு
 
-      - label: yāru
-        hint: yār-
+      - label: question
+        hint: yāru
         cards:
           - english: whose?
             tamil: yārōḍa
@@ -105,8 +105,8 @@ tables:
             tamil: yārukku
             script: யாருக்கு
 
-      - label: ammā
-        hint: ammāv-
+      - label: name
+        hint: ammā†
         cards:
           - english: Mom’s
             tamil: ammāvōḍa
@@ -114,3 +114,15 @@ tables:
           - english: for Mom
             tamil: ammāvukku
             script: அம்மாவுக்கு
+
+notes:
+  - >-
+    * With friends and family, you can use "nī" when addressing anyone directly, which leaves
+    "nīnga" only for the third-person plural. That's the simplest way.
+    However, "nīnga" can also be used in the
+    second-person when being polite, as in speaking to an older relative, or in more formal contexts.
+
+  - >-
+    † When adding the suffix to someone's name, you sometimes insert a consonant or entire syllable
+    to preserve the sound of the suffix. For example, "ōḍa" is prefaced with "v" to break up the vowel
+    at the end of "amma." And the "kku" suffix is prefaced with a "vu."

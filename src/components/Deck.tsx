@@ -76,9 +76,17 @@ export function Deck({ cards, table, wide, apart }: Props) {
             (grouped ? (
               <h3 className="col-span-full mt-1 mb-0 text-base font-bold text-muted">
                 {row.title}
+                {row.hint && (
+                  <span className="block text-sm font-normal text-muted">{row.hint}</span>
+                )}
               </h3>
             ) : (
-              <h2 className="col-span-full mt-3 mb-0 text-base">{row.title}</h2>
+              <h2 className="col-span-full mt-3 mb-0 text-base">
+                {row.title}
+                {row.hint && (
+                  <span className="block text-sm font-normal text-muted">{row.hint}</span>
+                )}
+              </h2>
             ))
           )}
           {cards.slice(i * table.columns.length, (i + 1) * table.columns.length).map(flipCard)}
