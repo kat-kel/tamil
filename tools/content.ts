@@ -20,6 +20,9 @@ const fileName = /^\d+-([a-z][a-z-]*)\.yaml$/
 /** “3-wanting.yaml” is the page “wanting”. */
 export const pageId = (file: string) => basename(file).match(fileName)?.[1]
 
+/** The most letters that fit on a card in a table of three columns or more. */
+const LONGEST = 22
+
 const buildingBlockIds = (file: string) =>
   readdirSync(join(dirname(dirname(file)), 'building_blocks')).flatMap((name) => pageId(name) ?? [])
 
@@ -28,12 +31,21 @@ export function readPage(file: string, text: string): { section?: Section; probl
   if (yaml.unreadable) return { problems: yaml.unreadable }
   const { contents, problem, fields, words, maybe, list } = yaml
 
-  function tamil(from: Fields, path: Path): string {
-    const text = words(from, 'tamil', path)
+  /** One side of a card: its text, or a “text:” and a “note:” under its label. */
+  function side(from: Fields, label: string, path: Path): { text: string; note?: string } {
+    const value = from[label]
+    if (typeof value !== 'object' || value === null) return { text: words(from, label, path) }
+    const at = [...path, label]
+    const inside = fields(value, at, ['text'], ['note'])
+    return { text: words(inside, 'text', at), note: maybe(inside, 'note', at) }
+  }
+
+  /** Checks Tamil in Latin letters. */
+  function latin(text: string, path: Path): string {
     const odd = [...new Set(text.match(/[^a-zA-ZāēīōūḍṭĀĒĪŌŪḌṬ _.,!?-]/g) ?? [])]
     if (odd.length > 0) {
       problem(
-        [...path, 'tamil'],
+        path,
         `“${text}” has ${odd.map((letter) => `“${letter}”`).join(' and ')}, which this app doesn’t use in Tamil. ` +
           'Use plain letters, ā ē ī ō ū, ḍ and ṭ.',
       )
@@ -41,14 +53,30 @@ export function readPage(file: string, text: string): { section?: Section; probl
     return text
   }
 
+  /** Checks Tamil in Tamil script. */
+  function tamilScript(text: string, path: Path): string {
+    if (text && !/^[\u0B80-\u0BFF _.,!?]*[\u0B80-\u0BFF][\u0B80-\u0BFF _.,!?]*$/.test(text)) {
+      problem(path, `“${text}” should be in Tamil script only, such as இங்க.`)
+    }
+    return text
+  }
+
   function card(value: unknown, path: Path, extra: string[] = []): Card {
-    const from = fields(value, path, [...extra, 'english', 'tamil'], ['meaning', 'note'])
-    const en = words(from, 'english', path)
-    const ta = tamil(from, path)
+    const from = fields(value, path, [...extra, 'english', 'tamil'], ['script', 'meaning'])
+    const { text: en, note: enNote } = side(from, 'english', path)
+    const { text: ta, note: taNote } = side(from, 'tamil', path)
+    latin(ta, [...path, 'tamil'])
+    const script = tamilScript(maybe(from, 'script', path) ?? '', [...path, 'script'])
+    const count = (text: string) => text.trim().split(/\s+/).length
+    if (script && ta && count(script) !== count(ta)) {
+      problem(
+        [...path, 'script'],
+        `“${ta}” and “${script}” need the same number of words, because each word of script goes above its own Tamil word.`,
+      )
+    }
     const lit = maybe(from, 'meaning', path)
-    const note = maybe(from, 'note', path)
     if (lit) {
-      const [taCount, litCount] = [ta, lit].map((t) => t.trim().split(/\s+/).length)
+      const [taCount, litCount] = [count(ta), count(lit)]
       if (ta && taCount !== litCount) {
         problem(
           [...path, 'meaning'],
@@ -62,8 +90,10 @@ export function readPage(file: string, text: string): { section?: Section; probl
     return {
       en,
       ta: ta.replaceAll('-', ''),
+      ...(script && { script }),
       ...(lit && { gloss: { ta, lit } }),
-      ...(note && { note }),
+      ...(enNote && { enNote }),
+      ...(taNote && { taNote }),
     }
   }
 
@@ -94,7 +124,22 @@ export function readPage(file: string, text: string): { section?: Section; probl
     const all: Card[] = []
     const rows = list(from, 'rows', path, (item, at) => {
       const row = fields(item, at, ['cards'], ['heading', 'label', 'hint'])
-      const inRow = list(row, 'cards', at, (value, cardAt) => card(value, cardAt))
+      const inRow = list(row, 'cards', at, (value, cardAt) => {
+        const item = card(value, cardAt)
+        if (columns.length < 3) return item
+        for (const [label, text] of [
+          ['english', item.en],
+          ['tamil', item.ta],
+        ]) {
+          if (text.length <= LONGEST) continue
+          problem(
+            [...cardAt, label],
+            `“${text}” is too long for a table with ${columns.length} columns. ` +
+              `Keep it to ${LONGEST} letters and spaces, and move any extra words to a note.`,
+          )
+        }
+        return item
+      })
       if (inRow.length !== columns.length) {
         problem(at, `this row has ${inRow.length} cards, but the table has ${columns.length} columns.`)
       }
@@ -148,15 +193,15 @@ export function readPage(file: string, text: string): { section?: Section; probl
   }
 
   function reply(value: unknown, path: Path): Reply {
-    const side = (from: Fields, at: Path): Card => ({
+    const plain = (from: Fields, at: Path): Card => ({
       en: words(from, 'english', at),
-      ta: tamil(from, at),
+      ta: latin(words(from, 'tamil', at), [...at, 'tamil']),
     })
     const from = fields(value, path, ['tamil', 'english', 'answers'])
     return {
-      ask: side(from, path),
+      ask: plain(from, path),
       answers: list(from, 'answers', path, (item, at) =>
-        side(fields(item, at, ['tamil', 'english']), at),
+        plain(fields(item, at, ['tamil', 'english']), at),
       ),
     }
   }

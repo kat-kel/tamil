@@ -2,10 +2,16 @@
 
 export type Card = {
   en: string
+  /** The Tamil in Latin letters. */
   ta: string
+  /** The same Tamil in Tamil script. */
+  script?: string
   /** The same Tamil split into words and endings, with the meaning of each word. */
   gloss?: { ta: string; lit: string }
-  note?: string
+  /** A small tip under the English. */
+  enNote?: string
+  /** A small tip under the Tamil. */
+  taNote?: string
 }
 
 /** A Tamil question to answer, with one or more natural replies. */
@@ -57,5 +63,18 @@ export type Section = {
   /** Phrases only: question-and-reply cards, at the end. */
   replies?: Reply[]
 }
+
+/** Whether any card in a section has its Tamil in Tamil script too. */
+export const hasScript = ({ table, sets = [], parts = [] }: Section) =>
+  [
+    ...(table?.cards ?? []),
+    ...sets.flatMap((set) => set.cards),
+    ...parts.flatMap((part) => [
+      ...(part.set?.cards ?? []),
+      ...(part.words ?? []),
+      ...part.build,
+      ...part.cards,
+    ]),
+  ].some((card) => card.script)
 
 export const cardKey = (card: Card) => `${card.en}|${card.ta}`

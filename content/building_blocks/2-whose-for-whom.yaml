@@ -18,24 +18,30 @@ tables:
         cards:
           - english: my
             tamil: ennōḍa
+            script: என்னோட
           - english: for me
             tamil: enakku
+            script: எனக்கு
 
       - label: nī
         hint: un-
         cards:
           - english: your (one person)
             tamil: unnōḍa
+            script: உன்னோட
           - english: for you (one person)
             tamil: unakku
+            script: உனக்கு
 
       - label: nāma
         hint: nam-
         cards:
           - english: our (yours and mine)
             tamil: nammōḍa
+            script: நம்மோட
           - english: for us (you and me)
             tamil: namakku
+            script: நமக்கு
 
       - heading: The hidden l comes back
         label: nānga
@@ -43,24 +49,30 @@ tables:
         cards:
           - english: our (not yours)
             tamil: engalōḍa
+            script: எங்களோட
           - english: for us (not you)
             tamil: engalukku
+            script: எங்களுக்கு
 
       - label: nīnga
         hint: ungal-
         cards:
           - english: your (several people)
             tamil: ungalōḍa
+            script: உங்களோட
           - english: for you (several people)
             tamil: ungalukku
+            script: உங்களுக்கு
 
       - label: avanga
         hint: avangal-
         cards:
           - english: their
             tamil: avangalōḍa
+            script: அவங்களோட
           - english: for them
             tamil: avangalukku
+            script: அவங்களுக்கு
 
       - heading: Little or no change
         label: aval
@@ -68,29 +80,37 @@ tables:
         cards:
           - english: her
             tamil: avalōḍa
+            script: அவளோட
           - english: for her
             tamil: avalukku
+            script: அவளுக்கு
 
       - label: avan
         hint: avan-
         cards:
           - english: his
             tamil: avanōḍa
+            script: அவனோட
           - english: for him
             tamil: avanukku
+            script: அவனுக்கு
 
       - label: yāru
         hint: yār-
         cards:
           - english: whose?
             tamil: yārōḍa
+            script: யாரோட
           - english: for whom?
             tamil: yārukku
+            script: யாருக்கு
 
       - label: ammā
         hint: ammāv-
         cards:
           - english: Mom’s
             tamil: ammāvōḍa
+            script: அம்மாவோட
           - english: for Mom
             tamil: ammāvukku
+            script: அம்மாவுக்கு

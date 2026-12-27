@@ -54,8 +54,9 @@ parts:
         - label: -ānga
           cards:
             - english: they
-              tamil: avanga
-              note: Also used to talk politely about one person.
+              tamil:
+                text: avanga
+                note: Also used to talk politely about one person.
             - english: They’re going.
               tamil: avanga pōr-ānga.
               meaning: they go-they
@@ -64,8 +65,9 @@ parts:
       - english: go
         tamil: pō
       - english: set off / leave
-        tamil: kelambu
-        note: "Takes the same endings: kelambarēn."
+        tamil:
+          text: kelambu
+          note: "Takes the same endings: kelambarēn."
 
     build:
       - change: Start with the plain verb
@@ -87,9 +89,10 @@ parts:
 
     sentences:
       - english: Mom is going.
-        tamil: ammā pōr-ānga.
+        tamil:
+          text: ammā pōr-ānga.
+          note: The polite ending, the same as “they”.
         meaning: Mom go-they
-        note: The polite ending, the same as “they”.
       - english: I’m leaving.
         tamil: nān kelambar-ēn.
         meaning: I leave-I
@@ -107,8 +110,9 @@ parts:
       - english: shop
         tamil: kaḍai
       - english: to the house / home
-        tamil: vīṭṭukku
-        note: vīḍu changes shape before the ending.
+        tamil:
+          text: vīṭṭukku
+          note: vīḍu changes shape before the ending.
 
     build:
       - change: Start with who is going
@@ -125,9 +129,10 @@ parts:
         meaning: I to-home go-I
       - change: Ask “where”, with the “you” ending
         english: Where are you going?
-        tamil: enga pōr-a?
+        tamil:
+          text: enga pōr-a?
+          note: "Or, with the person: nī enga pōra?"
         meaning: where go-you?
-        note: "Or, with the person: nī enga pōra?"
 
     sentences:
       - english: We’re going there. (not you)
@@ -231,9 +236,10 @@ parts:
         meaning: I go-I
       - change: Put the “not” ending in place of -ēn
         english: I’m not going.
-        tamil: nān pōg-ala.
+        tamil:
+          text: nān pōg-ala.
+          note: Also “I didn’t go”.
         meaning: I go-not
-        note: Also “I didn’t go”.
       - change: Change the person; the verb stays the same
         english: They’re not going.
         tamil: avanga pōg-ala.

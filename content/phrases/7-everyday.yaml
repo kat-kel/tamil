@@ -35,9 +35,10 @@ parts:
         tamil: teriyum.
         meaning: is_known
       - english: I don’t know.
-        tamil: teriyādu.
+        tamil:
+          text: teriyādu.
+          note: This verb has its own “not” form.
         meaning: isn’t_known
-        note: This verb has its own “not” form.
 
   - title: Have you eaten?
     rule: >-
@@ -48,8 +49,9 @@ parts:
       - english: a little
         tamil: konjam
       - english: Enough.
-        tamil: pōdum.
-        note: Say this when someone keeps serving you.
+        tamil:
+          text: pōdum.
+          note: Say this when someone keeps serving you.
 
     build:
       - change: Start with now
@@ -70,9 +72,10 @@ parts:
         tamil: innum ille.
         meaning: still not
       - english: It’s good.
-        tamil: nallā irukku.
+        tamil:
+          text: nallā irukku.
+          note: Works for food, movies and most other things.
         meaning: well is
-        note: Works for food, movies and most other things.
       - english: Is it good?
         tamil: nallā irukk-ā?
         meaning: well is-?
@@ -101,9 +104,10 @@ parts:
 
     sentences:
       - english: Come!
-        tamil: vā!
+        tamil:
+          text: vā!
+          note: "To several people, or to someone older: vānga."
         meaning: come
-        note: "To several people, or to someone older: vānga."
       - english: Come here!
         tamil: inga vā!
         meaning: here come

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { CardPage } from './components/FlipCard'
 import { findLetter } from './data/alphabet'
-import { phrases, buildingBlocks, type Section } from './data/speaking'
+import { phrases, buildingBlocks, hasScript, type Section } from './data/speaking'
 import { Alphabet } from './pages/Alphabet'
 import { besideOf, SpeakingSection, SpeakingHome } from './pages/Speaking'
 
@@ -116,8 +116,9 @@ const navLink =
 export function App() {
   const path = useRoute()
   const [side, id] = path
-  // Kept here so the choices are still made after leaving the alphabet and coming back.
+  // Kept here so the choices are still made after leaving a page and coming back.
   const [showLatin, setShowLatin] = useState(true)
+  const [showScript, setShowScript] = useState(false)
   const [showHeat, setShowHeat] = useState(true)
   // The last letter opened, which stays lit in the matrix once its popup closes.
   const open = letterIn(path)
@@ -142,7 +143,11 @@ export function App() {
   else if (section)
     page = (
       // The key starts each section afresh, with its cards on the front.
-      <CardPage key={section.id}>
+      <CardPage
+        key={section.id}
+        showScript={showScript}
+        onShowScript={hasScript(section) ? setShowScript : undefined}
+      >
         <SpeakingSection section={section} />
       </CardPage>
     )
@@ -175,6 +180,7 @@ export function App() {
           Built with open-source tools and AI-assisted coding. The Tamil-language content and
           teaching philosophy are human made and reviewed by native speakers.
         </span>
+        <span className="self-center">Have fun learning!</span>
       </footer>
     </>
   )

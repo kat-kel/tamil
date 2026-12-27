@@ -12,16 +12,19 @@ parts:
 
     new words:
       - english: want
-        tamil: vēnum
-        note: For things, including food and drink.
+        tamil:
+          text: vēnum
+          note: For things, including food and drink.
       - english: don’t want
-        tamil: vēnḍa
-        note: Also “vēnḍām”.
+        tamil:
+          text: vēnḍa
+          note: Also “vēnḍām”.
       - english: food / a meal
         tamil: sāppāḍu
       - english: anything / nothing
-        tamil: onnum
-        note: "Goes with a “not” word: onnum vēnḍa."
+        tamil:
+          text: onnum
+          note: "Goes with a “not” word: onnum vēnḍa."
       - english: OK
         tamil: seri
 

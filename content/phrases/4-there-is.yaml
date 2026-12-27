@@ -12,8 +12,9 @@ parts:
 
     new words:
       - english: there is / it is (somewhere)
-        tamil: irukku
-        note: "Not needed to say what something is: idu kāpi."
+        tamil:
+          text: irukku
+          note: "Not needed to say what something is: idu kāpi."
       - english: there isn’t / it isn’t (somewhere)
         tamil: ille
       - english: water
@@ -109,8 +110,9 @@ parts:
 
     new words:
       - english: they
-        tamil: avanga
-        note: Also used to talk politely about one person.
+        tamil:
+          text: avanga
+          note: Also used to talk politely about one person.
 
     build:
       - change: Use the “they” ending
@@ -134,9 +136,10 @@ parts:
         tamil: ammā inga irukk-āngal-ā?
         meaning: Mom here is-they-?
       - english: Where’s Mom?
-        tamil: ammā enga?
+        tamil:
+          text: ammā enga?
+          note: The verb is often left out.
         meaning: Mom where?
-        note: The verb is often left out.
 
   - title: How are you?
     rule: >-
@@ -175,9 +178,10 @@ parts:
     build:
       - change: Start with a thing
         english: It’s good.
-        tamil: nallā irukku.
+        tamil:
+          text: nallā irukku.
+          note: Works for food, movies and most other things.
         meaning: well is
-        note: Works for food, movies and most other things.
       - change: Change the ending to -ēn, for “I”
         english: I’m fine.
         tamil: nallā irukk-ēn.
@@ -193,9 +197,10 @@ parts:
 
     sentences:
       - english: Are you well?
-        tamil: nallā irukk-iy-ā?
+        tamil:
+          text: nallā irukk-iy-ā?
+          note: The “you” ending hides a y, which comes back before -ā.
         meaning: well are-you-?
-        note: The “you” ending hides a y, which comes back before -ā.
       - english: How is Mom?
         tamil: ammā eppaḍi irukk-ānga?
         meaning: Mom how is-they?

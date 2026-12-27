@@ -13,60 +13,84 @@ tables:
         cards:
           - english: how?
             tamil: eppaḍi
+            script: எப்படி
           - english: How do I do this?
-            tamil: eppaḍi pannuven?
-            note: pannuven (I will do)
+            tamil:
+              text: eppaḍi pannuven?
+              note: pannuven (I will do)
+            script: எப்படி பண்ணுவேன்?
 
       - cards:
           - english: what
             tamil: enna
+            script: என்ன
           - english: What do you want?
-            tamil: enna vēnum?
-            note: vēnum (want)
+            tamil:
+              text: enna vēnum?
+              note: vēnum (want)
+            script: என்ன வேணும்?
       
       - cards:
           - english: which one?
             tamil: edu
+            script: எது
           - english: Which one do you want?
-            tamil: edu vēnum?
-            note: vēnum (want)
+            tamil:
+              text: edu vēnum?
+              note: vēnum (want)
+            script: எது வேணும்?
 
       - cards:
           - english: which ___?
             tamil: enda
+            script: எந்த
           - english: Which shoe?
-            tamil: enda seruppu?
-            note: seruppu (shoe)
+            tamil:
+              text: enda seruppu?
+              note: seruppu (shoe)
+            script: எந்த செருப்பு?
 
       - cards:
           - english: where?
             tamil: enga
+            script: எங்க
           - english: Where do we go?
-            tamil: enga polām?
-            note: polām (we will go)
+            tamil:
+              text: enga polām?
+              note: polām (we will go)
+            script: எங்க போலாம்?
 
       - cards:
           - english: when?
             tamil: eppo
+            script: எப்போ
           - english: When do we go?
-            tamil: eppo polām?
-            note: polām (we will go)
+            tamil:
+              text: eppo polām?
+              note: polām (we will go)
+            script: எப்போ போலாம்?
 
       - heading: "People: yār-"
         cards:
           - english: who?
             tamil: yāru
+            script: யாரு
           - english: Who is that?
             tamil: adu yāru?
+            script: அது யாரு?
 
       - cards:
           - english: whose?
             tamil: yārōḍa
+            script: யாரோட
           - english: Whose is it?
             tamil: idu yārōḍa?
+            script: இது யாரோட?
 
       - cards:
           - english: for whom?
             tamil: yārukku
+            script: யாருக்கு
           - english: Who is this for?
             tamil: idu yārukku?
+            script: இது யாருக்கு?

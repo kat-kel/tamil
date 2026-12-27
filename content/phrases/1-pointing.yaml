@@ -26,13 +26,15 @@ parts:
             - english: that (on its own)
               tamil: adu
             - english: which one?
-              tamil: edu
-              note: With a curled-back d, eḍu means “take!”
+              tamil:
+                text: edu
+                note: With a curled-back d, eḍu means “take!”
 
     new words:
       - english: shoe / shoes
-        tamil: seruppu
-        note: Sandals, or footwear in general.
+        tamil:
+          text: seruppu
+          note: Sandals, or footwear in general.
       - english: Mom
         tamil: ammā
 
@@ -52,9 +54,10 @@ parts:
 
     sentences:
       - english: This is Mom.
-        tamil: idu ammā.
+        tamil:
+          text: idu ammā.
+          note: For example, in a photo.
         meaning: this Mom
-        note: For example, in a photo.
       - english: That’s Mom.
         tamil: adu ammā.
         meaning: that Mom
@@ -104,8 +107,9 @@ parts:
       - english: yes
         tamil: āma
       - english: no / not
-        tamil: ille
-        note: You will also hear “illa”.
+        tamil:
+          text: ille
+          note: You will also hear “illa”.
 
     build:
       - change: Start with a statement
@@ -123,9 +127,10 @@ parts:
 
     sentences:
       - english: That one?
-        tamil: adu-vā?
+        tamil:
+          text: adu-vā?
+          note: The short words idu and adu keep their u, and a v steps in.
         meaning: that-?
-        note: The short words idu and adu keep their u, and a v steps in.
       - english: Is that Mom?
         tamil: adu ammā-vā?
         meaning: that Mom-?

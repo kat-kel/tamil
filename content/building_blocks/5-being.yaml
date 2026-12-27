@@ -17,26 +17,34 @@ tables:
       - cards:
           - english: There is coffee.
             tamil: kāpi irukku.
+            script: காபி இருக்கு.
           - english: This is coffee.
             tamil: idu kāpi ākkum.
+            script: இது காபி ஆக்கும்.
 
       - cards:
           - english: The house is there.
             tamil: vīḍu anga irukku.
+            script: வீடு அங்க இருக்கு.
           - english: That is a house.
             tamil: adu vīḍu ākkum.
+            script: அது வீடு ஆக்கும்.
 
       - cards:
           - english: Mom is here.
             tamil: ammā inga irukkānga.
+            script: அம்மா இங்க இருக்காங்க.
           - english: This is Mom.
             tamil: idu ammā ākkum.
+            script: இது அம்மா ஆக்கும்.
 
       - cards:
           - english: The coffee is good.
             tamil: kāpi nallā irukku.
+            script: காபி நல்லா இருக்கு.
           - english: The coffee is mine.
             tamil: kāpi ennōḍadu ākkum.
+            script: காபி என்னோடது ஆக்கும்.
 
   - title: "irukku: where or how"
     rule: >-
@@ -56,59 +64,75 @@ tables:
         cards:
           - english: I am
             tamil: nān irukkēn
+            script: நான் இருக்கேன்
           - english: am I?
             tamil: nān irukkēnā?
+            script: நான் இருக்கேனா?
 
       - label: nāma
         hint: -ōm
         cards:
           - english: we are (you and me)
             tamil: nāma irukkōm
+            script: நாம இருக்கோம்
           - english: are we? (you and me)
             tamil: nāma irukkōmā?
+            script: நாம இருக்கோமா?
 
       - label: nānga
         hint: -ōm
         cards:
           - english: we are (not you)
             tamil: nānga irukkōm
+            script: நாங்க இருக்கோம்
           - english: are we? (not you)
             tamil: nānga irukkōmā?
+            script: நாங்க இருக்கோமா?
 
       - label: avan
         hint: -ān
         cards:
           - english: he is
             tamil: avan irukkān
+            script: அவன் இருக்கான்
           - english: is he?
             tamil: avan irukkānā?
+            script: அவன் இருக்கானா?
 
       - heading: The hidden l comes back
         label: nīnga
         hint: -īnga
         cards:
           - english: you are (several people)
-            tamil: nīnga irukkīnga
-            note: Also for one older person.
+            tamil:
+              text: nīnga irukkīnga
+              note: Also for one older person.
+            script: நீங்க இருக்கீங்க
           - english: are you? (several people)
             tamil: nīnga irukkīngalā?
+            script: நீங்க இருக்கீங்களா?
 
       - label: aval
         hint: -ā
         cards:
           - english: she is
             tamil: aval irukkā
+            script: அவள் இருக்கா
           - english: is she?
             tamil: aval irukkālā?
+            script: அவள் இருக்காளா?
 
       - label: avanga
         hint: -ānga
         cards:
           - english: they are
-            tamil: avanga irukkānga
-            note: Also polite for one person.
+            tamil:
+              text: avanga irukkānga
+              note: Also polite for one person.
+            script: அவங்க இருக்காங்க
           - english: are they?
             tamil: avanga irukkāngalā?
+            script: அவங்க இருக்காங்களா?
 
       - heading: A hidden y comes back
         label: nī
@@ -116,8 +140,10 @@ tables:
         cards:
           - english: you are (one person)
             tamil: nī irukka
+            script: நீ இருக்க
           - english: are you? (one person)
             tamil: nī irukkiyā?
+            script: நீ இருக்கியா?
 
       - heading: "Things: the light u drops"
         label: adu
@@ -125,8 +151,10 @@ tables:
         cards:
           - english: it is
             tamil: adu irukku
+            script: அது இருக்கு
           - english: is it?
             tamil: adu irukkā?
+            script: அது இருக்கா?
 
   - title: "ākkum: what it is"
     rule: >-
@@ -143,23 +171,31 @@ tables:
       - cards:
           - english: This is coffee.
             tamil: idu kāpi ākkum.
+            script: இது காபி ஆக்கும்.
           - english: This is coffee. (short)
             tamil: idu kāpi.
+            script: இது காபி.
 
       - cards:
           - english: That is Mom.
             tamil: adu ammā ākkum.
+            script: அது அம்மா ஆக்கும்.
           - english: That is Mom. (short)
             tamil: adu ammā.
+            script: அது அம்மா.
 
       - cards:
           - english: This is my house.
             tamil: idu ennōḍa vīḍu ākkum.
+            script: இது என்னோட வீடு ஆக்கும்.
           - english: This is my house. (short)
             tamil: idu ennōḍa vīḍu.
+            script: இது என்னோட வீடு.
 
       - cards:
           - english: That is mine.
             tamil: adu ennōḍadu ākkum.
+            script: அது என்னோடது ஆக்கும்.
           - english: That is mine. (short)
             tamil: adu ennōḍadu.
+            script: அது என்னோடது.

@@ -17,43 +17,58 @@ tables:
         cards:
           - english: this
             tamil: idu
+            script: இது
           - english: that
             tamil: adu
+            script: அது
           - english: which one?
             tamil: edu?
+            script: எது?
 
       - label: Determiner
         cards:
           - english: this ___
             tamil: inda ___
+            script: இந்த ___
           - english: that ___
             tamil: anda ___
+            script: அந்த ___
           - english: which ___?
             tamil: enda ___?
+            script: எந்த ___?
 
       - label: Place
         cards:
           - english: here
             tamil: inga
+            script: இங்க
           - english: there
             tamil: anga
+            script: அங்க
           - english: where?
             tamil: enga?
+            script: எங்க?
 
       - label: Time
         cards:
           - english: now
             tamil: ippo
+            script: இப்போ
           - english: then
             tamil: appo
+            script: அப்போ
           - english: when?
             tamil: eppo?
+            script: எப்போ?
 
       - label: Manner (How)
         cards:
           - english: like this / this way
             tamil: ippaḍi
+            script: இப்படி
           - english: like that / that way
             tamil: appaḍi
+            script: அப்படி
           - english: how?
             tamil: eppaḍi?
+            script: எப்படி?

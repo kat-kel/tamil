@@ -55,8 +55,9 @@ parts:
       - english: movie
         tamil: paḍam
       - english: a / one
-        tamil: oru
-        note: Often left out.
+        tamil:
+          text: oru
+          note: Often left out.
 
     build:
       - change: Use the “I” ending you know

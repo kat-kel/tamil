@@ -22,19 +22,35 @@ The app updates a few minutes later. If there is a mistake in the file, the app 
 - english: Do you want coffee?
   tamil: una-kku kāpi vēnum-ā?
   meaning: to-you coffee want-?
-  note: Any extra tip goes here.
 ```
 
 | Label | What it is |
 |---|---|
 | `english` | The English side. |
-| `tamil` | The Tamil side. |
+| `tamil` | The Tamil side, in Latin letters. |
+| `script` | The same Tamil, in Tamil script. Optional. |
 | `meaning` | Word for word, in the Tamil order. Optional. |
-| `note` | A small tip under the Tamil. Optional. |
 
 **To add a card,** copy a whole card, paste it below, and change the text. Keep the dash and the spaces at the start of each line exactly the same.
 
 **To remove a card,** delete all of its lines. In a table, every row needs one card for each column.
+
+### The script line
+
+- It needs one word of script for each Tamil word. The app puts each one above its word.
+- A page with any `script` gets a **Script** button, which shows or hides it on every card.
+
+### Notes
+
+A note is a small tip under the English or the Tamil. To add one, put the side's text after `text:` and the tip after `note:`, both on their own lines under the side's label:
+
+```yaml
+- english: this ___
+  tamil:
+    text: inda ___
+    note: inda seruppo
+  script: இந்த ___
+```
 
 ### The meaning line
 
@@ -65,6 +81,7 @@ A building block has one or more `tables`. If there are several, each has a `tit
 
 - `columns` are the headings across the top.
 - Each of the `rows` holds its `cards`, in the same order as the columns.
+- In a table with three or more columns, each side of a card can have up to 22 letters and spaces. Put anything extra in a note.
 - `heading` starts a new group of rows. `label` and `hint` name a single row.
 
 ## Alphabet

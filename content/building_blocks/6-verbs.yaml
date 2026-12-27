@@ -18,44 +18,59 @@ tables:
         cards:
           - english: go
             tamil: pō
+            script: போ
           - english: I’m going
             tamil: nān pōrēn
+            script: நான் போறேன்
           - english: are you going?
             tamil: nī pōriyā?
+            script: நீ போறியா?
 
       - label: sāpḍr-
         cards:
           - english: eat
             tamil: sāpḍu
+            script: சாப்டு
           - english: I’m eating
             tamil: nān sāpḍrēn
+            script: நான் சாப்டுறேன்
           - english: are you eating?
             tamil: nī sāpḍriyā?
+            script: நீ சாப்டுறியா?
 
       - label: panḍr-
         cards:
           - english: do
             tamil: pannu
+            script: பண்ணு
           - english: I’m doing
             tamil: nān panḍrēn
+            script: நான் பண்றேன்
           - english: are you doing…?
             tamil: nī panḍriyā?
+            script: நீ பண்றியா?
 
       - heading: Add -kkar-
         label: kuḍikkar-
         cards:
           - english: drink
             tamil: kuḍi
+            script: குடி
           - english: I’m drinking
             tamil: nān kuḍikkarēn
+            script: நான் குடிக்கறேன்
           - english: are you drinking?
             tamil: nī kuḍikkariyā?
+            script: நீ குடிக்கறியா?
 
       - label: pākkar-
         cards:
           - english: watch / see
             tamil: pāru
+            script: பாரு
           - english: I’m watching
             tamil: nān pākkarēn
+            script: நான் பாக்கறேன்
           - english: are you watching?
             tamil: nī pākkariyā?
+            script: நீ பாக்கறியா?

@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
-import { Button } from './ui'
+import { Button, closedEye, openEye } from './ui'
 
 type TurnAllValue = {
   /** The last button pressed, which every card on the page follows. */
@@ -9,6 +9,11 @@ type TurnAllValue = {
 }
 
 const TurnAll = createContext<TurnAllValue | undefined>(undefined)
+
+const Script = createContext(false)
+
+/** Whether the cards on this page show the Tamil script above the Latin letters. */
+export const useShowScript = () => useContext(Script)
 
 type TurnButtonProps = {
   label: string
@@ -33,8 +38,28 @@ const TurnButton = ({ label, disabled, onClick, children }: TurnButtonProps) => 
   </Button>
 )
 
-/** A page of flip cards, with floating buttons that turn them all to one language, in every deck. */
-export function CardPage({ children }: { children: ReactNode }) {
+type ScriptToggleProps = {
+  showScript: boolean
+  onShowScript: (show: boolean) => void
+}
+
+/** A floating button that shows or hides the Tamil script on every card. */
+const ScriptToggle = ({ showScript, onShowScript }: ScriptToggleProps) => (
+  <Button
+    className="inline-flex min-h-11 items-center gap-2 rounded-full px-4 shadow-md"
+    onClick={() => onShowScript(!showScript)}
+  >
+    {showScript ? closedEye : openEye} Script
+  </Button>
+)
+
+type CardPageProps = Partial<ScriptToggleProps> & { children: ReactNode }
+
+/**
+ * A page of flip cards, with floating buttons that turn them all to one language, in every deck.
+ * With `onShowScript`, it also has a button for the Tamil script.
+ */
+export function CardPage({ showScript = false, onShowScript, children }: CardPageProps) {
   // A new object for each press, so that pressing the same button again still turns the cards.
   const [turn, setTurn] = useState<{ flipped: boolean }>()
   // How many cards show each side, so that a button with nothing left to turn is greyed out.
@@ -52,7 +77,14 @@ export function CardPage({ children }: { children: ReactNode }) {
   return (
     <TurnAll value={value}>
       {/* Room to scroll the last link clear of the floating buttons. */}
-      <div className="pb-16">{children}</div>
+      <div className="pb-16">
+        <Script value={showScript}>{children}</Script>
+      </div>
+      {onShowScript && (
+        <div className="fixed bottom-4 left-4 z-2">
+          <ScriptToggle showScript={showScript} onShowScript={onShowScript} />
+        </div>
+      )}
       <div className="fixed right-4 bottom-4 z-2 flex gap-2">
         <TurnButton
           label="All to English"

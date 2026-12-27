@@ -1,6 +1,7 @@
+import { Fragment, type ReactNode } from 'react'
 import { Deck, type DeckCard } from '../components/Deck'
-import { FlipCard } from '../components/FlipCard'
-import { Gloss } from '../components/Gloss'
+import { FlipCard, useShowScript } from '../components/FlipCard'
+import { Gloss, Word } from '../components/Gloss'
 import { CardGrid, RiverBanner, StickyTitle } from '../components/ui'
 import {
   cardKey,
@@ -10,25 +11,54 @@ import {
   type Part,
   type Reply,
   type Section,
+  type Table,
 } from '../data/speaking'
 
-const Tamil = ({ children }: { children: string }) => (
+const Tamil = ({ children }: { children: ReactNode }) => (
   <span className="font-semibold" lang="ta-Latn">
     {children}
   </span>
 )
 
-/** English on the front, and Tamil on the back. */
-function toDeck(cards: Card[]): DeckCard[] {
-  return cards.map((card) => ({
+const Note = ({ children }: { children?: string }) =>
+  children && <span className="text-sm text-muted">{children}</span>
+
+/** The Tamil, with its script above each word if that is shown and the card has it. */
+function TamilSide({ card, header }: { card: Card; header?: string }) {
+  const script = useShowScript() ? card.script : undefined
+  return (
+    <>
+      {script || card.gloss ? (
+        <Gloss ta={card.ta} {...card.gloss} script={script} header={header} />
+      ) : (
+        <Tamil>
+          {card.ta.split(' ').map((word, i) => (
+            <Fragment key={i}>
+              {i > 0 && ' '}
+              <Word word={word} header={header} />
+            </Fragment>
+          ))}
+        </Tamil>
+      )}
+      <Note>{card.taNote}</Note>
+    </>
+  )
+}
+
+/**
+ * English on the front, and Tamil on the back. With `columns`, each Tamil word has the part that
+ * isn't in its column's title coloured.
+ */
+function toDeck(cards: Card[], columns?: Table['columns']): DeckCard[] {
+  return cards.map((card, i) => ({
     key: cardKey(card),
-    front: <span className="font-semibold">{card.en}</span>,
-    back: (
+    front: (
       <>
-        {card.gloss ? <Gloss {...card.gloss} /> : <Tamil>{card.ta}</Tamil>}
-        {card.note && <span className="text-sm text-muted">{card.note}</span>}
+        <span className="font-semibold">{card.en}</span>
+        <Note>{card.enNote}</Note>
       </>
     ),
+    back: <TamilSide card={card} header={columns?.[i % columns.length].title} />,
   }))
 }
 
@@ -119,7 +149,7 @@ function LessonPart({ part }: { part: Part }) {
         ))}
       </ol>
       <h3 className={subheading}>Sentences</h3>
-      <Deck cards={toDeck(part.cards)} />
+      <Deck cards={toDeck(part.cards)} wide />
     </section>
   )
 }
@@ -147,10 +177,12 @@ export function SpeakingSection({ section }: { section: Section }) {
         <section key={set.title} className="mt-8 border-t border-line">
           <h2 className="mt-5 text-xl">{set.title}</h2>
           <p>{set.rule}</p>
-          <Deck cards={toDeck(set.cards)} table={set} />
+          <Deck cards={toDeck(set.cards, set.columns)} table={set} />
         </section>
       ))}
-      {section.table && <Deck cards={toDeck(section.table.cards)} table={section.table} />}
+      {section.table && (
+        <Deck cards={toDeck(section.table.cards, section.table.columns)} table={section.table} />
+      )}
       {section.replies && (
         <>
           <h2>Your turn to answer</h2>

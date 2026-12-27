@@ -18,32 +18,40 @@ tables:
         cards:
           - english: I’m going
             tamil: nān pōrēn
+            script: நான் போறேன்
           - english: am I going?
             tamil: nān pōrēnā?
+            script: நான் போறேனா?
 
       - label: nāma
         hint: -ōm
         cards:
           - english: we’re going (you and me)
             tamil: nāma pōrōm
+            script: நாம போறோம்
           - english: are we going? (you and me)
             tamil: nāma pōrōmā?
+            script: நாம போறோமா?
 
       - label: nānga
         hint: -ōm
         cards:
           - english: we’re going (not you)
             tamil: nānga pōrōm
+            script: நாங்க போறோம்
           - english: are we going? (not you)
             tamil: nānga pōrōmā?
+            script: நாங்க போறோமா?
 
       - label: avan
         hint: -ān
         cards:
           - english: he’s going
             tamil: avan pōrān
+            script: அவன் போறான்
           - english: is he going?
             tamil: avan pōrānā?
+            script: அவன் போறானா?
 
       - heading: The hidden l comes back
         label: nīnga
@@ -51,25 +59,32 @@ tables:
         cards:
           - english: you’re going (several people)
             tamil: nīnga pōrīnga
+            script: நீங்க போறீங்க
           - english: are you going? (several people)
             tamil: nīnga pōrīngalā?
+            script: நீங்க போறீங்களா?
 
       - label: aval
         hint: -ā
         cards:
           - english: she’s going
             tamil: aval pōrā
+            script: அவள் போறா
           - english: is she going?
             tamil: aval pōrālā?
+            script: அவள் போறாளா?
 
       - label: avanga
         hint: -ānga
         cards:
           - english: they’re going
-            tamil: avanga pōrānga
-            note: Also polite for one person.
+            tamil:
+              text: avanga pōrānga
+              note: Also polite for one person.
+            script: அவங்க போறாங்க
           - english: are they going?
             tamil: avanga pōrāngalā?
+            script: அவங்க போறாங்களா?
 
       - heading: A hidden y comes back
         label: nī
@@ -77,5 +92,7 @@ tables:
         cards:
           - english: you’re going (one person)
             tamil: nī pōra
+            script: நீ போற
           - english: are you going? (one person)
             tamil: nī pōriyā?
+            script: நீ போறியா?

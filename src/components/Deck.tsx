@@ -13,12 +13,14 @@ type Props = {
   cards: DeckCard[]
   /** Arranges the cards in a table. */
   table?: Table
+  /** Fits at most two cards in a row, so that a sentence stays on one line. */
+  wide?: boolean
   /** Leaves the cards out of the buttons that turn them all. */
   apart?: boolean
 }
 
 /** A grid of flip cards. Nothing is scored or saved. */
-export function Deck({ cards, table, apart }: Props) {
+export function Deck({ cards, table, wide, apart }: Props) {
   const grouped = table?.rows.some((row) => row.group)
 
   const flipCard = (card: DeckCard) => (
@@ -31,7 +33,14 @@ export function Deck({ cards, table, apart }: Props) {
     />
   )
 
-  if (!table) return <CardGrid>{cards.map(flipCard)}</CardGrid>
+  if (!table)
+    return (
+      <CardGrid
+        className={wide ? 'grid-cols-[repeat(auto-fill,minmax(min(18rem,100%),1fr))]' : undefined}
+      >
+        {cards.map(flipCard)}
+      </CardGrid>
+    )
 
   return (
     <div

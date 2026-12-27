@@ -73,9 +73,10 @@ parts:
 
     sentences:
       - english: Is that your coffee?
-        tamil: adu unn-ōḍa kāpi-yā?
+        tamil:
+          text: adu unn-ōḍa kāpi-yā?
+          note: After i, a y steps in before -ā.
         meaning: that your coffee-?
-        note: After i, a y steps in before -ā.
       - english: This is our house. (yours and mine)
         tamil: idu namm-ōḍa vīḍu.
         meaning: this our house
@@ -141,15 +142,24 @@ parts:
 
       rows:
         - cards:
-            - english: this ___ (before a noun)
-              tamil: inda
-              note: inda vīḍu = this house
-            - english: that ___ (before a noun)
-              tamil: anda
-              note: anda vīḍu = that house
-            - english: which ___? (before a noun)
-              tamil: enda
-              note: enda vīḍu? = which house?
+            - english:
+                text: this ___
+                note: before a noun
+              tamil:
+                text: inda
+                note: inda vīḍu = this house
+            - english:
+                text: that ___
+                note: before a noun
+              tamil:
+                text: anda
+                note: anda vīḍu = that house
+            - english:
+                text: which ___?
+                note: before a noun
+              tamil:
+                text: enda
+                note: enda vīḍu? = which house?
 
     build:
       - change: Start with the thing
