@@ -27,11 +27,9 @@ tables:
         hint: nāmbal (we, with you)
         cards:
           - english: our
-            tamil: nammōḍa
-            script: நம்மோட
+            tamil: nambalōḍa
           - english: for us
-            tamil: namakku
-            script: நமக்கு
+            tamil: nambalkku
         
       - label: plural (excl.)
         hint: nāngal (we, without you)
@@ -121,6 +119,6 @@ tables:
         hint: ammā & appā (mom & dad)
         cards:
           - english: Mom's & Dad's
-            tamil: ammāvōḍayum appāvōḍayum
+            tamil: ammāvōḍum appāvōḍum
           - english: for Mom & Dad
-            tamil: ammāvukkum appōvukkum
+            tamil: ammāvukkum appāvukkum
