@@ -19,6 +19,10 @@ type Props = {
   apart?: boolean
 }
 
+/** The heading of a section of a table, with a line and a wide space between it and the last one. */
+const sectionHeading =
+  'col-span-full mt-8 mb-1 border-t-2 border-line pt-5 text-xl first-of-type:mt-0 first-of-type:border-0 first-of-type:pt-2'
+
 /** A grid of flip cards. Nothing is scored or saved. */
 export function Deck({ cards, table, wide, apart }: Props) {
   const grouped = table?.rows.some((row) => row.group)
@@ -63,13 +67,14 @@ export function Deck({ cards, table, wide, apart }: Props) {
       </div>
       {table.rows.map((row, i) => (
         <Fragment key={i}>
-          {row.group && <h2 className="col-span-full mt-3 mb-0 text-base">{row.group}</h2>}
+          {row.group && <h2 className={sectionHeading}>{row.group}</h2>}
           {table.sideTitles ? (
             <div className="flex flex-col justify-center">
               <span className="text-base font-semibold" lang="ta-Latn">
                 {row.title}
               </span>
-              <span className="text-sm text-muted">{row.hint}</span>
+              {/* A long hint wraps, so that it doesn't take width from the cards on a phone. */}
+              <span className="max-w-24 text-sm text-muted">{row.hint}</span>
             </div>
           ) : (
             row.title &&
@@ -81,7 +86,7 @@ export function Deck({ cards, table, wide, apart }: Props) {
                 )}
               </h3>
             ) : (
-              <h2 className="col-span-full mt-3 mb-0 text-base">
+              <h2 className={sectionHeading}>
                 {row.title}
                 {row.hint && (
                   <span className="block text-sm font-normal text-muted">{row.hint}</span>

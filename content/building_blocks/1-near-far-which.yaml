@@ -1,19 +1,19 @@
 # How to edit this page: see README.md in the content folder.
 
-title: Here, there, where?
-subtitle: i-, a-, e-
+title: Things in proximity
+subtitle: near & far
 
 tables:
   - columns:
       - title: i-
-        hint: here
+        hint: near
       - title: a-
-        hint: there
+        hint: far
       - title: e-
         hint: question
 
     rows:
-      - label: Noun (thing)
+      - label: Noun
         hint: து - du
         cards:
           - english: this
