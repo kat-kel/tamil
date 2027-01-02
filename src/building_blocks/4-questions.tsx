@@ -278,12 +278,12 @@ export default function Questions() {
           </Tamil>
         </StaticCard>
 
-        {/* Base 2 - eppolendu */}
+        {/* Base 2 - eppolēndu */}
         <StaticCard>
           <English>since when</English>
           <Tamil>
             <Highlight>eppo</Highlight>
-            <Highlight className="text-purple">le</Highlight>ndu
+            <Highlight className="text-purple">lē</Highlight>ndu
           </Tamil>
         </StaticCard>
 
@@ -304,14 +304,14 @@ export default function Questions() {
           </Card>
         </div>
 
-        {/* Example 2 - eppolendu */}
+        {/* Example 2 - eppolēndu */}
         <div className="col-start-2 grid">
           <Card>
             <English>how long have you been here?</English>
             <Tamil>
               <Box>
                 <Highlight>eppo</Highlight>
-                <Highlight className="text-purple">le</Highlight>ndu
+                <Highlight className="text-purple">lē</Highlight>ndu
               </Box>{' '}
               inga irukkē?
             </Tamil>
@@ -331,13 +331,11 @@ export default function Questions() {
           </Tamil>
         </StaticCard>
 
-        {/* Base 2 - engaindu */}
+        {/* Base 2 - engēndu */}
         <StaticCard>
           <English>from where</English>
           <Tamil>
-            <Highlight>enga</Highlight>
-            <Highlight className="text-purple">i</Highlight>
-            ndu
+            <Highlight>eng</Highlight>ēndu
           </Tamil>
         </StaticCard>
 
@@ -361,14 +359,12 @@ export default function Questions() {
             <English>where are you coming from?</English>
             <Tamil>
               <Box>
-                <Highlight>enga</Highlight>
-                <Highlight className="text-purple">i</Highlight>ndu
+                <Highlight>eng</Highlight>ēndu
               </Box>{' '}
               varē?
             </Tamil>
             <Script>
-              <Highlight>எங்க</Highlight>
-              <Highlight className="text-purple">யி</Highlight>ந்து வரே?
+              <Highlight>எங்கே</Highlight>ந்து வரே?
             </Script>
           </Card>
         </div>
