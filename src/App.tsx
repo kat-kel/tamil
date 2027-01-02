@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { CardPage } from './components/FlipCard'
 import { findLetter } from './data/alphabet'
-import { phrases, buildingBlocks, hasScript, type Section } from './data/speaking'
+import { buildingBlocks, type Section } from './data/speaking'
 import { Alphabet } from './pages/Alphabet'
 import { besideOf, SpeakingSection, SpeakingHome } from './pages/Speaking'
 
@@ -40,8 +40,8 @@ function useRoute() {
 
 /**
  * The pages a swipe goes to, either side of this one. Speaking is on the left of Reading, as in the
- * menu. Each lesson or building block has the one before it on its left and the one after it on its
- * right, as its Next link goes, and the Speaking home page beyond the first and the last.
+ * menu. Each building block has the one before it on its left and the one after it on its right, as
+ * its Next link goes, and the Speaking home page beyond the first and the last.
  */
 function besidePage(alphabet: boolean, section?: Section): { left?: string; right?: string } {
   if (alphabet) return { left: '#/speaking' }
@@ -125,7 +125,7 @@ export function App() {
   const [last, setLast] = useState<string>()
   if (open && open.letter !== last) setLast(open.letter)
   const alphabet = side === 'alphabet'
-  const section = [...phrases, ...buildingBlocks].find((s) => s.id === id)
+  const section = buildingBlocks.find((s) => s.id === id)
   useSwipeBetweenPages(besidePage(alphabet, section))
 
   let page
@@ -146,7 +146,7 @@ export function App() {
       <CardPage
         key={section.id}
         showScript={showScript}
-        onShowScript={hasScript(section) ? setShowScript : undefined}
+        onShowScript={section.hasScript ? setShowScript : undefined}
       >
         <SpeakingSection section={section} />
       </CardPage>

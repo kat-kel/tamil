@@ -71,7 +71,7 @@ test('zoomed in, a finger looks around the letter instead of closing it', async 
 test('on a lesson, a swipe across goes to the next one and back, even from a card', async ({
   page,
 }) => {
-  await page.goto('/#/speaking/wanting')
+  await page.goto('/#/speaking/near-far-which')
   const next = await page.getByRole('link', { name: /^Next:/ }).getAttribute('href')
   const onCard = async () => {
     const card = page.locator('button[aria-pressed]').first()
@@ -83,15 +83,15 @@ test('on a lesson, a swipe across goes to the next one and back, even from a car
   await expect(page).toHaveURL('/' + next)
   await expect(page.locator('html')).not.toHaveAttribute('data-swipe') // The slide has finished.
   await swipe(page, await onCard(), { across: 200 })
-  await expect(page).toHaveURL('/#/speaking/wanting')
+  await expect(page).toHaveURL('/#/speaking/near-far-which')
 })
 
 test('scrolling at a slant, or sliding the matrix, stays on the page', async ({ page }) => {
-  await page.goto('/#/speaking/wanting')
+  await page.goto('/#/speaking/near-far-which')
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
   await swipe(page, { x: 250, y: 600 }, { across: -100, down: -300 })
   await page.waitForTimeout(400) // As long as a slide takes.
-  await expect(page).toHaveURL('/#/speaking/wanting')
+  await expect(page).toHaveURL('/#/speaking/near-far-which')
 
   await page.goto('/#/alphabet')
   const letters = page.locator('#matrix-letters')

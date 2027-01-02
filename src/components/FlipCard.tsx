@@ -105,27 +105,18 @@ export function CardPage({ showScript = false, onShowScript, children }: CardPag
   )
 }
 
-type Size = 'card' | 'table' | 'build'
+type Size = 'table' | 'sentence'
 
-// A card in a table is smaller, and one in a list of steps is as wide as the list.
-const sizes: Record<Size, { card: string; face: string }> = {
-  card: { card: '', face: 'min-h-28 p-3 text-lg' },
-  table: {
-    card: '',
-    face: 'min-h-22 px-1 py-2 text-base max-xs:text-xs',
-  },
-  build: { card: 'mt-1 w-full', face: 'min-h-20 p-3 text-lg' },
+// A card in a column is taller, so that it is easy to tap, and its words are smaller on a phone.
+const sizes: Record<Size, string> = {
+  table: 'min-h-22 px-1 py-2 text-base max-xs:text-xs',
+  sentence: 'min-h-16 px-3 py-2 text-base',
 }
 
 type Props = {
   front: ReactNode
   back: ReactNode
-  size?: Size
-  /**
-   * Leaves the card out of the buttons that turn them all, and starts it on its front: a card with
-   * Tamil on both sides, a question with its answers on the back.
-   */
-  apart?: boolean
+  size: Size
 }
 
 // The side turned away is also made invisible, halfway through the turn, when the card is edge-on.
@@ -134,12 +125,10 @@ type Props = {
 const face =
   'col-start-1 row-start-1 flex flex-col items-center justify-center gap-1.5 rounded-xl border border-line backface-hidden transition-[visibility] delay-200 duration-0 motion-reduce:delay-0'
 
-export function FlipCard({ front, back, size = 'card', apart }: Props) {
+export function FlipCard({ front, back, size }: Props) {
   // Each card starts on its Tamil side, which is its back.
-  const [flipped, setFlipped] = useState(!apart)
-  const all = useContext(TurnAll)
-  const turn = apart ? undefined : all?.turn
-  const count = apart ? undefined : all?.count
+  const [flipped, setFlipped] = useState(true)
+  const { turn, count } = useContext(TurnAll) ?? {}
 
   useEffect(() => {
     if (turn) setFlipped(turn.flipped)
@@ -153,20 +142,20 @@ export function FlipCard({ front, back, size = 'card', apart }: Props) {
   return (
     <button
       type="button"
-      className={`group perspective-midrange ${sizes[size].card}`}
+      className="group perspective-midrange"
       aria-pressed={flipped}
       onClick={() => setFlipped(!flipped)}
     >
       {/* Both faces share one grid cell, so the card is as tall as the taller face. */}
       <span className="grid h-full transition-transform duration-400 ease-in-out transform-3d group-aria-pressed:rotate-y-180 motion-reduce:transition-none">
         <span
-          className={`${face} ${sizes[size].face} bg-surface group-aria-pressed:invisible`}
+          className={`${face} ${sizes[size]} bg-surface group-aria-pressed:invisible`}
           aria-hidden={flipped}
         >
           {front}
         </span>
         <span
-          className={`${face} ${sizes[size].face} invisible rotate-y-180 bg-back group-aria-pressed:visible`}
+          className={`${face} ${sizes[size]} invisible rotate-y-180 bg-back group-aria-pressed:visible`}
           aria-hidden={!flipped}
         >
           {back}

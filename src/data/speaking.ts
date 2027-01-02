@@ -1,22 +1,31 @@
-// Loads the Speaking pages from the YAML files in content/. To change a card, edit those.
-// tools/content.ts checks each file and turns it into a Section.
+// Loads the Speaking pages from src/building_blocks/. To change a card, edit those files.
 
-import type { Section } from './cards'
+import type { ComponentType } from 'react'
 
-export * from './cards'
+/** What each file in src/building_blocks/ exports. */
+type PageFile = {
+  title: string
+  /** Says what the page practises. Shown on its tile. */
+  subtitle: string
+  /** Whether any card has Tamil script, for the Script button. */
+  hasScript: boolean
+  default: ComponentType
+}
 
-/** In the order of the number at the start of each file name. */
-const inOrder = (files: Record<string, Section>): Section[] =>
-  Object.entries(files)
-    .sort(([a], [b]) => a.localeCompare(b, 'en', { numeric: true }))
-    .map(([, section]) => section)
+export type Section = Omit<PageFile, 'default'> & { id: string; Content: ComponentType }
 
-/** In teaching order: each lesson only relies on the ones before it. */
-export const phrases = inOrder(
-  import.meta.glob('/content/phrases/*.yaml', { eager: true, import: 'default' }),
-)
+const files = import.meta.glob<PageFile>('/src/building_blocks/*.tsx', { eager: true })
 
-/** Reference pages that show a whole pattern side by side. */
-export const buildingBlocks = inOrder(
-  import.meta.glob('/content/building_blocks/*.yaml', { eager: true, import: 'default' }),
-)
+/**
+ * Reference pages that show a whole pattern side by side, in the order of the number at the start of
+ * each file name. “3-questions.tsx” is the page “questions”.
+ */
+export const buildingBlocks: Section[] = Object.entries(files)
+  .sort(([a], [b]) => a.localeCompare(b, 'en', { numeric: true }))
+  .map(([file, { default: Content, title, subtitle, hasScript }]) => ({
+    id: file.match(/\d+-([a-z-]+)\.tsx$/)![1],
+    title,
+    subtitle,
+    hasScript,
+    Content,
+  }))
