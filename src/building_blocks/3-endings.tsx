@@ -149,93 +149,84 @@ export default function Endings() {
         </Card>
 
         <SectionHeading>
-          From a place<Hint>ந்து - ndu</Hint>
+          From a place<Hint>ஏந்து - ēndu</Hint>
         </SectionHeading>
         <StaticCard>
           <English>from here</English>
           <Tamil>
-            inga<Highlight className="text-purple">i</Highlight>
-            <Highlight>ndu</Highlight>
+            ing<Highlight>ēndu</Highlight>
           </Tamil>
         </StaticCard>
         <StaticCard>
           <English>from there</English>
           <Tamil>
-            anga<Highlight className="text-purple">i</Highlight>
-            <Highlight>ndu</Highlight>
+            ang<Highlight>ēndu</Highlight>
           </Tamil>
         </StaticCard>
         <StaticCard>
           <English>from where</English>
           <Tamil>
-            enga<Highlight className="text-purple">i</Highlight>
-            <Highlight>ndu</Highlight>
+            eng<Highlight>ēndu</Highlight>
           </Tamil>
         </StaticCard>
         <Card>
           <English>it’s very far from here</English>
           <Tamil>
             <Box>
-              inga<Highlight className="text-purple">i</Highlight>
-              <Highlight>ndu</Highlight>
+              ing<Highlight>ēndu</Highlight>
             </Box>{' '}
             romba dūram
           </Tamil>
           <Script>
-            இங்க<Highlight className="text-purple">யி</Highlight>
-            <Highlight>ந்து</Highlight> ரொம்ப தூரம்
+            இங்<Highlight>கேந்து</Highlight> ரொம்ப தூரம்
           </Script>
         </Card>
         <Card>
           <English>I came from there</English>
           <Tamil>
             <Box>
-              anga<Highlight className="text-purple">i</Highlight>
-              <Highlight>ndu</Highlight>
+              ang<Highlight>ēndu</Highlight>
             </Box>{' '}
             vandēn
           </Tamil>
           <Script>
-            அங்க<Highlight className="text-purple">யி</Highlight>
-            <Highlight>ந்து</Highlight> வந்தேன்
+            அங்<Highlight>கேந்து</Highlight> வந்தேன்
           </Script>
         </Card>
         <Card>
           <English>where did you come from?</English>
           <Tamil>
             <Box>
-              enga<Highlight className="text-purple">i</Highlight>
-              <Highlight>ndu</Highlight>
+              eng<Highlight>ēndu</Highlight>
             </Box>{' '}
             vandē?
           </Tamil>
           <Script>
-            எங்க<Highlight className="text-purple">யி</Highlight>
-            <Highlight>ந்து</Highlight> வந்தே?
+            எங்<Highlight>கேந்து</Highlight> வந்தே?
           </Script>
         </Card>
 
         <SectionHeading>
-          Since a time<Hint>லேந்து - lendu</Hint>
+          Since a time<Hint>லேந்து - lēndu</Hint>
         </SectionHeading>
         <StaticCard>
           <English>from now on</English>
           <Tamil>
-            ippo<Highlight className="text-purple">le</Highlight>
+            ippo<Highlight className="text-purple">lē</Highlight>
             <Highlight>ndu</Highlight>
           </Tamil>
         </StaticCard>
         <StaticCard>
           <English>since then</English>
           <Tamil>
-            appo<Highlight className="text-purple">le</Highlight>
+            appo<Highlight className="text-purple">lē</Highlight>
             <Highlight>ndu</Highlight>
           </Tamil>
         </StaticCard>
         <StaticCard>
           <English>since when</English>
           <Tamil>
-            eppo<Highlight className="text-purple">le</Highlight>
+            eppo<Highlight className="text-purple">lē</Highlight>
             <Highlight>ndu</Highlight>
           </Tamil>
         </StaticCard>
@@ -243,7 +234,7 @@ export default function Endings() {
           <English>let’s speak Tamil from now on</English>
           <Tamil>
             <Box>
-              ippo<Highlight className="text-purple">le</Highlight>
+              ippo<Highlight className="text-purple">lē</Highlight>
               <Highlight>ndu</Highlight>
             </Box>{' '}
             tamizh pēsalām
@@ -257,7 +248,7 @@ export default function Endings() {
           <English>I’ve been here since then</English>
           <Tamil>
             <Box>
-              appo<Highlight className="text-purple">le</Highlight>
+              appo<Highlight className="text-purple">lē</Highlight>
               <Highlight>ndu</Highlight>
             </Box>{' '}
             inga irukkēn
@@ -271,7 +262,7 @@ export default function Endings() {
           <English>since when have you known?</English>
           <Tamil>
             <Box>
-              eppo<Highlight className="text-purple">le</Highlight>
+              eppo<Highlight className="text-purple">lē</Highlight>
               <Highlight>ndu</Highlight>
             </Box>{' '}
             teriyum?
