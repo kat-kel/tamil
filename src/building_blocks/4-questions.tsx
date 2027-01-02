@@ -13,7 +13,7 @@ import {
 } from '../components/lesson'
 
 export const title = 'Questions'
-export const subtitle = 'What, where, when, how, who'
+export const subtitle = 'What, why, where, when, how, who'
 
 export default function Questions() {
   return (
@@ -114,7 +114,7 @@ export default function Questions() {
         </StaticCard>
         {/* Base 3 - edukku */}
         <StaticCard>
-          <English>for which</English>
+          <English>what for / why</English>
           <Tamil>
             <Highlight>edu</Highlight>kku
           </Tamil>
@@ -138,7 +138,7 @@ export default function Questions() {
           <Tamil>
             idu{' '}
             <Box>
-              <Highlight>edu</Highlight>kūda
+              <Highlight>edu</Highlight>kūḍa
             </Box>{' '}
             nallā irukkum?
           </Tamil>
@@ -157,7 +157,7 @@ export default function Questions() {
             ?
           </Tamil>
           <Script>
-            இது <Highlight>எது</Highlight>க்கு
+            இது <Highlight>எது</Highlight>க்கு?
           </Script>
         </Card>
 
@@ -214,11 +214,35 @@ export default function Questions() {
           </Card>
         </div>
 
+        <SectionHeading>Why</SectionHeading>
+        {/* Base 1 - ēn */}
+        <StaticCard>
+          <English>why</English>
+          <Tamil>
+            <Highlight>ēn</Highlight>
+          </Tamil>
+        </StaticCard>
+        {/* Example 1 - ēn */}
+        <div className="col-start-1 grid">
+          <Card>
+            <English>why are you crying?</English>
+            <Tamil>
+              <Box>
+                <Highlight>ēn</Highlight>
+              </Box>{' '}
+              azharē?
+            </Tamil>
+            <Script>
+              <Highlight>ஏன்</Highlight> அழறே?
+            </Script>
+          </Card>
+        </div>
+
         <SectionHeading>How</SectionHeading>
         <StaticCard>
           <English>how</English>
           <Tamil>
-            <Highlight>eppadi</Highlight>
+            <Highlight>eppaḍi</Highlight>
           </Tamil>
         </StaticCard>
         <div className="col-start-1 grid">
@@ -226,9 +250,9 @@ export default function Questions() {
             <English>How must I do this?</English>
             <Tamil>
               <Box>
-                <Highlight>eppadi</Highlight>
+                <Highlight>eppaḍi</Highlight>
               </Box>{' '}
-              pannanum?
+              paṇṇaṇum?
             </Tamil>
             <Script>
               <Highlight>எப்படி</Highlight> பண்ணணும்?
@@ -289,7 +313,7 @@ export default function Questions() {
                 <Highlight>eppo</Highlight>
                 <Highlight className="text-purple">le</Highlight>ndu
               </Box>{' '}
-              inga irrukē?
+              inga irukkē?
             </Tamil>
             <Script>
               <Highlight>எப்போ</Highlight>

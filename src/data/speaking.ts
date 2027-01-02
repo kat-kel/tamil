@@ -16,7 +16,7 @@ const files = import.meta.glob<PageFile>('/src/building_blocks/*.tsx', { eager: 
 
 /**
  * Reference pages that show a whole pattern side by side, in the order of the number at the start of
- * each file name. “3-questions.tsx” is the page “questions”.
+ * each file name. “4-questions.tsx” is the page “questions”.
  */
 export const buildingBlocks: Section[] = Object.entries(files)
   .sort(([a], [b]) => a.localeCompare(b, 'en', { numeric: true }))
