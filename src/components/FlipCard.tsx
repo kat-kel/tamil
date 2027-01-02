@@ -167,3 +167,18 @@ export function Card({ children }: WordsProps) {
     </button>
   )
 }
+
+/**
+ * A card that doesn't turn over. In it go `Tamil` and `English`, and it shows both, the English as a
+ * hint under the Tamil. It has no `Script`, which would be a third thing to read.
+ */
+export function StaticCard({ children }: WordsProps) {
+  return (
+    <div className="flex min-h-22 flex-col items-center justify-center gap-1.5 rounded-xl border border-line bg-page px-1 py-2 text-center text-base max-xs:text-xs">
+      <Side value="back">{children}</Side>
+      <span className="text-sm text-muted *:font-normal max-xs:text-xs">
+        <Side value="front">{children}</Side>
+      </span>
+    </div>
+  )
+}

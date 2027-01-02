@@ -1,7 +1,7 @@
 // What the pages in src/building_blocks/ are made of. Lay these out with plain HTML and Tailwind.
 
 import type { ReactNode } from 'react'
-export { Card, English, Script, Tamil } from './FlipCard'
+export { Card, English, Script, StaticCard, Tamil } from './FlipCard'
 
 type HighlightProps = { className?: string; children: ReactNode }
 
