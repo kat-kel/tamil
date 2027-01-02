@@ -225,15 +225,15 @@ export default function Questions() {
         {/* Example 1 - ēn */}
         <div className="col-start-1 grid">
           <Card>
-            <English>why are you crying?</English>
+            <English>why are you laughing?</English>
             <Tamil>
               <Box>
                 <Highlight>ēn</Highlight>
               </Box>{' '}
-              azharē?
+              sirikkirē?
             </Tamil>
             <Script>
-              <Highlight>ஏன்</Highlight> அழறே?
+              <Highlight>ஏன்</Highlight> சிரிக்கிறே?
             </Script>
           </Card>
         </div>
