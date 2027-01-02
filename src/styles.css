@@ -17,8 +17,11 @@
   /* Yellow is too pale for text on white: use it for fills, with on-accent text. */
   --color-accent: light-dark(#ffd52e, #ffd94a);
   --color-on-accent: #101512;
-  /* The vowel sign inside a letter of the alphabet. */
+  /* The vowel sign inside a letter of the alphabet, and a highlight in a word. */
   --color-sign: light-dark(#c62828, #ffd94a);
+  /* Other highlights, such as <Highlight className="text-blue">. */
+  --color-blue: light-dark(#1447e6, #8ec5ff);
+  --color-purple: light-dark(#8200db, #dab2ff);
   /*
    * The most common letters (high frequency), so the eye goes to them first.
    */

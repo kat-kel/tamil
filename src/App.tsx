@@ -142,12 +142,8 @@ export function App() {
     )
   else if (section)
     page = (
-      // The key starts each section afresh, with its cards on the front.
-      <CardPage
-        key={section.id}
-        showScript={showScript}
-        onShowScript={section.hasScript ? setShowScript : undefined}
-      >
+      // The key starts each section afresh, with its cards on their Tamil side.
+      <CardPage key={section.id} showScript={showScript} onShowScript={setShowScript}>
         <SpeakingSection section={section} />
       </CardPage>
     )

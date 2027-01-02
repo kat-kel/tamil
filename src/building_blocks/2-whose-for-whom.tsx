@@ -1,100 +1,248 @@
-import { Card, ColumnTitle, ColumnTitles, Hl, RowLabel, SectionHeading } from '../components/lesson'
+import {
+  Card,
+  ColumnTitle,
+  ColumnTitles,
+  English,
+  Highlight,
+  Hint,
+  RowLabel,
+  Script,
+  SectionHeading,
+  Tamil,
+} from '../components/lesson'
 
 export const title = 'Belonging'
 export const subtitle = 'whose & for whom'
-export const hasScript = true
 
 export default function WhoseForWhom() {
   return (
     <div className="grid grid-cols-[max-content_repeat(2,minmax(0,1fr))] gap-2">
       <ColumnTitles>
         <span />
-        <ColumnTitle hint="genitive (belongs to)">-ōḍa</ColumnTitle>
-        <ColumnTitle hint="dative (is for)">-kku</ColumnTitle>
+        <ColumnTitle>
+          -ōḍa
+          <Hint>
+            belongs to
+            <br />(<span className="italic">"with" in speech</span>)
+          </Hint>
+        </ColumnTitle>
+        <ColumnTitle>
+          -kku
+          <Hint>is for</Hint>
+        </ColumnTitle>
       </ColumnTitles>
 
       <SectionHeading>First person</SectionHeading>
-      <RowLabel hint="nān (me)">singular</RowLabel>
-      <Card en="my" script="என்னோட">
-        <Hl>enn</Hl>ōḍa
+      <RowLabel>
+        singular
+        <Hint>nān (me)</Hint>
+      </RowLabel>
+      <Card>
+        <English>my</English>
+        <Tamil>
+          <Highlight>enn</Highlight>ōḍa
+        </Tamil>
+        <Script>என்னோட</Script>
       </Card>
-      <Card en="for me" script="எனக்கு">
-        <Hl>ena</Hl>kku
+      <Card>
+        <English>for me</English>
+        <Tamil>
+          <Highlight>ena</Highlight>kku
+        </Tamil>
+        <Script>எனக்கு</Script>
       </Card>
-      <RowLabel hint="nāmbal (we, with you)">plural (incl.)</RowLabel>
-      <Card en="our">
-        <Hl>nambal</Hl>ōḍa
+      <RowLabel>
+        plural (incl.)
+        <Hint>nāmbal (we, with you)</Hint>
+      </RowLabel>
+      <Card>
+        <English>our</English>
+        <Tamil>
+          <Highlight>nambal</Highlight>ōḍa
+        </Tamil>
       </Card>
-      <Card en="for us">
-        <Hl>nambal</Hl>kku
+      <Card>
+        <English>for us</English>
+        <Tamil>
+          <Highlight>nambal</Highlight>kku
+        </Tamil>
       </Card>
-      <RowLabel hint="nāngal (we, without you)">plural (excl.)</RowLabel>
-      <Card en="our" script="எங்களோட">
-        <Hl>engal</Hl>ōḍa
+      <RowLabel>
+        plural (excl.)
+        <Hint>nāngal (we, without you)</Hint>
+      </RowLabel>
+      <Card>
+        <English>our</English>
+        <Tamil>
+          <Highlight>engal</Highlight>ōḍa
+        </Tamil>
+        <Script>எங்களோட</Script>
       </Card>
-      <Card en="for us" script="எங்களுக்கு">
-        <Hl>engalu</Hl>kku
+      <Card>
+        <English>for us</English>
+        <Tamil>
+          <Highlight>engalu</Highlight>kku
+        </Tamil>
+        <Script>எங்களுக்கு</Script>
       </Card>
 
       <SectionHeading>Second person</SectionHeading>
-      <RowLabel hint="nī (you)">singular</RowLabel>
-      <Card en="your" script="உன்னோட">
-        <Hl>unn</Hl>ōḍa
+      <RowLabel>
+        singular
+        <Hint>nī (you)</Hint>
+      </RowLabel>
+      <Card>
+        <English>your</English>
+        <Tamil>
+          <Highlight>unn</Highlight>ōḍa
+        </Tamil>
+        <Script>உன்னோட</Script>
       </Card>
-      <Card en="for you" script="உனக்கு">
-        <Hl>una</Hl>kku
+      <Card>
+        <English>for you</English>
+        <Tamil>
+          <Highlight>una</Highlight>kku
+        </Tamil>
+        <Script>உனக்கு</Script>
       </Card>
-      <RowLabel hint="nīngal (you all)">plural</RowLabel>
-      <Card en="your" script="உங்களோட">
-        <Hl>ungal</Hl>ōḍa
+      <RowLabel>
+        plural
+        <Hint>nīngal (you all)</Hint>
+      </RowLabel>
+      <Card>
+        <English>your</English>
+        <Tamil>
+          <Highlight>ungal</Highlight>ōḍa
+        </Tamil>
+        <Script>உங்களோட</Script>
       </Card>
-      <Card en="for you" script="உங்களுக்கு">
-        <Hl>ungalu</Hl>kku
+      <Card>
+        <English>for you</English>
+        <Tamil>
+          <Highlight>ungalu</Highlight>kku
+        </Tamil>
+        <Script>உங்களுக்கு</Script>
       </Card>
 
       <SectionHeading>Third person</SectionHeading>
-      <RowLabel hint="aval (she)">singular (fem.)</RowLabel>
-      <Card en="her" script="அவளோட">
-        <Hl>aval</Hl>ōḍa
+      <RowLabel>
+        singular (fem.)
+        <Hint>aval (she)</Hint>
+      </RowLabel>
+      <Card>
+        <English>her</English>
+        <Tamil>
+          <Highlight>aval</Highlight>ōḍa
+        </Tamil>
+        <Script>அவளோட</Script>
       </Card>
-      <Card en="for her" script="அவளுக்கு">
-        <Hl>avalu</Hl>kku
+      <Card>
+        <English>for her</English>
+        <Tamil>
+          <Highlight>avalu</Highlight>kku
+        </Tamil>
+        <Script>அவளுக்கு</Script>
       </Card>
-      <RowLabel hint="avan (he)">singular (mas.)</RowLabel>
-      <Card en="his" script="அவனோட">
-        <Hl>avan</Hl>ōḍa
+      <RowLabel>
+        singular (mas.)
+        <Hint>avan (he)</Hint>
+      </RowLabel>
+      <Card>
+        <English>his</English>
+        <Tamil>
+          <Highlight>avan</Highlight>ōḍa
+        </Tamil>
+        <Script>அவனோட</Script>
       </Card>
-      <Card en="for him" script="அவனுக்கு">
-        <Hl>avanu</Hl>kku
+      <Card>
+        <English>for him</English>
+        <Tamil>
+          <Highlight>avanu</Highlight>kku
+        </Tamil>
+        <Script>அவனுக்கு</Script>
       </Card>
-      <RowLabel hint="avangal">plural</RowLabel>
-      <Card en="their" script="அவங்களோட">
-        <Hl>avangal</Hl>ōḍa
+      <RowLabel>
+        plural
+        <Hint>avangal</Hint>
+      </RowLabel>
+      <Card>
+        <English>their</English>
+        <Tamil>
+          <Highlight>avangal</Highlight>ōḍa
+        </Tamil>
+        <Script>அவங்களோட</Script>
       </Card>
-      <Card en="for them" script="அவங்களுக்கு">
-        <Hl>avangalu</Hl>kku
+      <Card>
+        <English>for them</English>
+        <Tamil>
+          <Highlight>avangalu</Highlight>kku
+        </Tamil>
+        <Script>அவங்களுக்கு</Script>
       </Card>
 
       <SectionHeading>Question</SectionHeading>
-      <RowLabel hint="yāru">who</RowLabel>
-      <Card en="whose?" script="யாரோட">
-        <Hl>yār</Hl>ōḍa
+      <RowLabel>
+        who
+        <Hint>yāru</Hint>
+      </RowLabel>
+      <Card>
+        <English>whose?</English>
+        <Tamil>
+          <Highlight>yār</Highlight>ōḍa
+        </Tamil>
+        <Script>யாரோட</Script>
       </Card>
-      <Card en="for whom?" script="யாருக்கு">
-        <Hl>yāru</Hl>kku
+      <Card>
+        <English>for whom?</English>
+        <Tamil>
+          <Highlight>yāru</Highlight>kku
+        </Tamil>
+        <Script>யாருக்கு</Script>
       </Card>
 
       <SectionHeading>Nouns &amp; names</SectionHeading>
-      <RowLabel hint="ammā (mom)">singular</RowLabel>
-      <Card en="Mom’s" script="அம்மாவோட">
-        <Hl>ammāv</Hl>ōḍa
+      <RowLabel>
+        singular
+        <Hint>ammā (mom)</Hint>
+      </RowLabel>
+      <Card>
+        <English>Mom’s</English>
+        <Tamil>
+          <Highlight>ammāv</Highlight>ōḍa
+        </Tamil>
+        <Script>அம்மாவோட</Script>
       </Card>
-      <Card en="for Mom" script="அம்மாவுக்கு">
-        <Hl>ammāvu</Hl>kku
+      <Card>
+        <English>for Mom</English>
+        <Tamil>
+          <Highlight>ammāvu</Highlight>kku
+        </Tamil>
+        <Script>அம்மாவுக்கு</Script>
       </Card>
-      <RowLabel hint="ammā & appā (mom & dad)">plural</RowLabel>
-      <Card en="Mom's & Dad's">ammāvōḍum appāvōḍum</Card>
-      <Card en="for Mom & Dad">ammāvukkum appāvukkum</Card>
+      <RowLabel>
+        plural
+        <Hint>ammā &amp; appā (mom &amp; dad)</Hint>
+      </RowLabel>
+      <Card>
+        <English>Mom's &amp; Dad's</English>
+        <Tamil>
+          <Highlight>ammāv</Highlight>
+          ōḍ<Highlight className="text-purple">um</Highlight>
+          <br />
+          <Highlight>appāv</Highlight>
+          ōḍ<Highlight className="text-purple">um</Highlight>
+        </Tamil>
+      </Card>
+      <Card>
+        <English>for Mom &amp; Dad</English>
+        <Tamil>
+          <Highlight>ammāvu</Highlight>
+          kk<Highlight className="text-purple">um</Highlight>
+          <br />
+          <Highlight>appāvu</Highlight>
+          kk<Highlight className="text-purple">um</Highlight>
+        </Tamil>
+      </Card>
     </div>
   )
 }

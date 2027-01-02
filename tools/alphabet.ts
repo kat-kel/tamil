@@ -42,7 +42,7 @@ export function readAlphabet(text: string): { examples?: Examples; problems: str
   const examples: Examples = {}
 
   if (typeof contents !== 'object' || contents === null || Array.isArray(contents)) {
-    problem([], 'expected a letter on each line, such as “கா kā: காய் = vegetable”.')
+    problem([], 'expected a letter on each line, such as “கா: காய் kāy = vegetable”.')
     return { problems: yaml.problems() }
   }
   const file = contents as Record<string, unknown>
@@ -86,7 +86,7 @@ export function readAlphabet(text: string): { examples?: Examples; problems: str
       continue
     }
     // A root with the dot has a word for each way it is used.
-    const uses = fields(value, [letter], [], [...dotUses])
+    const uses = fields(value, [letter], dotUses)
     for (const use of dotUses) {
       if (uses[use] !== undefined && uses[use] !== null) example(uses, use, [letter], letter, use)
     }

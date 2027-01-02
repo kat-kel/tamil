@@ -1,4 +1,4 @@
-import { CardGrid, RiverBanner, StickyTitle } from '../components/ui'
+import { RiverBanner, StickyTitle } from '../components/ui'
 import { buildingBlocks, type Section } from '../data/speaking'
 
 const tile =
@@ -9,7 +9,7 @@ export function SpeakingHome() {
     <section className="relative">
       <RiverBanner />
       <StickyTitle>Building Blocks</StickyTitle>
-      <CardGrid as="ul" className="my-4">
+      <ul className="my-4 grid grid-cols-[repeat(auto-fill,minmax(min(14rem,100%),1fr))] gap-3">
         {buildingBlocks.map((s) => (
           <li key={s.id}>
             <a className={tile} href={`#/speaking/${s.id}`}>
@@ -18,7 +18,7 @@ export function SpeakingHome() {
             </a>
           </li>
         ))}
-      </CardGrid>
+      </ul>
     </section>
   )
 }

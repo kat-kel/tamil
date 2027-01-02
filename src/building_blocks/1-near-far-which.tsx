@@ -1,71 +1,164 @@
-import { Card, ColumnTitle, ColumnTitles, Hl, SectionHeading } from '../components/lesson'
+import {
+  Card,
+  ColumnTitle,
+  ColumnTitles,
+  English,
+  Highlight,
+  Hint,
+  Script,
+  SectionHeading,
+  Tamil,
+} from '../components/lesson'
 
 export const title = 'Things in proximity'
 export const subtitle = 'near & far'
-export const hasScript = true
 
 export default function NearFarWhich() {
   return (
     <div className="grid grid-cols-3 gap-2">
       <ColumnTitles>
-        <ColumnTitle hint="near">i-</ColumnTitle>
-        <ColumnTitle hint="far">a-</ColumnTitle>
-        <ColumnTitle hint="question">e-</ColumnTitle>
+        <ColumnTitle>
+          i-
+          <Hint>near</Hint>
+        </ColumnTitle>
+        <ColumnTitle>
+          a-
+          <Hint>far</Hint>
+        </ColumnTitle>
+        <ColumnTitle>
+          e-
+          <Hint>question</Hint>
+        </ColumnTitle>
       </ColumnTitles>
 
-      <SectionHeading hint="து - du">Noun</SectionHeading>
-      <Card en="this" script="இது">
-        i<Hl>du</Hl>
+      <SectionHeading>
+        Noun
+        <Hint>து - du</Hint>
+      </SectionHeading>
+      <Card>
+        <English>this</English>
+        <Tamil>
+          i<Highlight>du</Highlight>
+        </Tamil>
+        <Script>இது</Script>
       </Card>
-      <Card en="that" script="அது">
-        a<Hl>du</Hl>
+      <Card>
+        <English>that</English>
+        <Tamil>
+          a<Highlight>du</Highlight>
+        </Tamil>
+        <Script>அது</Script>
       </Card>
-      <Card en="which one?" script="எது?">
-        e<Hl>du</Hl>?
-      </Card>
-
-      <SectionHeading hint="ந்த - nda">Determiner</SectionHeading>
-      <Card en="this ___" script="இந்த ___">
-        i<Hl>nda</Hl> ___
-      </Card>
-      <Card en="that ___" script="அந்த ___">
-        a<Hl>nda</Hl> ___
-      </Card>
-      <Card en="which ___?" script="எந்த ___?">
-        e<Hl>nda</Hl> ___?
-      </Card>
-
-      <SectionHeading hint="ங்க - nga">Place</SectionHeading>
-      <Card en="here" script="இங்க">
-        i<Hl>nga</Hl>
-      </Card>
-      <Card en="there" script="அங்க">
-        a<Hl>nga</Hl>
-      </Card>
-      <Card en="where?" script="எங்க?">
-        e<Hl>nga</Hl>?
+      <Card>
+        <English>which one?</English>
+        <Tamil>
+          e<Highlight>du</Highlight>?
+        </Tamil>
+        <Script>எது?</Script>
       </Card>
 
-      <SectionHeading hint="ப்போ - ppo">Time</SectionHeading>
-      <Card en="now" script="இப்போ">
-        i<Hl>ppo</Hl>
+      <SectionHeading>
+        Determiner
+        <Hint>ந்த - nda</Hint>
+      </SectionHeading>
+      <Card>
+        <English>this ___</English>
+        <Tamil>
+          i<Highlight>nda</Highlight> ___
+        </Tamil>
+        <Script>இந்த ___</Script>
       </Card>
-      <Card en="then" script="அப்போ">
-        a<Hl>ppo</Hl>
+      <Card>
+        <English>that ___</English>
+        <Tamil>
+          a<Highlight>nda</Highlight> ___
+        </Tamil>
+        <Script>அந்த ___</Script>
       </Card>
-      <Card en="when?" script="எப்போ?">
-        e<Hl>ppo</Hl>?
+      <Card>
+        <English>which ___?</English>
+        <Tamil>
+          e<Highlight>nda</Highlight> ___?
+        </Tamil>
+        <Script>எந்த ___?</Script>
       </Card>
 
-      <SectionHeading hint="ப்படி - ppaḍi">Manner (How)</SectionHeading>
-      <Card en="like this / this way" script="இப்படி">
-        i<Hl>ppaḍi</Hl>
+      <SectionHeading>
+        Place
+        <Hint>ங்க - nga</Hint>
+      </SectionHeading>
+      <Card>
+        <English>here</English>
+        <Tamil>
+          i<Highlight>nga</Highlight>
+        </Tamil>
+        <Script>இங்க</Script>
       </Card>
-      <Card en="like that / that way" script="அப்படி">
-        a<Hl>ppaḍi</Hl>
+      <Card>
+        <English>there</English>
+        <Tamil>
+          a<Highlight>nga</Highlight>
+        </Tamil>
+        <Script>அங்க</Script>
       </Card>
-      <Card en="how?" script="எப்படி?">
-        e<Hl>ppaḍi</Hl>?
+      <Card>
+        <English>where?</English>
+        <Tamil>
+          e<Highlight>nga</Highlight>?
+        </Tamil>
+        <Script>எங்க?</Script>
+      </Card>
+
+      <SectionHeading>
+        Time
+        <Hint>ப்போ - ppo</Hint>
+      </SectionHeading>
+      <Card>
+        <English>now</English>
+        <Tamil>
+          i<Highlight>ppo</Highlight>
+        </Tamil>
+        <Script>இப்போ</Script>
+      </Card>
+      <Card>
+        <English>then</English>
+        <Tamil>
+          a<Highlight>ppo</Highlight>
+        </Tamil>
+        <Script>அப்போ</Script>
+      </Card>
+      <Card>
+        <English>when?</English>
+        <Tamil>
+          e<Highlight>ppo</Highlight>?
+        </Tamil>
+        <Script>எப்போ?</Script>
+      </Card>
+
+      <SectionHeading>
+        Manner (How)
+        <Hint>ப்படி - ppaḍi</Hint>
+      </SectionHeading>
+      <Card>
+        <English>like this / this way</English>
+        <Tamil>
+          i<Highlight>ppaḍi</Highlight>
+        </Tamil>
+        <Script>இப்படி</Script>
+      </Card>
+      <Card>
+        <English>like that / that way</English>
+        <Tamil>
+          a<Highlight>ppaḍi</Highlight>
+        </Tamil>
+        <Script>அப்படி</Script>
+      </Card>
+      <Card>
+        <English>how?</English>
+        <Tamil>
+          e<Highlight>ppaḍi</Highlight>?
+        </Tamil>
+        <Script>எப்படி?</Script>
       </Card>
     </div>
   )

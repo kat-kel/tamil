@@ -1,12 +1,5 @@
 import { clsx, type ClassValue } from 'clsx'
-import {
-  useEffect,
-  useRef,
-  useState,
-  type ComponentProps,
-  type ElementType,
-  type ReactNode,
-} from 'react'
+import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from 'react'
 import { twMerge } from 'tailwind-merge'
 import * as kaveri from '../data/kaveri'
 
@@ -18,7 +11,7 @@ export const roughly = (n: number) =>
   (n < 10 ? Math.round(n) : Number(n.toPrecision(2))).toLocaleString('en')
 
 /** Joins class names, and lets a later one win over an earlier one that sets the same thing. */
-export const cn = (...classes: ClassValue[]) => twMerge(clsx(classes))
+const cn = (...classes: ClassValue[]) => twMerge(clsx(classes))
 
 const looks = {
   /** A small bordered button, which turns yellow when it is the one picked. */
@@ -75,23 +68,6 @@ export const closedEye = (
     />
   </svg>
 )
-
-/** As many columns of the same width as fit. */
-export function CardGrid({
-  as: Tag = 'div',
-  className,
-  ...props
-}: ComponentProps<'div'> & { as?: ElementType }) {
-  return (
-    <Tag
-      className={cn(
-        'grid grid-cols-[repeat(auto-fill,minmax(min(14rem,100%),1fr))] gap-3',
-        className,
-      )}
-      {...props}
-    />
-  )
-}
 
 /**
  * Whether a sticky element is stuck to the top of the screen. It counts as stuck once its top edge

@@ -1,51 +1,24 @@
 // What the pages in src/building_blocks/ are made of. Lay these out with plain HTML and Tailwind.
 
 import type { ReactNode } from 'react'
-import { FlipCard, useShowScript } from './FlipCard'
+export { Card, English, Script, Tamil } from './FlipCard'
 
-/** Colours part of a Tamil word. */
-export const Hl = ({ children }: { children: ReactNode }) => (
-  <span className="text-sign">{children}</span>
+type HighlightProps = { className?: string; children: ReactNode }
+
+/** Colours part of a word. For another colour, give it a text colour from styles.css. */
+export const Highlight = ({ className = 'text-sign', children }: HighlightProps) => (
+  <span className={className}>{children}</span>
 )
-
-type CardProps = {
-  en: ReactNode
-  /** The Tamil in Tamil script, which the Script button shows above the Latin letters. */
-  script?: ReactNode
-  /** The Tamil in Latin letters. */
-  children: ReactNode
-  size?: 'table' | 'sentence'
-}
-
-/** A flip card: English on the front, and Tamil on the back. */
-export function Card({ en, script, children, size = 'table' }: CardProps) {
-  const showScript = useShowScript()
-  return (
-    <FlipCard
-      size={size}
-      front={<span className="font-semibold">{en}</span>}
-      back={
-        <>
-          {showScript && script && <span lang="ta">{script}</span>}
-          <span className="font-semibold" lang="ta-Latn">
-            {children}
-          </span>
-        </>
-      }
-    />
-  )
-}
 
 /**
- * A row of sentences, one for each column of the grid it is in. On a phone, where a column is too
- * narrow for a sentence, each has a line to itself.
+ * Draws a box around a whole word, to pick it out of a sentence. It can have a `Highlight` in it. It
+ * stays inline, so that a question mark after it can't drop to the next line.
  */
-export const Sentences = ({ children }: { children: ReactNode }) => (
-  <div className="col-span-full grid gap-2 sm:grid-cols-subgrid">{children}</div>
+export const Box = ({ children }: { children: ReactNode }) => (
+  <span className="rounded-md border border-primary/40 bg-surface px-1 py-0.5 leading-loose shadow-sm">
+    {children}
+  </span>
 )
-
-/** A card in a row of sentences. */
-export const Sentence = (props: Omit<CardProps, 'size'>) => <Card size="sentence" {...props} />
 
 /**
  * The titles of a grid's columns. They stay above their columns while the grid is on the screen, so
@@ -58,28 +31,28 @@ export const ColumnTitles = ({ children }: { children: ReactNode }) => (
   </div>
 )
 
-type TitleProps = { hint?: ReactNode; children: ReactNode }
+type TitleProps = { children: ReactNode }
 
-export const ColumnTitle = ({ hint, children }: TitleProps) => (
-  <div className="flex flex-col items-center">
-    <span className="text-lg font-semibold text-primary">{children}</span>
-    {hint && <span className="text-sm text-muted">{hint}</span>}
-  </div>
+/** Small words under a column title, a section heading or a row label. Put it last inside one. */
+export const Hint = ({ children }: TitleProps) => (
+  <span className="block text-sm font-normal text-muted">{children}</span>
+)
+
+export const ColumnTitle = ({ children }: TitleProps) => (
+  <div className="text-center text-lg font-semibold text-primary">{children}</div>
 )
 
 /** The heading of a section of a grid, with a line and a wide space between it and the last one. */
-export const SectionHeading = ({ hint, children }: TitleProps) => (
+export const SectionHeading = ({ children }: TitleProps) => (
   <h2 className="col-span-full mt-8 mb-1 border-t-2 border-line pt-5 text-xl first-of-type:mt-0 first-of-type:border-0 first-of-type:pt-2">
     {children}
-    {hint && <span className="block text-sm font-normal text-muted">{hint}</span>}
   </h2>
 )
 
-/** The label at the left of a row. */
-export const RowLabel = ({ hint, children }: TitleProps) => (
-  <div className="flex flex-col justify-center">
-    <span className="font-semibold">{children}</span>
-    {/* A long hint wraps, so that it doesn't take width from the cards on a phone. */}
-    {hint && <span className="max-w-24 text-sm text-muted">{hint}</span>}
-  </div>
+/**
+ * The label at the left of a row. A long hint in it wraps, so that it doesn't take width from the
+ * cards on a phone.
+ */
+export const RowLabel = ({ children }: TitleProps) => (
+  <div className="flex flex-col justify-center font-semibold *:max-w-24">{children}</div>
 )

@@ -10,10 +10,8 @@ type TurnAllValue = {
 
 const TurnAll = createContext<TurnAllValue | undefined>(undefined)
 
-const Script = createContext(false)
-
 /** Whether the cards on this page show the Tamil script above the Latin letters. */
-export const useShowScript = () => useContext(Script)
+const ShowScript = createContext(false)
 
 type TurnButtonProps = {
   label: string
@@ -38,28 +36,17 @@ const TurnButton = ({ label, disabled, onClick, children }: TurnButtonProps) => 
   </Button>
 )
 
-type ScriptToggleProps = {
+type CardPageProps = {
   showScript: boolean
   onShowScript: (show: boolean) => void
+  children: ReactNode
 }
 
-/** A floating button that shows or hides the Tamil script on every card. */
-const ScriptToggle = ({ showScript, onShowScript }: ScriptToggleProps) => (
-  <Button
-    className="inline-flex min-h-11 items-center gap-2 rounded-full px-4 shadow-md"
-    onClick={() => onShowScript(!showScript)}
-  >
-    {showScript ? closedEye : openEye} Script
-  </Button>
-)
-
-type CardPageProps = Partial<ScriptToggleProps> & { children: ReactNode }
-
 /**
- * A page of flip cards, with floating buttons that turn them all to one language, in every deck.
- * With `onShowScript`, it also has a button for the Tamil script.
+ * A page of flip cards, with floating buttons that turn them all to one language, and one that shows
+ * or hides the Tamil script.
  */
-export function CardPage({ showScript = false, onShowScript, children }: CardPageProps) {
+export function CardPage({ showScript, onShowScript, children }: CardPageProps) {
   // A new object for each press, so that pressing the same button again still turns the cards.
   const [turn, setTurn] = useState<{ flipped: boolean }>()
   // How many cards show each side, so that a button with nothing left to turn is greyed out.
@@ -78,13 +65,14 @@ export function CardPage({ showScript = false, onShowScript, children }: CardPag
     <TurnAll value={value}>
       {/* Room to scroll the last link clear of the floating buttons. */}
       <div className="pb-16">
-        <Script value={showScript}>{children}</Script>
+        <ShowScript value={showScript}>{children}</ShowScript>
       </div>
-      {onShowScript && (
-        <div className="fixed bottom-4 left-4 z-2">
-          <ScriptToggle showScript={showScript} onShowScript={onShowScript} />
-        </div>
-      )}
+      <Button
+        className="fixed bottom-4 left-4 z-2 inline-flex min-h-11 items-center gap-2 rounded-full px-4 shadow-md"
+        onClick={() => onShowScript(!showScript)}
+      >
+        {showScript ? closedEye : openEye} Script
+      </Button>
       <div className="fixed right-4 bottom-4 z-2 flex gap-2">
         <TurnButton
           label="All to English"
@@ -105,27 +93,45 @@ export function CardPage({ showScript = false, onShowScript, children }: CardPag
   )
 }
 
-type Size = 'table' | 'sentence'
+/** The side of the card that its words are being put on. */
+const Side = createContext<'front' | 'back'>('front')
 
-// A card in a column is taller, so that it is easy to tap, and its words are smaller on a phone.
-const sizes: Record<Size, string> = {
-  table: 'min-h-22 px-1 py-2 text-base max-xs:text-xs',
-  sentence: 'min-h-16 px-3 py-2 text-base',
-}
+type WordsProps = { children: ReactNode }
 
-type Props = {
-  front: ReactNode
-  back: ReactNode
-  size: Size
+/** The English, on the front of a card. */
+export const English = ({ children }: WordsProps) =>
+  useContext(Side) === 'front' && <span className="font-semibold">{children}</span>
+
+/** The Tamil in Latin letters, on the back of a card. */
+export const Tamil = ({ children }: WordsProps) =>
+  useContext(Side) === 'back' && (
+    <span className="font-semibold" lang="ta-Latn">
+      {children}
+    </span>
+  )
+
+/** The Tamil in Tamil script, above the Latin letters while the Script button shows it. */
+export const Script = ({ children }: WordsProps) => {
+  const side = useContext(Side)
+  const shown = useContext(ShowScript)
+  return (
+    side === 'back' &&
+    shown && (
+      <span className="order-first" lang="ta">
+        {children}
+      </span>
+    )
+  )
 }
 
 // The side turned away is also made invisible, halfway through the turn, when the card is edge-on.
 // Hiding its back face alone isn't enough: the picture of the page that a swipe slides away, in
 // Safari, doesn't hide it, and shows that side through the other one, back to front.
 const face =
-  'col-start-1 row-start-1 flex flex-col items-center justify-center gap-1.5 rounded-xl border border-line backface-hidden transition-[visibility] delay-200 duration-0 motion-reduce:delay-0'
+  'col-start-1 row-start-1 flex flex-col items-center justify-center min-h-22 px-1 py-2 text-base max-xs:text-xs gap-1.5 rounded-xl border border-line backface-hidden transition-[visibility] delay-200 duration-0 motion-reduce:delay-0'
 
-export function FlipCard({ front, back, size }: Props) {
+/** A card that turns over. In it go `English`, `Tamil` and `Script`, each on its own side. */
+export function Card({ children }: WordsProps) {
   // Each card starts on its Tamil side, which is its back.
   const [flipped, setFlipped] = useState(true)
   const { turn, count } = useContext(TurnAll) ?? {}
@@ -148,17 +154,14 @@ export function FlipCard({ front, back, size }: Props) {
     >
       {/* Both faces share one grid cell, so the card is as tall as the taller face. */}
       <span className="grid h-full transition-transform duration-400 ease-in-out transform-3d group-aria-pressed:rotate-y-180 motion-reduce:transition-none">
-        <span
-          className={`${face} ${sizes[size]} bg-surface group-aria-pressed:invisible`}
-          aria-hidden={flipped}
-        >
-          {front}
+        <span className={`${face} bg-surface group-aria-pressed:invisible`} aria-hidden={flipped}>
+          <Side value="front">{children}</Side>
         </span>
         <span
-          className={`${face} ${sizes[size]} invisible rotate-y-180 bg-back group-aria-pressed:visible`}
+          className={`${face} invisible rotate-y-180 bg-back group-aria-pressed:visible`}
           aria-hidden={!flipped}
         >
-          {back}
+          <Side value="back">{children}</Side>
         </span>
       </span>
     </button>

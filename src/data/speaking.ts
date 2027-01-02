@@ -7,8 +7,6 @@ type PageFile = {
   title: string
   /** Says what the page practises. Shown on its tile. */
   subtitle: string
-  /** Whether any card has Tamil script, for the Script button. */
-  hasScript: boolean
   default: ComponentType
 }
 
@@ -22,10 +20,9 @@ const files = import.meta.glob<PageFile>('/src/building_blocks/*.tsx', { eager: 
  */
 export const buildingBlocks: Section[] = Object.entries(files)
   .sort(([a], [b]) => a.localeCompare(b, 'en', { numeric: true }))
-  .map(([file, { default: Content, title, subtitle, hasScript }]) => ({
+  .map(([file, { default: Content, title, subtitle }]) => ({
     id: file.match(/\d+-([a-z-]+)\.tsx$/)![1],
     title,
     subtitle,
-    hasScript,
     Content,
   }))
